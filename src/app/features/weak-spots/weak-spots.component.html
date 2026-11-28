@@ -1,0 +1,69 @@
+<header class="ws-head">
+  <h1>{{ 'weak.title' | t }}</h1>
+  <p>{{ 'weak.sub' | t }}</p>
+</header>
+
+@if (loading()) {
+  <p class="ws-state" role="status">{{ 'review.loading' | t }}</p>
+} @else if (!accuracy().total) {
+  <div class="ws-empty">
+    <p>{{ 'weak.none1' | t }}</p>
+    <p>{{ 'weak.none2' | t }}</p>
+    <a routerLink="/courses" class="ws-btn">{{ 'nb.browse' | t }}</a>
+  </div>
+} @else {
+  <dl class="ws-stats">
+    <div><dt>{{ 'weak.accuracy' | t }}</dt><dd>{{ percent() }}&#8239;%<small>{{ 'weak.of' | t: { right: accuracy().right, total: accuracy().total } }}</small></dd></div>
+    <div><dt>{{ 'weak.count' | t }}</dt><dd>{{ weakCount() }}</dd></div>
+    <div><dt>{{ 'weak.due' | t }}</dt><dd>{{ dueCount() }}</dd></div>
+  </dl>
+
+  @if (dueCount()) {
+    <a routerLink="/review" class="ws-btn">{{ 'weak.reviewNow' | t: { count: dueCount() } }}</a>
+  }
+
+  @if (!chapters().length) {
+    <div class="ws-empty">
+      <p>{{ 'weak.clean1' | t }}</p>
+      <p>{{ 'weak.clean2' | t }}</p>
+    </div>
+  }
+
+  @for (ch of chapters(); track ch.courseId + ch.chapterId) {
+    <section class="ws-chapter">
+      <h2>
+        <a [routerLink]="['/courses', ch.courseId]" [fragment]="ch.chapterId">{{ ch.chapterTitle }}</a>
+        <span class="ws-course">{{ ch.courseTitle }}</span>
+      </h2>
+      @if (ch.retakeAt) {
+        <p class="ws-retake"><i class="bi bi-lock-fill" aria-hidden="true"></i> {{ 'weak.retake' | t: { when: dateTime(ch.retakeAt) } }}</p>
+      }
+      <ul class="ws-cards">
+        @for (c of ch.cards; track c.key) {
+          <li class="ws-card">
+            <p class="ws-q">{{ c.question }}</p>
+            <p class="ws-row ws-bad"><span>{{ 'weak.yours' | t }}</span> {{ c.picked.join(' · ') }}</p>
+            <p class="ws-row ws-good"><span>{{ 'weak.right' | t }}</span> {{ c.correct.join(' · ') }}</p>
+            @if (c.explanation) { <p class="ws-why">{{ c.explanation }}</p> }
+            <p class="ws-meta">
+              {{ 'weak.missed' | t: { count: c.wrong, n: c.wrong } }}
+              @if (c.stillWrong) { · {{ 'weak.stillWrong' | t }} }
+              @if (c.dueNow) { · {{ 'weak.reviewDue' | t }} } @else if (c.nextReview) { · {{ 'weak.reviewOn' | t: { date: date(c.nextReview) } }} }
+            </p>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+
+  @if (unsolved().length) {
+    <section class="ws-chapter">
+      <h2>{{ 'weak.exercises' | t }}</h2>
+      <ul class="ws-plain">
+        @for (u of unsolved(); track u.courseId + u.chapterId) {
+          <li><a [routerLink]="['/courses', u.courseId]" [fragment]="u.chapterId">{{ u.courseTitle }} / {{ u.chapterId }}</a> · {{ 'weak.unsolved' | t: { count: u.count, n: u.count } }}</li>
+        }
+      </ul>
+    </section>
+  }
+}
