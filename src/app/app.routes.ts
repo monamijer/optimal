@@ -31,6 +31,11 @@ export const routes: Routes = [
           loadComponent: () => import('./features/review/review.component').then(m => m.ReviewComponent),
         },
         {
+          path: 'weak-spots',
+          data: { breadcrumb: 'crumb.weak' },
+          loadComponent: () => import('./features/weak-spots/weak-spots.component').then(m => m.WeakSpotsComponent),
+        },
+        {
           path: 'courses',
           data: { breadcrumb: 'crumb.courses' },
           loadChildren: ()=> import('./features/courses/courses.routes').then(m => m.COURSES_ROUTES)
