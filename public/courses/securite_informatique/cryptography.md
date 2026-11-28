@@ -141,6 +141,34 @@ A SHA-256 hash is 256 bits long. Written in hexadecimal (4 bits per character), 
 Divide 256 by 4.
 ```
 
+```exercise
+In asymmetric encryption, which of the two keys can be shared freely: the public or the private key?
+--- answer
+public
+publique
+--- explain
+The public key is shared; only the private key must stay secret.
+--- hint
+One of them must stay secret.
+```
+
+```exercise
+Making a symmetric key one bit longer multiplies the number of keys a brute-force attack must try by how many?
+--- answer
+2
+twice
+double
+x2
+×2
+deux
+deux fois
+--- explain
+Each extra bit doubles the number of possible keys: 2ⁿ becomes 2ⁿ⁺¹.
+--- hint
+A key of n bits has 2ⁿ possible values.
+```
+
+
 ## Quiz: cryptography
 
 ```quiz

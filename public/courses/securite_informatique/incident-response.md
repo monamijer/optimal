@@ -65,6 +65,41 @@ Within days, hold a **lessons-learned review**, without blame: what happened, wh
 5. **Recovery**: confirm normal activity, enable multi-factor authentication for her account.
 6. **Lessons**: roll out MFA to everyone, and add a training session on recognizing phishing.
 
+## Practice: lifecycle phases
+
+Work these out, type the answer and press **Check**.
+
+```exercise
+In the four-phase lifecycle, which phase number covers stopping the incident, removing it and restoring service?
+--- answer
+3
+--- explain
+Containment, eradication and recovery is phase 3.
+--- hint
+Check the table of phases.
+```
+
+```exercise
+A suspicious login is noticed in the logs and the analysis confirms that an account was taken over. Which phase number is this?
+--- answer
+2
+--- explain
+Noticing and understanding the incident is phase 2, detection and analysis.
+--- hint
+The incident is being noticed and understood.
+```
+
+```exercise
+A week after the incident, the team meets to write down what went wrong and how to improve. Which phase number is this?
+--- answer
+4
+--- explain
+Learning and improving is phase 4, post-incident activity.
+--- hint
+It happens after the incident is over.
+```
+
+
 ## Key takeaways: incident response
 
 - Prepare before the incident: team, plan, monitoring, tested offline backups, playbooks.
