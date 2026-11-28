@@ -188,6 +188,31 @@ sudo ss -anp
 
 ---
 
+## Pratique : durcissement
+
+Répondez en saisissant le résultat, puis appuyez sur **Vérifier**.
+
+```exercise
+Quelle ligne de `sshd_config` désactive les connexions par mot de passe pour n'autoriser que les clés ? Écrivez la directive et sa valeur.
+--- answer
+PasswordAuthentication no
+--- explain
+`PasswordAuthentication no` impose l'authentification par clé.
+--- hint
+Regardez la configuration d'exemple.
+```
+
+```exercise
+Quelle ligne de `sshd_config` interdit de se connecter directement en root ? Écrivez la directive et sa valeur.
+--- answer
+PermitRootLogin no
+--- explain
+`PermitRootLogin no` : les administrateurs se connectent sous leur nom, puis élèvent leurs droits.
+--- hint
+Regardez la configuration d'exemple.
+```
+
+
 ## Quiz : défense
 
 ```quiz

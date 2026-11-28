@@ -93,6 +93,38 @@ Logs are often the best evidence, and attackers know it. Protect them: send logs
 
 A forensic report states the facts observed, the method, the tools and versions, the hashes, and a clear separation between **what was found** and **what is concluded**. Avoid speculation: "the account `bob` logged in at 02:14 UTC from this address" is a fact; "Bob is the attacker" is a conclusion that needs more evidence, since the account may have been stolen.
 
+## Practice: volatility
+
+Work these out, type the answer and press **Check**.
+
+```exercise
+According to the order of volatility, which is collected first: the memory (RAM) or the disk?
+--- answer
+ram
+memory
+mémoire
+mémoire vive
+--- explain
+Memory disappears at power off, while the disk survives until overwritten.
+--- hint
+Which one is lost first when the power is cut?
+```
+
+```exercise
+Which of these lives the longest: CPU registers, memory (RAM) or remote logs and backups?
+--- answer
+remote logs and backups
+remote logs
+backups
+logs distants
+sauvegardes
+--- explain
+Remote logs and backups are last in the order of volatility: they are the most durable.
+--- hint
+Look at the lifetime column.
+```
+
+
 ## Key takeaways: digital forensics
 
 - Preserve evidence: work on copies, hash everything, document each step, keep a chain of custody.

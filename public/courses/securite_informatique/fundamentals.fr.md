@@ -78,6 +78,43 @@ L'ensemble de tous les points d'entrée potentiels d'un système : ports ouvert
 
 ---
 
+## Pratique : classer et évaluer
+
+Répondez en saisissant le résultat, puis appuyez sur **Vérifier**.
+
+```exercise
+Avec `Risque = Menace × Vulnérabilité × Impact`, quel est le score de risque quand Menace = 3, Vulnérabilité = 4 et Impact = 5 ?
+--- answer
+60
+--- explain
+3 × 4 × 5 = 60. Réduire un seul des facteurs diminue le risque.
+--- hint
+Multipliez les trois valeurs.
+```
+
+```exercise
+Une attaque par déni de service distribué met un site hors ligne. Quel pilier de la triade CIA est principalement atteint ? Répondez par un mot.
+--- answer
+availability
+disponibilité
+--- explain
+Le service n'est plus accessible : c'est la disponibilité.
+--- hint
+Les données sont intactes et secrètes, mais personne n'y accède.
+```
+
+```exercise
+Un attaquant sur un Wi-Fi public lit le mot de passe d'un client en clair. Quel pilier de la triade CIA est atteint ? Répondez par un mot.
+--- answer
+confidentiality
+confidentialité
+--- explain
+Une personne qui ne devrait pas voir la donnée peut la lire : confidentialité.
+--- hint
+Qui a le droit de lire la donnée ?
+```
+
+
 ## Quiz : les bases
 
 ```quiz

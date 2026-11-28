@@ -78,6 +78,43 @@ The set of all potential entry points of a system: open ports, exposed APIs, use
 
 ---
 
+## Practice: classifying and scoring
+
+Work these out, type the answer and press **Check**.
+
+```exercise
+Using `Risk = Threat × Vulnerability × Impact`, what is the risk score when Threat = 3, Vulnerability = 4 and Impact = 5?
+--- answer
+60
+--- explain
+3 × 4 × 5 = 60. Reducing any one factor lowers the risk.
+--- hint
+Multiply the three values.
+```
+
+```exercise
+A distributed denial-of-service attack takes a website offline. Which pillar of the CIA triad is mainly broken? Answer with one word.
+--- answer
+availability
+disponibilité
+--- explain
+The service can no longer be reached: that is availability.
+--- hint
+The data is intact and secret, but nobody can reach it.
+```
+
+```exercise
+An attacker on a public Wi-Fi reads a customer's password in clear text. Which pillar of the CIA triad is broken? Answer with one word.
+--- answer
+confidentiality
+confidentialité
+--- explain
+Someone who should not see the data can read it: confidentiality.
+--- hint
+Who is allowed to read the data?
+```
+
+
 ## Quiz: the basics
 
 ```quiz

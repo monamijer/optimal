@@ -131,6 +131,53 @@ Awareness and user training are the best defenses:
 
 ---
 
+## Practice: recognising attacks
+
+Work these out, type the answer and press **Check**.
+
+```exercise
+A login form builds its query by concatenating the typed user name into the SQL text. What is the name of the attack that this makes possible?
+--- answer
+sql injection
+sqli
+injection sql
+--- explain
+Unvalidated input reaches the SQL interpreter as code: SQL injection.
+--- hint
+The first attack of the chapter.
+```
+
+```exercise
+Which defense keeps the SQL code and the user data apart, so that the data can never be run as code?
+--- answer
+prepared statements
+prepared statement
+parameterized queries
+requêtes préparées
+requêtes paramétrées
+--- explain
+Prepared statements (parameterized queries) send the query and the values separately.
+--- hint
+See the defense section right after SQL injection.
+```
+
+```exercise
+A script is saved in the database and runs for every visitor who opens the page. Is this XSS reflected or stored? Answer with one word.
+--- answer
+stored
+stored xss
+persistent
+persistent xss
+stocké
+xss stocké
+persistant
+--- explain
+A script kept on the server and served to everyone is stored (persistent) XSS.
+--- hint
+Where does the script live?
+```
+
+
 ## Quiz: attacks
 
 ```quiz
