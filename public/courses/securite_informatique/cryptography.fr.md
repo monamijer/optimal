@@ -127,8 +127,6 @@ echo -n "Hello World" | sha256sum
 
 ---
 
-## Quiz : la cryptographie
-
 ## Pratique : les empreintes
 
 Faites ces calculs, saisissez la réponse et appuyez sur **Vérifier**.
@@ -142,6 +140,8 @@ Une empreinte SHA-256 fait 256 bits. Écrite en hexadécimal (4 bits par caract�
 --- hint
 Divisez 256 par 4.
 ```
+
+## Quiz : la cryptographie
 
 ```quiz
 Comment faut-il stocker les mots de passe ?
