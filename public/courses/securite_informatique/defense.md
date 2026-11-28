@@ -188,6 +188,31 @@ sudo ss -anp
 
 ---
 
+## Practice: hardening
+
+Work these out, type the answer and press **Check**.
+
+```exercise
+Which `sshd_config` line turns off password logins so that only keys work? Write the directive and its value.
+--- answer
+PasswordAuthentication no
+--- explain
+`PasswordAuthentication no` forces key-based authentication.
+--- hint
+Look at the sample configuration.
+```
+
+```exercise
+Which `sshd_config` line forbids logging in directly as root? Write the directive and its value.
+--- answer
+PermitRootLogin no
+--- explain
+`PermitRootLogin no`: administrators log in as themselves, then elevate.
+--- hint
+Look at the sample configuration.
+```
+
+
 ## Quiz: defense
 
 ```quiz
