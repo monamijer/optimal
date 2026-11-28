@@ -45,6 +45,8 @@ test('accepts answer exercises and rejects ones that mix in code sections', () =
   assert.doesNotThrow(() => buildCatalog(dir));
   writeFileSync(join(dir, 'a', 'a.md'), '# x\n```quiz\n```\n```exercise\nQ?\n--- answer\n1\n--- solution\nSELECT 1\n```\n');
   assert.throws(() => buildCatalog(dir), /answer exercise cannot have code sections/);
+});
+
 test('rejects a chapter without quiz and a translation with a different number of quizzes', () => {
   const dir = fixture({ a: { meta: valid, files: ['a.md'] } });
   writeFileSync(join(dir, 'a', 'a.md'), '# x\n\nSome text.\n');
