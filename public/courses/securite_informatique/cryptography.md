@@ -127,8 +127,6 @@ echo -n "Hello World" | sha256sum
 
 ---
 
-## Quiz: cryptography
-
 ## Practice: hashes
 
 Work these out, type the answer and press **Check**.
@@ -142,6 +140,8 @@ A SHA-256 hash is 256 bits long. Written in hexadecimal (4 bits per character), 
 --- hint
 Divide 256 by 4.
 ```
+
+## Quiz: cryptography
 
 ```quiz
 How should passwords be stored?
