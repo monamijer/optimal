@@ -93,6 +93,38 @@ Les journaux sont souvent la meilleure preuve, et les attaquants le savent. Prot
 
 Un rapport d'investigation indique les faits observés, la méthode, les outils et leurs versions, les hachages, et sépare clairement **ce qui a été constaté** de **ce qui est conclu**. Évitez les spéculations : « le compte `bob` s'est connecté à 02:14 UTC depuis cette adresse » est un fait ; « Bob est l'attaquant » est une conclusion qui nécessite davantage de preuves, puisque le compte a pu être volé.
 
+## Pratique : volatilité
+
+Répondez en saisissant le résultat, puis appuyez sur **Vérifier**.
+
+```exercise
+Selon l'ordre de volatilité, que collecte-t-on en premier : la mémoire (RAM) ou le disque ?
+--- answer
+ram
+memory
+mémoire
+mémoire vive
+--- explain
+La mémoire disparaît à l'extinction, alors que le disque survit jusqu'à être écrasé.
+--- hint
+Lequel est perdu en premier quand le courant est coupé ?
+```
+
+```exercise
+Lequel de ces éléments vit le plus longtemps : les registres du processeur, la mémoire (RAM) ou les journaux distants et sauvegardes ?
+--- answer
+remote logs and backups
+remote logs
+backups
+logs distants
+sauvegardes
+--- explain
+Les journaux distants et sauvegardes sont derniers dans l'ordre de volatilité : ce sont les plus durables.
+--- hint
+Regardez la colonne de durée de vie.
+```
+
+
 ## Points clés : investigation numérique
 
 - Préserver les preuves : travailler sur des copies, tout hacher, documenter chaque étape, tenir une chaîne de traçabilité.

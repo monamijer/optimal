@@ -65,6 +65,41 @@ Dans les jours qui suivent, tenez une **revue des enseignements**, sans recherch
 5. **Reprise** : confirmer l'activité normale, activer l'authentification multifacteur pour son compte.
 6. **Enseignements** : déployer l'AMF pour tous, et ajouter une session de formation sur la reconnaissance de l'hameçonnage.
 
+## Pratique : les phases du cycle
+
+Répondez en saisissant le résultat, puis appuyez sur **Vérifier**.
+
+```exercise
+Dans le cycle en quatre phases, quel numéro de phase couvre l'arrêt de l'incident, son éradication et la remise en service ?
+--- answer
+3
+--- explain
+Confinement, éradication et reprise forment la phase 3.
+--- hint
+Regardez le tableau des phases.
+```
+
+```exercise
+Une connexion suspecte est repérée dans les journaux et l'analyse confirme qu'un compte a été pris. De quel numéro de phase s'agit-il ?
+--- answer
+2
+--- explain
+Repérer et comprendre l'incident, c'est la phase 2, détection et analyse.
+--- hint
+L'incident est en train d'être repéré et compris.
+```
+
+```exercise
+Une semaine après l'incident, l'équipe se réunit pour noter ce qui n'a pas marché et comment s'améliorer. De quel numéro de phase s'agit-il ?
+--- answer
+4
+--- explain
+Apprendre et s'améliorer, c'est la phase 4, l'activité post-incident.
+--- hint
+Cela se passe une fois l'incident terminé.
+```
+
+
 ## Points clés : réponse aux incidents
 
 - Se préparer avant l'incident : équipe, plan, supervision, sauvegardes hors ligne testées, playbooks.
