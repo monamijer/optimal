@@ -141,6 +141,34 @@ Une empreinte SHA-256 fait 256 bits. Écrite en hexadécimal (4 bits par caract�
 Divisez 256 par 4.
 ```
 
+```exercise
+En chiffrement asymétrique, laquelle des deux clés peut être partagée librement : la clé publique ou la clé privée ?
+--- answer
+public
+publique
+--- explain
+La clé publique se partage ; seule la clé privée doit rester secrète.
+--- hint
+L'une des deux doit rester secrète.
+```
+
+```exercise
+Allonger une clé symétrique d'un bit multiplie par combien le nombre de clés qu'une attaque par force brute doit essayer ?
+--- answer
+2
+twice
+double
+x2
+×2
+deux
+deux fois
+--- explain
+Chaque bit de plus double le nombre de clés possibles : 2ⁿ devient 2ⁿ⁺¹.
+--- hint
+Une clé de n bits a 2ⁿ valeurs possibles.
+```
+
+
 ## Quiz : la cryptographie
 
 ```quiz

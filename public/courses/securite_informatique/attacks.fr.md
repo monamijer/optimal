@@ -131,6 +131,53 @@ La sensibilisation et la formation des utilisateurs sont les meilleures défense
 
 ---
 
+## Pratique : reconnaître les attaques
+
+Répondez en saisissant le résultat, puis appuyez sur **Vérifier**.
+
+```exercise
+Un formulaire de connexion construit sa requête en concaténant le nom saisi dans le texte SQL. Comment s'appelle l'attaque que cela rend possible ?
+--- answer
+sql injection
+sqli
+injection sql
+--- explain
+Une saisie non validée atteint l'interpréteur SQL comme du code : injection SQL.
+--- hint
+La première attaque du chapitre.
+```
+
+```exercise
+Quelle défense garde le code SQL et les données de l'utilisateur séparés, de sorte que les données ne soient jamais exécutées comme du code ?
+--- answer
+prepared statements
+prepared statement
+parameterized queries
+requêtes préparées
+requêtes paramétrées
+--- explain
+Les requêtes préparées (paramétrées) envoient la requête et les valeurs séparément.
+--- hint
+Voyez la section de défense juste après l'injection SQL.
+```
+
+```exercise
+Un script est enregistré dans la base et s'exécute chez chaque visiteur qui ouvre la page. Ce XSS est-il réfléchi ou stocké ? Répondez par un mot.
+--- answer
+stored
+stored xss
+persistent
+persistent xss
+stocké
+xss stocké
+persistant
+--- explain
+Un script conservé sur le serveur et servi à tous est un XSS stocké (persistant).
+--- hint
+Où le script est-il conservé ?
+```
+
+
 ## Quiz : les attaques
 
 ```quiz

@@ -103,6 +103,32 @@ Classic DNS is vulnerable to cache poisoning. DNSSEC adds cryptographic signatur
 
 ---
 
+## Practice: protocols
+
+Work these out, type the answer and press **Check**.
+
+```exercise
+Which secure protocol replaces Telnet for remote administration?
+--- answer
+ssh
+--- explain
+Telnet sends everything in clear text; SSH encrypts the session.
+--- hint
+Three letters.
+```
+
+```exercise
+Name one secure replacement for FTP.
+--- answer
+sftp
+ftps
+--- explain
+FTP is clear text; SFTP (over SSH) and FTPS (over TLS) encrypt the transfer.
+--- hint
+Two exist: one runs over SSH, the other over TLS.
+```
+
+
 ## Quiz: network security
 
 ```quiz

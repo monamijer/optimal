@@ -103,6 +103,32 @@ Le DNS classique est vulnérable à l'empoisonnement du cache. DNSSEC ajoute des
 
 ---
 
+## Pratique : les protocoles
+
+Répondez en saisissant le résultat, puis appuyez sur **Vérifier**.
+
+```exercise
+Quel protocole sécurisé remplace Telnet pour l'administration à distance ?
+--- answer
+ssh
+--- explain
+Telnet envoie tout en clair ; SSH chiffre la session.
+--- hint
+Trois lettres.
+```
+
+```exercise
+Citez un remplacement sécurisé de FTP.
+--- answer
+sftp
+ftps
+--- explain
+FTP est en clair ; SFTP (sur SSH) et FTPS (sur TLS) chiffrent le transfert.
+--- hint
+Il en existe deux : l'un passe par SSH, l'autre par TLS.
+```
+
+
 ## Quiz : la sécurité réseau
 
 ```quiz
