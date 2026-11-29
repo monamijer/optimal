@@ -165,7 +165,7 @@ struct record_header {
 };
 ```
 
-Marquer un enregistrement comme supprimé s'écrit `flags |= FLAG_DELETED;`, le tester s'écrit `flags & FLAG_DELETED`, et l'effacer s'écrit `flags &= ~FLAG_DELETED;`. Vous donnerez à la structure une vraie place dans le chapitre sur les structures ; ici, l'essentiel est que les *types* décident déjà du nombre d'octets qu'un enregistrement coûte sur le disque.
+Marquer un enregistrement comme supprimé s'écrit `flags |= FLAG_DELETED;`, le tester s'écrit `flags & FLAG_DELETED`, et l'effacer s'écrit `flags &= ~FLAG_DELETED;`. Vous donnerez à la structure une vraie place dans le chapitre sur les structures ; ici, l'essentiel est que les *types* décident déjà du nombre d'octets qu'un enregistrement coûte sur le disque. Les trois champs font 7 octets, et pourtant `sizeof(struct record_header)` vaut 8 sur une machine courante : le compilateur ajoute du *remplissage* pour aligner les champs. Le pourquoi, et la façon de le maîtriser, relèvent du chapitre sur les structures.
 
 ## Pratique : évaluer à la main
 
