@@ -41,6 +41,8 @@
   src: url('../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2-variations'); }
 @font-face { font-family: 'Covered By Your Grace'; font-style: normal; font-weight: 400; font-display: swap;
   src: url('../node_modules/@fontsource/covered-by-your-grace/files/covered-by-your-grace-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('../node_modules/@fontsource/caveat/files/caveat-latin-400-normal.woff2') format('woff2'); }  
 
 /* ═══ DESIGN TOKENS — paper, ink, one blue; yellow is only ever a highlighter ═══ */
 :root, [data-bs-theme="light"] {
@@ -61,7 +63,7 @@
   --inverse:    #15171c;
   --on-inverse: #f1f1ee;
   --on-inverse-soft: #b3b6c0;
-  --hand: 'Covered By Your Grace', 'Segoe Print', 'Bradley Hand', cursive;
+  --hand: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
   --brand-mark: var(--pen);
 
   --font-display: 'Literata', Georgia, 'Times New Roman', serif;
