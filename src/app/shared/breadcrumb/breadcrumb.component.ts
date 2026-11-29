@@ -15,7 +15,7 @@ export class BreadcrumbComponent {
   private router = inject(Router);
   private breadcrumbService = inject(BreadcrumbService);
 
-  // ✅ Se recalcule à chaque changement de route
+  // ✅ computed on route changing
   crumbs = toSignal(
     this.router.events.pipe(
       filter(e => e instanceof NavigationEnd),
