@@ -1,4 +1,4 @@
-import { provideRouter } from '@angular/router';
+import { Router, provideRouter } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
@@ -59,6 +59,27 @@ describe('CourseSectionComponent', () => {
       expect(root.querySelector('.quiz-feedback')?.textContent).toContain('Pas tout à fait');
       expect(root.textContent).toContain('✗ incorrect');
       expect(root.textContent).toContain('✓ bonne réponse');
+    });
+  });
+  describe('links to other courses', () => {
+    const render = (md: string) => {
+      fixture.componentRef.setInput('section', { id: 'l', title: 'L', content: md });
+      fixture.detectChanges();
+      return fixture.nativeElement as HTMLElement;
+    };
+
+    it('navigates inside the app instead of reloading the page', () => {
+      const spy = spyOn(TestBed.inject(Router), 'navigateByUrl').and.resolveTo(true);
+      render('See [arrays](/courses/algorithms#what-is-an-array).').querySelector('a')!.click();
+      expect(spy).toHaveBeenCalledWith('/courses/algorithms#what-is-an-array');
+    });
+
+    it('leaves external links to the browser', () => {
+      const spy = spyOn(TestBed.inject(Router), 'navigateByUrl').and.resolveTo(true);
+      const a = render('[site](https://example.com)').querySelector('a')!;
+      a.addEventListener('click', e => e.preventDefault());
+      a.click();
+      expect(spy).not.toHaveBeenCalled();
     });
   });
 });
