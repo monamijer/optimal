@@ -165,7 +165,7 @@ struct record_header {
 };
 ```
 
-Marking a record deleted is `flags |= FLAG_DELETED;`, testing it is `flags & FLAG_DELETED`, and clearing it is `flags &= ~FLAG_DELETED;`. You will give the structure a real home in the chapter on structures; the point here is that the *types* already decide how many bytes a record costs on disk.
+Marking a record deleted is `flags |= FLAG_DELETED;`, testing it is `flags & FLAG_DELETED`, and clearing it is `flags &= ~FLAG_DELETED;`. You will give the structure a real home in the chapter on structures; the point here is that the *types* already decide how many bytes a record costs on disk. The three fields add up to 7 bytes, yet `sizeof(struct record_header)` is 8 on a typical machine: the compiler adds *padding* to align fields. Why, and how to control it, is part of the structures chapter.
 
 ## Practice: evaluate by hand
 
