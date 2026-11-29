@@ -1,0 +1,23 @@
+{
+  "title": "C by practice",
+  "category": "Informatique fondamentale",
+  "icon": "bi-terminal",
+  "accessLevel": "free",
+  "description": "Learn C by building MiniBase, a small database: compiling, types, control flow, pointers, structures, files and the Unix interface. Follows the structure of The C Programming Language, with a use in the real world for every idea.",
+  "tags": [
+    "Beginner",
+    "Systems",
+    "C language"
+  ],
+  "chapters": [
+    "getting-started.md",
+    "guided-tour.md",
+    "types-and-expressions.md"
+  ],
+  "i18n": {
+    "fr": {
+      "title": "Le C par la pratique",
+      "description": "Apprendre le C en construisant MiniBase, une petite base de données : compilation, types, contrôle du flux, pointeurs, structures, fichiers et interface Unix. Suit la structure de The C Programming Language, avec un usage dans le monde réel pour chaque notion."
+    }
+  }
+}

@@ -85,6 +85,37 @@
       }
     },
     {
+      "id": "c_langage",
+      "title": "C by practice",
+      "description": "Learn C by building MiniBase, a small database: compiling, types, control flow, pointers, structures, files and the Unix interface. Follows the structure of The C Programming Language, with a use in the real world for every idea.",
+      "icon": "bi-terminal",
+      "accessLevel": "free",
+      "category": "Informatique fondamentale",
+      "tags": [
+        "Beginner",
+        "Systems",
+        "C language"
+      ],
+      "chapters": [
+        "getting-started.md",
+        "guided-tour.md",
+        "types-and-expressions.md"
+      ],
+      "i18n": {
+        "fr": {
+          "title": "Le C par la pratique",
+          "description": "Apprendre le C en construisant MiniBase, une petite base de données : compilation, types, contrôle du flux, pointeurs, structures, fichiers et interface Unix. Suit la structure de The C Programming Language, avec un usage dans le monde réel pour chaque notion."
+        }
+      },
+      "langs": {
+        "fr": [
+          "getting-started.md",
+          "guided-tour.md",
+          "types-and-expressions.md"
+        ]
+      }
+    },
+    {
       "id": "reseaux",
       "title": "Computer networking",
       "description": "Understand how networks work, from packets and IP addressing to TCP, DNS, HTTP, routing, security and troubleshooting.",
