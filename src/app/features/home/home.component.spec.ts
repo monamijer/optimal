@@ -27,9 +27,9 @@ describe('HomeComponent', () => {
     el = fixture.nativeElement;
   });
 
-  it('has one h1 and links to the chapter that explains the demo', () => {
+  it('has one h1 and links to a section of the first chapter (never a locked one)', () => {
     expect(el.querySelectorAll('h1').length).toBe(1);
-    expect(el.querySelector('a.go')?.getAttribute('href')).toBe('/courses/algorithms#recherche-dichotomique');
+    expect(el.querySelector('a.go')?.getAttribute('href')).toBe('/courses/algorithms#pourquoi-les-algorithmes-comptent');
   });
 
   it('shows real catalogue numbers and a row per course', () => {
