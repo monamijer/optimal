@@ -13,7 +13,7 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px;
 input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--pen); border: 4px solid var(--paper); box-shadow: 0 0 0 1px var(--pen); }
 input[type=range]:focus-visible { outline: 3px solid var(--pen); outline-offset: 6px; border-radius: 6px; }
 .ticks { display: flex; justify-content: space-between; margin-top: 0.15rem; font: 400 0.8rem var(--font-ui); color: var(--ink-soft); }
-.hand { font-family: var(--hand); font-size: 1.45rem; line-height: 1.1; color: var(--pen); margin: 0; }
+.hand { font-family: var(--hand); font-size: 1.75rem; line-height: 1.1; color: var(--pen); margin: 0; }
 .try { position: absolute; right: 0; top: -2.6rem; transform: rotate(-3deg); }
 
 /* The two lanes */

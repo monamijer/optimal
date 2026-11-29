@@ -27,16 +27,20 @@
 @import './icons.css';
 
 /* ═══ FONTS — self-hosted (no request to a third party) ═══ */
-@font-face { font-family: 'Newsreader'; font-style: normal; font-weight: 200 800; font-display: swap;
-  src: url('../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2') format('woff2-variations'); }
-@font-face { font-family: 'Newsreader'; font-style: italic; font-weight: 200 800; font-display: swap;
-  src: url('../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-opsz-italic.woff2') format('woff2-variations'); }
-@font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap;
-  src: url('../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2') format('woff2-variations'); }
+@font-face { font-family: 'Literata'; font-style: normal; font-weight: 200 900; font-display: swap;
+  src: url('../node_modules/@fontsource-variable/literata/files/literata-latin-opsz-normal.woff2') format('woff2-variations'); }
+@font-face { font-family: 'Literata'; font-style: italic; font-weight: 200 900; font-display: swap;
+  src: url('../node_modules/@fontsource-variable/literata/files/literata-latin-opsz-italic.woff2') format('woff2-variations'); }
+@font-face { font-family: 'Atkinson Hyperlegible'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('../node_modules/@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Atkinson Hyperlegible'; font-style: normal; font-weight: 700; font-display: swap;
+  src: url('../node_modules/@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Atkinson Hyperlegible'; font-style: italic; font-weight: 400; font-display: swap;
+  src: url('../node_modules/@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-400-italic.woff2') format('woff2'); }
 @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 100 800; font-display: swap;
   src: url('../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2-variations'); }
-@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 600; font-display: swap;
-  src: url('../node_modules/@fontsource/caveat/files/caveat-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Covered By Your Grace'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('../node_modules/@fontsource/covered-by-your-grace/files/covered-by-your-grace-latin-400-normal.woff2') format('woff2'); }
 
 /* ═══ DESIGN TOKENS — paper, ink, one blue; yellow is only ever a highlighter ═══ */
 :root, [data-bs-theme="light"] {
@@ -57,12 +61,12 @@
   --inverse:    #15171c;
   --on-inverse: #f1f1ee;
   --on-inverse-soft: #b3b6c0;
-  --hand: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
+  --hand: 'Covered By Your Grace', 'Segoe Print', 'Bradley Hand', cursive;
   --brand-mark: var(--pen);
 
-  --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
-  --font-read:    'Newsreader', Georgia, 'Times New Roman', serif;
-  --font-ui:      'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Literata', Georgia, 'Times New Roman', serif;
+  --font-read:    'Literata', Georgia, 'Times New Roman', serif;
+  --font-ui:      'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-code:    'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   --header-h:     60px;
   --sidebar-w:    300px;

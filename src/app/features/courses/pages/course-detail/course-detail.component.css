@@ -90,7 +90,7 @@
 }
 .chapter-kicker {
   margin: 0 0 0.35rem;
-  font: 600 1.35rem/1 var(--hand);
+  font: 400 1.5rem/1 var(--hand);
   color: var(--pen);
   transform: rotate(-1.5deg);
   transform-origin: left;
