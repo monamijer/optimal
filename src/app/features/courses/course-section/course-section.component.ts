@@ -10,6 +10,8 @@ import { QuizReviewService } from '../../../core/services/quiz-review.service';
 import { QuizAttemptService } from '../../../core/services/quiz-attempt.service';
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { DomSanitizer } from '@angular/platform-browser';
+import { Router } from '@angular/router';
+import { courseLink } from '../../../core/services/course-link';
 
 @Component({
   selector: 'app-course-section',
@@ -22,6 +24,7 @@ export class CourseSectionComponent {
   private markdown = inject(MarkdownService);
   private i18n = inject(I18nService);
   private sanitizer = inject(DomSanitizer);
+  private router = inject(Router);
   private review = inject(QuizReviewService);
   private attempts = inject(QuizAttemptService);
   private exProgress = inject(ExerciseProgressService);
@@ -79,6 +82,12 @@ export class CourseSectionComponent {
   /** Quiz buttons live inside the (sanitised) chapter HTML, so they are handled here by delegation. */
   onClick(event: MouseEvent): void {
     const target = event.target as HTMLElement;
+    const link = courseLink(target.closest('a')?.getAttribute('href'));
+    if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey && event.button === 0) {
+      event.preventDefault();
+      void this.router.navigateByUrl(link);
+      return;
+    }
     const exButton = target.closest<HTMLButtonElement>('.ex-check, .ex-run, .ex-hint-btn, .ex-reset, .ex-solution-btn');
     const exForm = exButton?.closest<HTMLFormElement>('form.exercise');
     if (exButton && exForm) {
