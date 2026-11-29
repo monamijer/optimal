@@ -1,85 +1,120 @@
-# Ajouter ou compléter un cours
+# Adding or Updating a Course
 
-Optimal n'a pas encore d'éditeur dans l'application (voir `docs/ROADMAP.md`, phase 5). Les cours sont des fichiers Markdown dans `public/courses/`. Ce guide décrit le chemin le plus court pour en ajouter un.
+Optimal does not yet include an in-app course editor. This feature is planned for Phase 5 (see [`docs/ROADMAP.md`](ROADMAP.md)).
 
-## En 4 commandes
+Courses are maintained as Markdown files in `public/courses/`. This guide explains how to create and update them.
+
+## Quick Start
+
+Run the following commands:
 
 ```bash
-npm run course:new -- structures_de_donnees "Structures de données" --category "Informatique fondamentale"
-npm run course:chapter -- structures_de_donnees piles.md "Les piles"
-# éditez les fichiers .md et course.json, puis :
-npm run catalog        # régénère public/courses/catalog.json et signale les chapitres vides
-npm start              # relisez le résultat dans le navigateur
+npm run course:new -- data_structures "Data Structures" --category "Computer Science Fundamentals"
+npm run course:chapter -- data_structures stacks.md "Stacks"
+
+# Edit the Markdown files and course.json, then:
+npm run catalog        # Regenerate the catalog and report empty chapters
+npm start              # Preview the course locally
 ```
 
-Puis : branche, commit (n'oubliez pas `public/courses/catalog.json`), pull request.
+Once complete, create a branch, commit your changes (including `public/courses/catalog.json`), and open a pull request.
 
-Options de `course:new` : `--premium` (cours réservé aux membres), `--icon bi-xxx` (une icône de [Bootstrap Icons](https://icons.getbootstrap.com/)), `--lang en|fr` (langue du modèle de chapitre, `en` par défaut).
+### `course:new` Options
 
-**Convention : le contenu des cours et le code sont écrits en anglais** (accessible, international ; pas d'identifiants en français dans le code). L'interface du site reste en français.
+- `--premium`: Restrict course access to premium members.
+- `--icon bi-xxx`: Set a [Bootstrap Icons](https://icons.getbootstrap.com/) icon.
+- `--lang en|fr`: Set the chapter template language (`en` by default).
 
-## Ce qui compose un cours
+**Content standard:** All course content and source code must be written in English. Use English identifiers in code. The application interface remains in French.
 
-```
+## Course Structure
+
+Each course is stored in its own directory:
+
+```text
 public/courses/<id>/
-  course.json        métadonnées et ordre des chapitres
-  introduction.md    un fichier par chapitre
+  course.json
+  introduction.md
   sorting.md
 ```
 
-`course.json` :
+### `course.json` Fields
 
-| Champ | Rôle |
+| Field | Description |
 |---|---|
-| `title` | Titre affiché |
-| `category` | Regroupe les cours dans le menu et le catalogue |
-| `icon` | Icône Bootstrap Icons |
-| `accessLevel` | `free` ou `premium` |
-| `description` | Une phrase : ce que le lecteur saura faire après le cours |
-| `tags` | Niveau, technologies |
-| `chapters` | Fichiers `.md`, **dans l'ordre de lecture** |
+| `title` | Display title |
+| `category` | Category used in the navigation menu and course catalog |
+| `icon` | Bootstrap Icons identifier |
+| `accessLevel` | `free` or `premium` |
+| `description` | One sentence describing what learners will be able to do after completing the course |
+| `tags` | Topics, technologies, and difficulty level |
+| `chapters` | Markdown filenames in reading order |
 
-L'`id` (nom du dossier) : minuscules, chiffres et `_`. Il apparaît dans l'URL (`/courses/<id>`) : ne le changez pas après publication.
+### Course ID
 
-## Écrire un chapitre
+The directory name serves as the course ID.
 
-- Un seul `#` (titre du chapitre) par fichier, puis des `##` et `###`. Ils alimentent la table des matières, la recherche et les liens vers un passage.
-- **Chaque titre doit être unique dans tout le cours** (tous les chapitres s'affichent sur une même page : « Key takeaways » deux fois rendrait les liens et la recherche ambigus). Écrivez « Key takeaways: sorting ». De même, le titre `#` ne doit pas avoir le même identifiant que le nom du fichier (`sorting.md` et `# Sorting` entrent en conflit : écrivez `# Sorting algorithms`). `npm run catalog` signale les deux cas.
-- Commencez par l'objectif du chapitre, finissez par « À retenir » et un quiz.
-- Une idée par paragraphe, un exemple avant la définition quand c'est possible.
-- Le code va dans des blocs avec le langage (`` ```c ``, `` ```js ``).
-- Un chapitre de moins de 50 mots est signalé comme à compléter par `npm run catalog`.
+Use lowercase letters, numbers, and underscores only.
 
-## Quiz dans un chapitre
+The ID is included in the course URL (`/courses/<id>`). Do not change it after publication.
 
-````markdown
+## Writing a Chapter
+
+Follow these guidelines:
+
+- Use one `#` heading for the chapter title, followed by `##` and `###` headings.
+- Headings are used to generate the table of contents, support search, and create links to specific sections.
+- **All headings must be unique across the entire course.** Since chapters are displayed on a single page, duplicate headings can cause ambiguity in navigation and search. For example, use `Key takeaways: sorting` instead of repeating `Key takeaways`.
+- The main `#` heading must also differ from the Markdown filename. For example, use `# Sorting Algorithms` in `sorting.md`, not `# Sorting`.
+- `npm run catalog` reports both types of heading conflicts.
+- State the learning objective at the beginning of each chapter.
+- End each chapter with key takeaways and a quiz.
+- Keep paragraphs focused on a single idea.
+- Use examples before definitions when appropriate.
+- Place code in fenced blocks with the appropriate language identifier (for example, `c` or `js`).
+- Chapters containing fewer than 50 words are flagged by `npm run catalog` for completion.
+
+## Chapter Quizzes
+
+Quizzes use the following Markdown syntax:
+
+```markdown
 ```quiz
-Quelle est la complexité de la recherche dichotomique ?
+What is the time complexity of binary search?
+
 - [ ] O(n)
 - [x] O(log n)
 - [ ] O(n²)
-> À chaque comparaison, la moitié des éléments est écartée.
+
+> Each comparison eliminates half of the remaining elements.
 ```
-````
+```
 
-- Une seule `[x]` : boutons radio. Plusieurs `[x]` : cases à cocher.
-- La ligne `>` (explication) est facultative.
-- Un quiz mal formé (pas de bonne réponse, moins de 2 choix) reste affiché comme un bloc de code : vous le verrez tout de suite en relisant.
-- Le résultat n'est pas encore conservé après la lecture (prévu avec les révisions espacées).
+### Quiz Rules
 
-## Ce qui est interdit ou ignoré
+- One `[x]` indicates a single-answer question (radio buttons).
+- Multiple `[x]` markers indicate a multiple-answer question (checkboxes).
+- The explanation line (`>`) is optional.
+- Invalid quizzes, including those without a correct answer or with fewer than two options, are displayed as code blocks.
+- Quiz results are not currently persisted. Result persistence is planned as part of the spaced-repetition feature.
 
-- Le HTML du Markdown est nettoyé par DOMPurify : les scripts et gestionnaires d'événements sont supprimés. Ne contournez pas ce mécanisme.
-- Changer le texte d'un passage que des lecteurs ont surligné retire son surlignage dans le cours (il reste dans leur carnet).
+## Content and Security Considerations
 
-## Vérifications avant la pull request
+- Markdown HTML is sanitized using DOMPurify. Scripts and event handlers are removed. Do not attempt to bypass this protection.
+- Editing text that readers have highlighted removes the corresponding highlight from the course. The saved highlight remains in the reader's notebook.
+
+## Pre-Submission Checks
+
+Run the following commands before opening a pull request:
 
 ```bash
-npm run catalog:check   # le catalogue commité est à jour
-npm run test:scripts    # les outils de cours
-npm test                # tests de l'application
+npm run catalog:check   # Verify that the committed catalog is up to date
+npm run test:scripts    # Test course-related scripts
+npm test                # Run the application test suite
 ```
 
-## Plus tard
+## Planned Improvements
 
-Un éditeur dans l'application (aperçu Markdown, import/export de « paquets de cours ») est prévu en phase 5. Tant qu'il n'existe pas, ce flux fichiers + pull request est la méthode.
+An in-app course editor, including Markdown preview and course package import/export, is planned for Phase 5.
+
+Until this feature is available, the file-based workflow and pull requests remain the standard method for creating and maintaining courses.
