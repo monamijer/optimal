@@ -12,11 +12,18 @@
 
 .hero { padding: clamp(2.5rem, 9vh, 6rem) 0 clamp(2.5rem, 7vh, 4.5rem); }
 h1 {
-  max-width: 19ch; margin: 0 0 1.1rem;
-  font: 400 clamp(2.7rem, 6.6vw, 5.2rem)/1 var(--font-display); letter-spacing: -0.035em;
-  font-variation-settings: 'opsz' 72;
+  position: relative; display: inline-block; max-width: 17ch; margin: 0 0 1.3rem;
+  font: 400 clamp(2.9rem, 7.4vw, 5.6rem)/1.02 var(--hand); letter-spacing: 0;
+  transform: rotate(-1.2deg); transform-origin: left bottom;
   text-wrap: balance;
 }
+.stroke { display: block; width: min(100%, 22rem); height: 0.7rem; margin: 0.2rem 0 0 0.2rem; overflow: visible; }
+.stroke path {
+  fill: none; stroke: var(--marker); stroke-width: 7; stroke-linecap: round; opacity: 0.95;
+  stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 0.9s 0.25s ease-out forwards;
+}
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .stroke path { animation: none; stroke-dashoffset: 0; } }
 .sub { max-width: 34rem; margin: 0 0 clamp(2.5rem, 6vh, 3.75rem); font: 400 1.15rem/1.55 var(--font-ui); color: var(--ink-soft); }
 
 .after { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin: 3.25rem 0 0; }
