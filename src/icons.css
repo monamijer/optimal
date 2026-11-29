@@ -32,6 +32,7 @@
 .bi-search::before { content: "\f52a"; }
 .bi-shield-lock-fill::before { content: "\f537"; }
 .bi-sun::before { content: "\f5a2"; }
+.bi-terminal::before { content: "\f5c3"; }
 .bi-trophy-fill::before { content: "\f5e6"; }
 .bi-upload::before { content: "\f603"; }
 .bi-x-lg::before { content: "\f659"; }
