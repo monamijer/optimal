@@ -1,1 +1,1 @@
-export type Role = 'STUDENT' | 'PROFESSOR' | null;
+export type Role = 'SUPERADMIN' | 'STUDENT' | 'PROFESSOR' | null;
