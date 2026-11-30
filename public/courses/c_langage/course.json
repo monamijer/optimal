@@ -17,7 +17,9 @@
     "functions-and-structure.md",
     "pointers-and-arrays.md",
     "structures.md",
-    "input-output.md"
+    "input-output.md",
+    "unix-interface.md",
+    "debugging.md"
   ],
   "i18n": {
     "fr": {
