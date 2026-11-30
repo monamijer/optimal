@@ -52,3 +52,11 @@ test('rejects a chapter without quiz and a translation with a different number o
   writeFileSync(join(dir, 'a', 'a.md'), '# x\n\nSome text.\n');
   assert.throws(() => buildCatalog(dir), /no quiz/);
 });
+
+test('rejects a code block that is never closed or swallows the next one', () => {
+  const dir = fixture({ a: { meta: valid, files: ['a.md'] } });
+  writeFileSync(join(dir, 'a', 'a.md'), '# x\n```quiz\n```\n```exercise\nQ?\n--- answer\n1\n--- hint\nh\n\n```exercise\nQ2?\n--- answer\n2\n```\n');
+  assert.throws(() => buildCatalog(dir), /opened at line 4 is not closed before line 11/);
+  writeFileSync(join(dir, 'a', 'a.md'), '# x\n```quiz\n```\n```c\nint x;\n');
+  assert.throws(() => buildCatalog(dir), /opened at line 4 is never closed/);
+});

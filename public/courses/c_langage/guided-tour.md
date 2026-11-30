@@ -186,6 +186,7 @@ What does this fragment print? Answer with the digits only: `for (int i = 0; i <
 i takes 0, 1, 2, 3, so the program prints 0, 2, 4 and 6 with nothing between them.
 --- hint
 The loop stops before i reaches 4.
+```
 
 
 ```exercise
@@ -196,6 +197,7 @@ A function receives an `int` parameter `n`, adds 1 to it, and returns. The calle
 Arguments are passed by value: the function changed its own copy.
 --- hint
 Does the function have the caller's variable, or a copy?
+```
 
 
 ```exercise
@@ -206,6 +208,7 @@ How many `char` elements does the array need to store the string "C" (the letter
 One element for the letter and one for the terminating '\0'.
 --- hint
 Strings end with a special character.
+```
 
 
 ## Key takeaways: guided tour
