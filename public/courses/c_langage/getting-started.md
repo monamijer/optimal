@@ -108,6 +108,7 @@ preprocessor
 The preprocessor handles every line that starts with # before the compiler proper sees the code.
 --- hint
 It runs before the compilation itself.
+```
 
 
 ```exercise
@@ -118,6 +119,7 @@ A program ends with `return 0;` in `main`. What exit status does the shell recei
 By convention 0 means success; any other value signals an error to scripts and tools.
 --- hint
 Success has the smallest possible value.
+```
 
 
 ## Key takeaways: getting started
