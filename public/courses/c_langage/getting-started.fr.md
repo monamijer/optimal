@@ -107,6 +107,7 @@ preprocessing
 Le préprocesseur traite toutes les lignes qui commencent par # avant que le compilateur proprement dit voie le code.
 --- hint
 Elle a lieu avant la compilation elle-même.
+```
 
 
 ```exercise
@@ -117,6 +118,7 @@ Un programme se termine par `return 0;` dans `main`. Quel code de sortie reçoit
 Par convention, 0 veut dire succès ; toute autre valeur signale une erreur aux scripts et aux outils.
 --- hint
 Le succès a la plus petite valeur possible.
+```
 
 
 ## À retenir : démarrer

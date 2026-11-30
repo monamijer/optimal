@@ -99,7 +99,10 @@
       "chapters": [
         "getting-started.md",
         "guided-tour.md",
-        "types-and-expressions.md"
+        "types-and-expressions.md",
+        "control-flow.md",
+        "functions-and-structure.md",
+        "pointers-and-arrays.md"
       ],
       "i18n": {
         "fr": {
@@ -109,8 +112,11 @@
       },
       "langs": {
         "fr": [
+          "control-flow.md",
+          "functions-and-structure.md",
           "getting-started.md",
           "guided-tour.md",
+          "pointers-and-arrays.md",
           "types-and-expressions.md"
         ]
       }

@@ -177,6 +177,7 @@ En C, quelle est la valeur de l'expression `7 / 2` ? Répondez par le nombre.
 Les deux opérandes sont des entiers : la division est entière et la partie décimale est abandonnée.
 --- hint
 Aucun des deux opérandes n'a de virgule.
+```
 
 
 ```exercise
@@ -187,6 +188,7 @@ Quelle est la valeur de `5 & 3` ? Répondez par le nombre.
 5 s'écrit 101 et 3 s'écrit 011 en binaire ; seul le dernier bit est à 1 dans les deux, le résultat est donc 001.
 --- hint
 Écrivez les deux nombres en binaire et gardez les bits à 1 dans les deux.
+```
 
 
 ```exercise
@@ -197,6 +199,7 @@ Quelle est la valeur de `1 << 4` ? Répondez par le nombre.
 Décaler de 4 vers la gauche multiplie par 2 quatre fois : 1 × 16.
 --- hint
 Chaque décalage à gauche double la valeur.
+```
 
 
 ```exercise
@@ -207,6 +210,7 @@ Un `unsigned char` contient 255 et vous ajoutez 1. Que contient-il maintenant ? 
 Les types non signés bouclent : 256 ne tient pas sur 8 bits, la valeur repart donc à 0.
 --- hint
 Le maximum d'une valeur non signée sur 8 bits est 255.
+```
 
 
 ## À retenir : types et expressions
