@@ -63,6 +63,15 @@ export function buildCatalog(coursesDir, warnings = []) {
             if (seen.has(key)) warnings.push(`${id}/${file}: le titre « ${heading[1]} » existe déjà dans ${seen.get(key)} (liens et recherche ambigus)`);
             else seen.set(key, file);
           }
+          // A fence must be closed by a bare ``` line before another one opens (an unclosed exercise swallows the rest of the page).
+          let open = 0;
+          source.split('\n').forEach((line, i) => {
+            if (!line.startsWith('```')) return;
+            if (!open) open = i + 1;
+            else if (line.trim() === '```') open = 0;
+            else errors.push(`${id}/${file}: the code block opened at line ${open} is not closed before line ${i + 1}`);
+          });
+          if (open) errors.push(`${id}/${file}: the code block opened at line ${open} is never closed`);
           // Every chapter ends with a quiz: it is what lets the learner move on to the next chapter.
           if (!/```quiz\n/.test(source)) errors.push(`${id}/${file}: chapter has no quiz block (each chapter needs at least one)`);
           // Code exercises: well-formed, and their `@include` files exist

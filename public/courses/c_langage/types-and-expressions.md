@@ -177,6 +177,7 @@ In C, what is the value of the expression `7 / 2`? Answer with the number.
 Both operands are integers, so the division is an integer division and the fraction is dropped.
 --- hint
 There is no decimal point in either operand.
+```
 
 
 ```exercise
@@ -187,6 +188,7 @@ What is the value of `5 & 3`? Answer with the number.
 5 is 101 and 3 is 011 in binary; only the last bit is set in both, so the result is 001.
 --- hint
 Write both numbers in binary and keep the bits set in both.
+```
 
 
 ```exercise
@@ -197,6 +199,7 @@ What is the value of `1 << 4`? Answer with the number.
 Shifting left by 4 multiplies by 2 four times: 1 × 16.
 --- hint
 Each left shift doubles the value.
+```
 
 
 ```exercise
@@ -207,6 +210,7 @@ An `unsigned char` holds 255 and you add 1. What does it hold now? Answer with t
 Unsigned types wrap around: 256 does not fit in 8 bits, so the value restarts at 0.
 --- hint
 The maximum of an 8-bit unsigned value is 255.
+```
 
 
 ## Key takeaways: types and expressions

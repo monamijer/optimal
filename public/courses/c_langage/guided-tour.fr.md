@@ -186,6 +186,7 @@ Qu'affiche ce fragment ? Répondez par les chiffres seulement : `for (int i = 0;
 i prend les valeurs 0, 1, 2, 3 : le programme affiche donc 0, 2, 4 et 6 sans rien entre eux.
 --- hint
 La boucle s'arrête avant que i atteigne 4.
+```
 
 
 ```exercise
@@ -196,6 +197,7 @@ Une fonction reçoit un paramètre `int` nommé `n`, lui ajoute 1, puis se termi
 Les arguments sont passés par valeur : la fonction a modifié sa propre copie.
 --- hint
 La fonction a-t-elle la variable de l'appelant, ou une copie ?
+```
 
 
 ```exercise
@@ -206,6 +208,7 @@ De combien d'éléments `char` le tableau a-t-il besoin pour stocker la chaîne 
 Un élément pour la lettre et un pour le '\0' final.
 --- hint
 Les chaînes se terminent par un caractère spécial.
+```
 
 
 ## À retenir : visite guidée
