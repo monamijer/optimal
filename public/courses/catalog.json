@@ -104,7 +104,9 @@
         "functions-and-structure.md",
         "pointers-and-arrays.md",
         "structures.md",
-        "input-output.md"
+        "input-output.md",
+        "unix-interface.md",
+        "debugging.md"
       ],
       "i18n": {
         "fr": {
@@ -115,13 +117,15 @@
       "langs": {
         "fr": [
           "control-flow.md",
+          "debugging.md",
           "functions-and-structure.md",
           "getting-started.md",
           "guided-tour.md",
           "input-output.md",
           "pointers-and-arrays.md",
           "structures.md",
-          "types-and-expressions.md"
+          "types-and-expressions.md",
+          "unix-interface.md"
         ]
       }
     },
