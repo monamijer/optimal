@@ -1,50 +1,60 @@
 # Optimal
 
-**Learn by doing. No account, no server: your progress stays in your browser.**
+<div align="center">
+  <p><strong>Learn by doing. No account, no server: your progress stays in your browser.</strong></p>
+  <p>Optimal is a free, open-source learning platform. Courses are plain Markdown files in this repository, with quizzes, short-answer exercises and spaced review built in. Everything runs in the browser (Angular 19), in English and French.</p>
+  <p><a href="https://monamijer.github.io/optimal/"><strong>→ Try it: monamijer.github.io/optimal</strong></a></p>
+  <p>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green" alt="License: MIT"></a>
+    <a href="https://angular.dev"><img src="https://img.shields.io/badge/Angular-19-red" alt="Angular 19"></a>
+    <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen" alt="PRs welcome"></a>
+  </p>
+  <img src="docs/img/home.png" alt="Home page with the binary search demo" width="900">
+</div>
 
-Optimal is a free, open-source learning platform. Courses are plain Markdown files in this repository, with quizzes, short-answer exercises and spaced review built in. Everything runs in the browser (Angular 19), in English and French.
-
-**[Try it: monamijer.github.io/optimal](https://monamijer.github.io/optimal/)**
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
-[![Angular 19](https://img.shields.io/badge/Angular-19-red)](https://angular.dev)
-[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
-
-![Home page with the binary search demo](docs/img/home.png)
+---
 
 ## Why it exists
 
-Most course material lives in scattered PDFs, or on platforms that need an account and a server. Optimal asks a different question: what if a course were a folder of Markdown files that anyone can read, fix and translate with a pull request, and the learning tools ran entirely on the learner's device?
+Most course material lives in scattered PDFs, or on platforms that need an account and a server.
 
-**What it shares with MDN and freeCodeCamp:** it is free, and anyone can fix or extend the content in the open.
+Optimal asks a different question: what if a course were a folder of Markdown files that anyone can read, fix and translate with a pull request, and the learning tools ran entirely on the learner's device?
+
+**What it shares with MDN and freeCodeCamp:**
+
+It is free, and anyone can fix or extend the content in the open.
 
 **What is different:**
 
-- Frontend only: no backend, no account needed to learn
-- Progress and notes live in your browser (IndexedDB) and can be exported to one file
-- The next chapter opens after you pass the chapter quiz (70%)
-- A few deep courses instead of a very large catalogue
+- 🖥️ Frontend only: no backend, no account needed to learn
+- 💾 Progress and notes live in your browser (IndexedDB) and can be exported to one file
+- 🔓 The next chapter opens after you pass the chapter quiz (70%)
+- 🎯 A few deep courses instead of a very large catalogue
 
 Optimal is small on purpose. It does not compete with their breadth; it explores a different design: local-first, content as code, learning by retrieval.
+
+---
 
 ## What is inside
 
 Five courses, each with objectives, worked examples, quizzes and exercises:
 
-- **C by practice**: the structure of *The C Programming Language*, built around a small key-value database, with every example compiled and run
+- **C by practice** — the structure of *The C Programming Language*, built around a small key-value database, with every example compiled and run
 - **Algorithms and data structures**
 - **Databases and SQL**
 - **Computer networking**
 - **Computer security**
 
-Learning tools:
+### Learning tools
 
-- **Quizzes with a gate**: pass 70% to open the next chapter; a failed quiz can be retaken after 24 hours (a nudge to review, not an anti-cheat system, since everything runs on the client)
+- **Quizzes with a gate** — pass 70% to open the next chapter; a failed quiz can be retaken after 24 hours (a nudge to review, not an anti-cheat system, since everything runs on the client)
 - **Short-answer exercises** with hints and explanations
 - **Spaced review** of questions you missed, and a **weak spots** page
 - **Personal notebook**, kept separate from the course content
-- **Backup**: export and import your data as one file
+- **Backup** — export and import your data as one file
 - Search, light and dark themes, English and French
+
+---
 
 ## Run it locally
 
@@ -55,7 +65,7 @@ npm install
 npm start          # http://localhost:4200
 ```
 
-Checks used before every pull request:
+### Checks used before every pull request
 
 ```bash
 npm run catalog:check   # validates every course and the generated catalog
@@ -63,6 +73,8 @@ npm run test:scripts    # tests for the build scripts
 npx ng test --watch=false
 npm run build
 ```
+
+---
 
 ## Contribute in 15 minutes
 
@@ -73,17 +85,27 @@ You do not need to know Angular. Most contributions are Markdown:
 - **Review a French translation** (the French is written by an AI assistant and needs native eyes)
 - **Write a new chapter or course**: `npm run course:new -- my_course "My course"`
 
+**Ready to contribute?**
+
 Look for issues labelled [`good first issue`](https://github.com/monamijer/optimal/labels/good%20first%20issue). Read [CONTRIBUTING.md](CONTRIBUTING.md), open a pull request, and your name goes in the contributors list.
+
+---
 
 ## Stack and principles
 
-Angular 19 (standalone components, signals), TypeScript, Bootstrap 5, Marked with DOMPurify (all Markdown is treated as untrusted), IndexedDB behind a `LearningStore` interface, and a build script that generates the course catalog from the content. The direction is in [docs/ROADMAP.md](docs/ROADMAP.md).
+Angular 19 (standalone components, signals), TypeScript, Bootstrap 5, Marked with DOMPurify (all Markdown is treated as untrusted), IndexedDB behind a `LearningStore` interface, and a build script that generates the course catalog from the content.
+
+The direction is in [docs/ROADMAP.md](docs/ROADMAP.md).
+
+---
 
 ## Known limits
 
-- Frontend only: there is no server, so no sync between devices (use the backup file) and quiz gates can be bypassed by a determined user
-- Browser storage can be cleared by the browser: export a backup now and then
-- Tested mainly in Chromium; Firefox and Safari reports are welcome
+- **Frontend only:** there is no server, so no sync between devices (use the backup file) and quiz gates can be bypassed by a determined user
+- **Browser storage:** can be cleared by the browser: export a backup now and then
+- **Browser compatibility:** tested mainly in Chromium; Firefox and Safari reports are welcome
+
+---
 
 ## License
 
