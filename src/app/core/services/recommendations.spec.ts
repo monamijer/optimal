@@ -41,6 +41,14 @@ describe('recommend', () => {
     expect(r).toEqual([{ kind: 'next-chapter', courseId: 'c', chapterId: 'b', retakeAt: undefined }]);
   });
 
+  it('never skips ahead: the suggestion is the first chapter whose quiz is not passed, never a later one', () => {
+    // a and c3 passed (for example from a restored backup), b not: the suggestion is b, which is the open chapter
+    const r = recommend(base({ attempts: { 'c:a': passed('a'), 'c:c3': passed('c3') } }));
+    expect(r).toEqual([{ kind: 'next-chapter', courseId: 'c', chapterId: 'b', retakeAt: undefined }]);
+    // nothing passed: the first chapter, not the last
+    expect(recommend(base({}))).toEqual([{ kind: 'next-chapter', courseId: 'c', chapterId: 'a', retakeAt: undefined }]);
+  });
+
   it('suggests another course when the last one is finished', () => {
     const attempts = { 'c:a': passed('a'), 'c:b': passed('b'), 'c:c3': passed('c3') };
     expect(recommend(base({ attempts }))).toEqual([{ kind: 'start-course' }]);
