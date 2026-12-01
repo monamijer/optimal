@@ -15,7 +15,9 @@
     "types-and-expressions.md",
     "control-flow.md",
     "functions-and-structure.md",
-    "pointers-and-arrays.md"
+    "pointers-and-arrays.md",
+    "structures.md",
+    "input-output.md"
   ],
   "i18n": {
     "fr": {

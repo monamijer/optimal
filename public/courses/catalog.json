@@ -102,7 +102,9 @@
         "types-and-expressions.md",
         "control-flow.md",
         "functions-and-structure.md",
-        "pointers-and-arrays.md"
+        "pointers-and-arrays.md",
+        "structures.md",
+        "input-output.md"
       ],
       "i18n": {
         "fr": {
@@ -116,7 +118,9 @@
           "functions-and-structure.md",
           "getting-started.md",
           "guided-tour.md",
+          "input-output.md",
           "pointers-and-arrays.md",
+          "structures.md",
           "types-and-expressions.md"
         ]
       }
