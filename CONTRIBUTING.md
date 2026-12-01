@@ -1,192 +1,178 @@
+# Contributing to Optimal
 
+Thanks for taking the time to contribute. Every useful improvement matters — from fixing a typo in a lesson to improving the application itself.
 
-# 🤝 Contributing to Optimal
-
-Thank you for your interest in contributing to **Optimal**.
-
-Optimal aims to provide a modern documentation platform for academic courses. Contributions that improve usability, performance, documentation, or developer experience are always welcome.
+Optimal is a free, open-source learning platform. Its courses are Markdown files in this repository, and its learning tools run in the browser. You can contribute to the course content without knowing Angular.
 
 ---
 
-# 🚀 Getting Started
+## Choose a way to contribute
 
-### 1. Fork the repository
+| If you want to… | A good place to start |
+|:--|:--|
+| Fix a typo or clarify a lesson | Edit a file under `public/courses/` |
+| Add or improve a quiz | Update a chapter's Markdown file |
+| Improve a French translation | Review the matching `.fr.md` file |
+| Fix a bug or improve the interface | Look through the application code |
+| Add a course or a chapter | Read [docs/ADDING-COURSES.md](docs/ADDING-COURSES.md) |
 
-Click the **Fork** button at the top-right of the repository.
+New contributors can start with issues labelled [`good first issue`](https://github.com/monamijer/optimal/labels/good%20first%20issue).
 
-### 2. Clone your fork
+## Getting started
+
+### 1. Fork and clone the repository
+
+Fork the project on GitHub, then clone your fork:
 
 ```bash
-git clone https://github.com/your-user-name/optimal.git
-````
+git clone https://github.com/<your-user-name>/optimal.git
+cd optimal
+```
 
-### 3. Install dependencies
+### 2. Install dependencies
 
 ```bash
 npm install
 ```
 
-### 4. Start the development server
+### 3. Start the development server
 
 ```bash
-ng serve
-```
-if you don't have angular installed on your pc 
-```bash
-npx ng serve
+npm start
 ```
 
-Open your browser at:
-
-```
-http://localhost:4200
-```
+Open [http://localhost:4200](http://localhost:4200) in your browser. The project runs its catalog and icon generation steps before starting.
 
 ---
 
-# ⏱ Contribute in 15 minutes (no Angular needed)
+## Contributing course content
 
-Courses are Markdown files in `public/courses/<course_id>/`. A chapter has an English file (`name.md`) and a French file (`name.fr.md`).
+You do not need Angular to improve a lesson. Course material lives in:
 
-1. Pick a small task: a typo, an unclear paragraph, a missing quiz question, or an issue labelled `good first issue`.
-2. Edit the Markdown file. A quiz is a fenced block:
+```text
+public/courses/<course_id>/
+```
+
+A chapter has an English Markdown file (`name.md`) and a French translation (`name.fr.md`).
+
+### A simple content contribution
+
+1. Choose a chapter and make a focused improvement: fix a typo, clarify an explanation, add a useful example, or improve a quiz question.
+2. Keep the English and French versions aligned when editing translated content.
+3. Preserve the existing Markdown and quiz conventions.
+4. Run the catalog check before opening your pull request:
+
+```bash
+npm run catalog:check
+```
+
+The check validates the course content and generated catalog. In particular, chapters need a quiz, English and French versions must have the same number of quizzes, and code fences must be closed.
+
+### Quiz format
+
+Quiz questions use a fenced `quiz` block. For example:
 
 ````markdown
-```quiz
+\`\`\`quiz
 Which expression is equal to a[3]?
 - [ ] a + 3
 - [x] *(a + 3)
 - [ ] &a + 3
 > The index is added to the address, then the result is dereferenced.
-```
+\`\`\`
 ````
 
-3. Run `npm run catalog:check`. It validates every course (each chapter needs a quiz, English and French must have the same number of quizzes, fences must be closed).
-4. Open a pull request. Say what you changed and what you checked.
-
-Your name is added to the contributors list.
+For more detail, see [docs/ADDING-COURSES.md](docs/ADDING-COURSES.md).
 
 ---
 
-# 🧱 Project Structure
+## Contributing to the application
 
-Optimal follows a **feature-based architecture**:
+The application is built with Angular 19 and TypeScript. Keep changes consistent with the existing architecture and conventions.
 
-```
+The main application code is organized under `src/app/`:
+
+```text
 src/app/
-│
 ├── core/       global services
 ├── layout/     layout components
 ├── shared/     reusable UI components
 └── features/   application features
 ```
 
-Example:
+When changing application code:
 
-```
-features/
-  courses/
-    models/
-    services/
-    pages/
-    components/
-```
+- Prefer standalone components and modern Angular patterns, including signals.
+- Keep components focused; put reusable logic in services where appropriate.
+- Follow the existing feature-based structure.
+- Use Bootstrap utilities where they fit the existing design.
+- Keep styles consistent and avoid unnecessary dependencies.
 
 ---
 
-# 🧑‍💻 Development Guidelines
+## Checks before opening a pull request
 
-Please follow these principles when contributing:
-
-### Code Quality
-
-* Write clear and maintainable code
-* Follow Angular best practices
-* Prefer modern Angular features (signals, standalone components)
-
-### Structure
-
-* Keep the feature-based architecture
-* Avoid placing business logic in components
-* Prefer services for reusable logic
-
-### Styling
-
-* Use Bootstrap utilities when possible
-* Keep styles simple and consistent
-
----
-
-# 🧪 Testing
-
-Before submitting changes, ensure the project builds successfully.
-
-Run tests with:
+Run the checks relevant to your changes. The full set used by the project is:
 
 ```bash
-ng test
+npm run catalog:check   # validates courses and the generated catalog
+npm run test:scripts    # tests the build scripts
+npx ng test --watch=false
+npm run build
 ```
 
----
-
-# 🔀 Pull Request Process
-
-1. Create a new branch
-
-```bash
-git checkout -b feature/your-feature
-```
-
-2. Make your changes
-
-3. Commit with a clear message
-
-```bash
-git commit -m "Add feature: description"
-```
-
-4. Push your branch
-
-```bash
-git push origin feature/your-feature
-```
-
-5. Open a **Pull Request**
-
-Please describe clearly what your changes do.
+Please do not submit a change that introduces failing checks. If a check cannot be run in your environment, mention that in the pull request.
 
 ---
 
-# 💡 Types of Contributions
+## Open a pull request
 
-We welcome contributions such as:
+1. Create a branch for your change:
 
-* new features
-* UI improvements
-* documentation improvements
-* bug fixes
-* performance optimizations
+   ```bash
+   git checkout -b docs/describe-your-change
+   ```
+
+2. Make your changes and run the relevant checks.
+3. Commit with a clear, concise message:
+
+   ```bash
+   git add .
+   git commit -m "docs: clarify database lesson"
+   ```
+
+4. Push your branch to your fork:
+
+   ```bash
+   git push origin docs/describe-your-change
+   ```
+
+5. Open a pull request against the `main` branch of this repository.
+
+In the pull request description, explain:
+
+- **What** you changed.
+- **Why** the change is useful.
+- **How** you checked it (include commands run, or explain what you could not run).
+
+For visual changes, include a screenshot when it helps reviewers understand the result. Keep pull requests focused: small, clearly scoped changes are easier to review.
 
 ---
 
-# 📬 Reporting Issues
+## Reporting bugs and requesting features
 
-If you find a bug or want to request a feature, please open an **Issue**.
+Open a [GitHub issue](https://github.com/monamijer/optimal/issues). For a bug report, include:
 
-When reporting a bug, include:
+- A clear description of the problem.
+- Steps to reproduce it.
+- What you expected to happen and what happened instead.
+- Browser and operating system details, when relevant.
+- A screenshot or error message, if useful.
 
-* a clear description
-* steps to reproduce
-* screenshots if possible
+For a feature request, describe the problem you want to solve before proposing a solution.
 
----
+## Community
 
-# ❤️ Code of Conduct
+Be respectful, constructive, and open to feedback. The goal is a welcoming project where people can learn from one another while improving the platform.
 
-Please be respectful and constructive when interacting with others.
-
-Our goal is to build a welcoming and collaborative open-source community.
-
----
-
-Thank you for helping improve **Optimal**.
+Thank you for helping make Optimal better.
