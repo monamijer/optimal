@@ -82,3 +82,19 @@ Pourquoi les données sont-elles découpées en paquets au lieu d'être envoyée
 - [ ] Parce que chaque paquet doit suivre le même chemin pour rester dans l'ordre
 > La commutation de paquets permet aux conversations de partager efficacement les liens, et les paquets peuvent suivre des chemins différents puis être réassemblés à l'arrivée.
 ```
+
+```quiz
+Quel type de réseau relie des sites distants à travers des villes ou des pays, comme internet lui-même ?
+- [ ] Un LAN (réseau local)
+- [x] Un WAN (réseau étendu)
+- [ ] Un point d'accès
+> Un LAN couvre un site local comme une maison ou un bureau, tandis qu'un WAN relie des sites distants sur une plus grande échelle.
+```
+
+```quiz
+Quel équipement réseau dirige les trames vers le bon port à l'intérieur d'un seul réseau local ?
+- [ ] Un routeur
+- [x] Un commutateur (switch)
+- [ ] Un serveur
+> Un commutateur relie les hôtes au sein d'un même réseau local et transmet les trames au port destinataire, tandis qu'un routeur achemine les paquets entre différents réseaux.
+```
