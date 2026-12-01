@@ -1,0 +1,26 @@
+<ul>
+  @for (r of rows(); track $index) {
+    <li>
+      @switch (r.rec.kind) {
+        @case ('fix-chapter') {
+          <a [routerLink]="['/courses', r.rec.courseId]" [fragment]="r.rec.chapterId">{{ 'weak.rec.fix' | t: { chapter: r.chapterTitle } }}</a>
+          <span class="why">{{ (r.rec.level === 'not-mastered' ? 'weak.rec.fix.bad' : 'weak.rec.fix.mid') | t: { percent: r.rec.percent, right: r.rec.right, total: r.rec.total } }}</span>
+        }
+        @case ('review') {
+          <a routerLink="/review">{{ 'weak.rec.review' | t: { count: r.rec.due } }}</a>
+          <span class="why">{{ 'weak.rec.review.why' | t }}</span>
+        }
+        @case ('next-chapter') {
+          <a [routerLink]="['/courses', r.rec.courseId]" [fragment]="r.rec.chapterId">{{ 'weak.rec.next' | t: { chapter: r.chapterTitle } }}</a>
+          <span class="why">
+            @if (r.rec.retakeAt) { {{ 'weak.rec.next.retake' | t: { when: dateTime(r.rec.retakeAt) } }} } @else { {{ 'weak.rec.next.why' | t: { course: r.courseTitle } }} }
+          </span>
+        }
+        @case ('start-course') {
+          <a routerLink="/courses">{{ 'weak.rec.start' | t }}</a>
+          <span class="why">{{ 'weak.rec.start.why' | t }}</span>
+        }
+      }
+    </li>
+  }
+</ul>
