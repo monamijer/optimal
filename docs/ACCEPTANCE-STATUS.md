@@ -1,0 +1,80 @@
+# Acceptance criteria: where Optimal stands
+
+Audit of the criteria in "Optimal 2.0" against the code on `main` (December 2026). Student-only parts (14-day plan, grading grid, deliverables) are left out on purpose.
+
+**Legend:** ✅ done and checked · 🟡 exists in code, not fully verified or partly covered · ❌ missing · ⚪ not applicable
+
+**How it was checked:** reading the code; 122 unit tests pass; a Chromium browser run (chapter navigation, quiz unlock chain through 13 chapters in EN and FR, desktop and mobile; page overflow on 10 pages at 320, 375, 768, 1366 and 1920px in EN and FR). Not run: Firefox, Safari, a real phone, a screen reader, an automated accessibility audit on this version, the deployed site.
+
+## 3. Learning experience
+
+| Item | Status | Notes |
+|---|---|---|
+| 3.1 One chapter at a time, Previous/Next, direct access from the table of contents, no new request for loaded chapters | ✅ | Checked in the browser (Next button through all chapters of the C course). Keyboard use not tested separately. |
+| 3.1 Chapter number and total shown | 🟡 | The chapter count is shown on the course page; a "chapter X of N" label while reading was not verified. |
+| 3.2 Progress: completed chapters, percentage, last visit | 🟡 | `ProgressService` stores completed chapters, percent and last visit; the course card shows the percentage. Distinct "not started / in progress / done" states are not shown as such. |
+| 3.3 Student dashboard | ❌ | The home page has a "resume" block only. No page with started/finished courses, global progress and reviews due. |
+| 3.4 Learning goals | ❌ | Nothing in the code. |
+| 3.5 Smart resume | 🟡 | Last course and chapter are stored and the home page offers to resume. Fallback when a chapter no longer exists: not verified. |
+
+## 4. Assessment and adaptive learning
+
+| Item | Status | Notes |
+|---|---|---|
+| 4.1 Quizzes: feedback, explanation, score, attempts, results kept | ✅ | Checked in the browser; attempts are stored per round, the first answer is official. |
+| 4.2 Knowledge gap detection | 🟡 | A **weak spots** page lists questions answered wrong and not yet mastered, plus overall accuracy. Missing: a success rate per notion (chapter) with the 80/50% thresholds from the criteria, the "not assessed" state, and a central threshold config. |
+| 4.3 Personalized recommendations | ❌ | Weak spots exist, but nothing recommends a next chapter or review with a reason. |
+| 4.4 Spaced review (Leitner) | ✅ | `QuizReviewService`, unit-tested (box changes, due dates, no duplicates). Persistence across browser restarts not tested in the browser this time. |
+| 4.5 Flashcards | ❌ | Not implemented (the review uses quiz questions). |
+| 4.6 Learning statistics | 🟡 | Overall official accuracy is shown on the weak spots page. No full statistics page (answered, mastered, to review, over time); mobile and non-color-only legibility of charts not applicable yet. |
+
+## 5. Knowledge organization
+
+| Item | Status | Notes |
+|---|---|---|
+| 5.1 Global search | 🟡 | Own index, accents and case ignored, results show course and chapter. Offline use is not possible yet (no service worker). Not browser-tested this time. |
+| 5.2 Notebook | 🟡 | Highlights with notes; edit and delete exist. Free-standing notes (not tied to a highlight), tying to a course or chapter and "kept when content is removed" were not verified. |
+| 5.3 Highlighting and annotations | 🟡 | Implemented (`highlight-dom`, unit-tested). Reopening the chapter from a highlight and survival of the rendered HTML after reload: not verified in the browser. |
+| 5.4 Table of contents | ✅ | Current chapter highlighted, headings of the open chapter, done and locked marks; heading id collisions are reported by the catalog check. Keyboard and mobile drawer not tested separately. |
+
+## 6. Content quality
+
+| Item | Status | Notes |
+|---|---|---|
+| 6.1 Markdown rendering, DOMPurify | ✅ | Marked + DOMPurify; no console errors on the pages visited. |
+| 6.2 Code blocks | 🟡 | Monospace, horizontal scroll, keyboard-focusable. **No copy button**, no syntax highlighting. |
+| 6.3 Math formulas | ❌ | No KaTeX. Only worth adding when a course needs formulas. |
+| 6.4 Course quality | 🟡 | The C course has objectives, examples, exercises, quizzes, key takeaways. The other four courses were not audited against the list. |
+
+## 7. UI, UX and accessibility
+
+| Item | Status | Notes |
+|---|---|---|
+| 7.1 Visual identity (variables, type scale) | 🟡 | CSS variables exist; a few hard-coded colors remain in 6 component stylesheets. |
+| 7.2 Reading interface | 🟡 | Fixed reading column, progress bar, table of contents. Not measured against each line. |
+| 7.3 Responsive | ✅ once #60 is merged (#52 fixed phones) | 10 pages x 5 widths x EN/FR measured: two real overflow bugs found (phones in French, tablets) and fixed in pull requests. Light theme only measured reliably. |
+| 7.4 Accessibility | 🟡 | Skip link, button labels, `prefers-reduced-motion`, visible focus in the parts seen. No automated audit run on this version; contrast, form errors and screen readers not verified. The skip link text "Aller au contenu" is hard-coded in French. |
+| 7.5 UI states (loading, empty, error) | 🟡 | Empty states exist on notebook, review and weak spots; network-error states not verified. |
+| 7.6 Dark mode | 🟡 | A theme service and toggle exist and the choice is stored. Contrast of tables and code in dark mode not verified. |
+| 7.7 Micro-interactions | 🟡 | Not audited. |
+
+## 8. Performance, storage, publication
+
+| Item | Status | Notes |
+|---|---|---|
+| 8.1 Performance | 🟡 | Lazy routes and cached chapters; no image or bundle audit this time. |
+| 8.2 Local storage | 🟡 | IndexedDB behind `LearningStore`, with an in-memory fallback. The fallback is **not announced to the learner as non-persistent** (only the browser's persistence flag is shown on the backup page). |
+| 8.3 Backup and restore | ✅ | Versioned JSON, SHA-256 checksum, 5 MB and 5000-record limits, merge and replace modes, corrupted files refused with a message. Unit-tested. |
+| 8.4 Offline mode | ❌ | No service worker or manifest. |
+| 8.5 GitHub Pages | 🟡 | Manual deploy works; the workflow copies `index.html` to `404.html` for deep links. Checked on the live site by the owner earlier; not re-checked now. The workflow only runs `icons:check` before building: unit tests and `catalog:check` are not enforced in CI (the build runs the catalog step). |
+| 8.6 Documentation | 🟡 | README rewritten and merged; this file is new. Screenshots should be refreshed to the deployed version. |
+
+## Suggested order (smallest meaningful step first)
+
+1. **Gap detection per chapter** with central thresholds (80/50%) and a "not assessed" state. The data already exists per chapter in the quiz attempts.
+2. **Recommendations**: for each weak chapter, a reason and a link to the chapter or the review. Never link to missing content.
+3. **Dashboard**: started/finished courses, reviews due, global progress, using real data only.
+4. **Copy button** on code blocks (no new dependency).
+5. **Offline** (service worker) and the **non-persistent storage notice**.
+6. **Accessibility audit** (axe) on the main pages, then fixes; move the hard-coded skip link text to the translation files.
+7. Goals, flashcards, KaTeX and syntax highlighting only if the previous steps are stable and a course needs them.
