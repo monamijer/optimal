@@ -18,16 +18,22 @@
 
 Most course material lives in scattered PDFs, or on platforms that need an account and a server.
 
-Optimal asks a different question: what if a course were a folder of Markdown files that anyone can read, fix and translate with a pull request, and the learning tools ran entirely on the learner's device?
+Optimal asks a different question:
 
-**What it shares with MDN and freeCodeCamp:** it is free, and anyone can fix or extend the content in the open.
+> What if a course were a folder of Markdown files that anyone can read, fix and translate with a pull request, and the learning tools ran entirely on the learner's device?
+
+**What it shares with MDN and freeCodeCamp:**
+
+It is free, and anyone can fix or extend the content in the open.
 
 **What is different:**
 
-- **Frontend only** — no backend, no account needed to learn
-- **Local-first** — progress and notes live in your browser (IndexedDB) and can be exported to one file
-- **Learning by retrieval** — the next chapter opens after you pass the chapter quiz (70%)
-- **Focused catalogue** — a few deep courses instead of a very large catalogue
+| | |
+|:--|:--|
+| 🖥️ **Frontend only** | No backend, no account needed to learn |
+| 💾 **Local-first** | Progress and notes live in your browser (IndexedDB) and can be exported to one file |
+| 🔓 **Progressive learning** | The next chapter opens after you pass the chapter quiz (70%) |
+| 🎯 **Focused content** | A few deep courses instead of a very large catalogue |
 
 Optimal is small on purpose. It does not compete with their breadth; it explores a different design: local-first, content as code, learning by retrieval.
 
@@ -37,13 +43,15 @@ Optimal is small on purpose. It does not compete with their breadth; it explores
 
 Five courses, each with objectives, worked examples, quizzes and exercises:
 
-- **C by practice** — the structure of *The C Programming Language*, built around a small key-value database, with every example compiled and run
-- **Algorithms and data structures**
-- **Databases and SQL**
-- **Computer networking**
-- **Computer security**
+| Course | |
+|:--|:--|
+| **C by practice** | The structure of *The C Programming Language*, built around a small key-value database, with every example compiled and run |
+| **Algorithms and data structures** | |
+| **Databases and SQL** | |
+| **Computer networking** | |
+| **Computer security** | |
 
-**Learning tools**
+### Learning tools
 
 - **Quizzes with a gate** — pass 70% to open the next chapter; a failed quiz can be retaken after 24 hours (a nudge to review, not an anti-cheat system, since everything runs on the client)
 - **Short-answer exercises** with hints and explanations
@@ -63,7 +71,7 @@ npm install
 npm start          # http://localhost:4200
 ```
 
-**Checks used before every pull request:**
+### Checks used before every pull request
 
 ```bash
 npm run catalog:check   # validates every course and the generated catalog
@@ -83,6 +91,8 @@ You do not need to know Angular. Most contributions are Markdown:
 - **Review a French translation** (the French is written by an AI assistant and needs native eyes)
 - **Write a new chapter or course**: `npm run course:new -- my_course "My course"`
 
+**Ready to contribute?**
+
 Look for issues labelled [`good first issue`](https://github.com/monamijer/optimal/labels/good%20first%20issue). Read [CONTRIBUTING.md](CONTRIBUTING.md), open a pull request, and your name goes in the contributors list.
 
 ---
@@ -97,9 +107,9 @@ The direction is in [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Known limits
 
-- **Frontend only** — there is no server, so no sync between devices (use the backup file) and quiz gates can be bypassed by a determined user
-- **Browser storage** — can be cleared by the browser: export a backup now and then
-- **Browser compatibility** — tested mainly in Chromium; Firefox and Safari reports are welcome
+- **Frontend only:** there is no server, so no sync between devices (use the backup file) and quiz gates can be bypassed by a determined user
+- **Browser storage:** can be cleared by the browser: export a backup now and then
+- **Browser compatibility:** tested mainly in Chromium; Firefox and Safari reports are welcome
 
 ---
 
