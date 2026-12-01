@@ -82,3 +82,19 @@ Why is data cut into packets instead of being sent as one continuous stream?
 - [ ] Because every packet must follow the same path to stay in order
 > Packet switching lets conversations share links efficiently, and packets can take different paths and be reassembled at the destination.
 ```
+
+```quiz
+Which type of network connects distant sites across cities or countries, such as the internet itself?
+- [ ] A LAN (local area network)
+- [x] A WAN (wide area network)
+- [ ] An access point
+> A LAN covers a single local site like a home or office, whereas a WAN connects distant sites across larger areas.
+```
+
+```quiz
+Which network device forwards frames to the right port inside a single local network?
+- [ ] A router
+- [x] A switch
+- [ ] A server
+> A switch connects hosts within one local network and directs frames to the destination port, while a router forwards packets between different networks.
+```
