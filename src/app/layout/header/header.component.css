@@ -61,6 +61,21 @@
   .top-links, .search-text, .search-key, .user-pill span { display: none; }
   .search { width: 40px; height: 40px; padding: 0; justify-content: center; background: transparent; }
   .brand { margin-right: 0; font-size: 1.4rem; }
+  .site-header-inner { gap: 0.15rem; }
+  .account-link { margin-left: 0; padding: 0.45rem 0.8rem; font-size: 0.88rem; }
+}
+
+/* Very narrow phones: the French "Se connecter" label must still fit next to the three icon buttons. */
+@media (max-width: 399px) {
+  .brand { font-size: 1.2rem; }
+  .icon-btn, .search { width: 36px; height: 36px; }
+  .lang-btn { min-width: 36px; padding: 0 0.25rem; }
+  .account-link { padding: 0.4rem 0.65rem; font-size: 0.82rem; }
+}
+@media (max-width: 339px) {
+  .site-header-inner { padding: 0 0.4rem; }
+  .brand { font-size: 1.1rem; margin-left: 0; }
+  .icon-btn, .search { width: 34px; height: 34px; }
 }
 
 .top-links .due {
