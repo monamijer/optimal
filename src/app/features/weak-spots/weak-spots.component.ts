@@ -10,6 +10,8 @@ import { ExerciseProgressService } from '../../core/services/exercise-progress.s
 import { parseQuiz } from '../../core/services/quiz-markdown';
 import { collectWeakSpots, officialAccuracy } from '../../core/services/weak-spots';
 import { ChapterMastery, MASTERY_THRESHOLDS, chapterMastery } from '../../core/services/mastery';
+import { Recommendation, recommend } from '../../core/services/recommendations';
+import { ProgressService } from '../../core/services/progress.service';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { TPipe } from '../../core/i18n/t.pipe';
 
@@ -35,6 +37,7 @@ interface WeakChapter {
   retakeAt?: number;
 }
 
+interface RecRow { rec: Recommendation; courseTitle: string; chapterTitle: string }
 interface MasteryRow extends ChapterMastery { chapterTitle: string }
 interface MasteryCourse { courseId: string; courseTitle: string; rows: MasteryRow[]; notAssessed: number }
 
@@ -55,6 +58,7 @@ export class WeakSpotsComponent implements OnInit {
   private attempts = inject(QuizAttemptService);
   private review = inject(QuizReviewService);
   private exercises = inject(ExerciseProgressService);
+  private progress = inject(ProgressService);
   private i18n = inject(I18nService);
 
   readonly loading = signal(true);
@@ -62,6 +66,7 @@ export class WeakSpotsComponent implements OnInit {
   readonly accuracy = signal({ right: 0, total: 0 });
   readonly weakCount = signal(0);
   readonly mastery = signal<MasteryCourse[]>([]);
+  readonly recs = signal<RecRow[]>([]);
   readonly thresholds = MASTERY_THRESHOLDS;
   readonly dueCount = computed(() => this.review.due().length);
   readonly unsolved = signal<{ courseId: string; chapterId: string; courseTitle: string; count: number }[]>([]);
@@ -80,7 +85,7 @@ export class WeakSpotsComponent implements OnInit {
   }
 
   async ngOnInit(): Promise<void> {
-    await Promise.all([this.attempts.ready, this.review.ready, this.exercises.ready, this.courses.ready]);
+    await Promise.all([this.attempts.ready, this.review.ready, this.exercises.ready, this.courses.ready, this.progress.ready]);
     const attempts = this.attempts.all();
     this.accuracy.set(officialAccuracy(attempts));
     const spots = collectWeakSpots(attempts, this.review.all());
@@ -122,6 +127,7 @@ export class WeakSpotsComponent implements OnInit {
       });
     }
     await this.buildMastery(attempts, files);
+    await this.buildRecommendations(attempts, files, now);
     this.chapters.set([...groups.values()].sort((a, b) => b.cards.length - a.cards.length || a.courseTitle.localeCompare(b.courseTitle)));
 
     const open = new Map<string, { courseId: string; chapterId: string; courseTitle: string; count: number }>();
@@ -156,5 +162,34 @@ export class WeakSpotsComponent implements OnInit {
       const assessed = new Set(rows.filter(r => r.level !== 'not-assessed').map(r => r.chapterId));
       return { courseId, courseTitle: course.title, rows, notAssessed: (course.chapters?.length ?? 0) - assessed.size };
     }));
+  }
+
+  private async titleOf(courseId: string, chapterId: string, files: Map<string, string | null>): Promise<string> {
+    const course = this.courses.getCourseById(courseId);
+    if (!course) return chapterId;
+    const path = this.courses.chapterPath(course, `${chapterId}.md`);
+    if (!files.has(path)) files.set(path, await firstValueFrom(this.http.get(path, { responseType: 'text' })).catch(() => null));
+    const md = files.get(path);
+    return (md && this.markdown.getHeadings(md).find(h => h.level === 1)?.text) || chapterId;
+  }
+
+  /** What to do next, with the reason, from the mastery just computed. Only existing chapters are offered. */
+  private async buildRecommendations(attempts: ReturnType<QuizAttemptService['all']>, files: Map<string, string | null>, now: number): Promise<void> {
+    const recs = recommend({
+      mastery: chapterMastery(attempts),
+      due: this.review.due().length,
+      lastCourseId: this.progress.last()?.courseId ?? null,
+      chapterIds: id => this.courses.getCourseById(id)?.chapters?.map(f => f.replace(/\.md$/, '')),
+      attempts,
+      now,
+    });
+    const rows: RecRow[] = [];
+    for (const rec of recs) {
+      const courseId = 'courseId' in rec ? rec.courseId : null;
+      const course = courseId ? this.courses.getCourseById(courseId) : undefined;
+      const chapterTitle = 'chapterId' in rec ? await this.titleOf(rec.courseId, rec.chapterId, files) : '';
+      rows.push({ rec, courseTitle: course?.title ?? '', chapterTitle });
+    }
+    this.recs.set(rows);
   }
 }
