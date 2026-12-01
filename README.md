@@ -1,264 +1,90 @@
+# Optimal
 
-# 🎓 Optimal
+**Learn by doing. No account, no server: your progress stays in your browser.**
 
- Transform academic course materials into a clean, structured and high-performance documentation platform.
- 
- [![Angular](https://img.shields.io/badge/Angular-19-red)](https://angular.dev)
- [![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)](https://www.typescriptlang.org)
- [![License](https://img.shields.io/badge/License-MIT-green)](https://opensource.org/licenses/MIT)
----
-#  OVERVIEW
- <p align="center">
+Optimal is a free, open-source learning platform. Courses are plain Markdown files in this repository, with quizzes, short-answer exercises and spaced review built in. Everything runs in the browser (Angular 19), in English and French.
 
-![stars](https://img.shields.io/github/stars/monamijer/optimal?style=for-the-badge)
-![forks](https://img.shields.io/github/forks/monamijer/optimal?style=for-the-badge)
-![last commit](https://img.shields.io/github/last-commit/monamijer/optimal?style=for-the-badge)
-![repo size](https://img.shields.io/github/repo-size/monamijer/optimal?style=for-the-badge)
-![license](https://img.shields.io/github/license/monamijer/optimal?style=for-the-badge)
-![visitors](https://komarev.com/ghpvc/?username=monamijer&repo=optimal&style=for-the-badge)
-![Top Language](https://img.shields.io/github/languages/top/monamijer/optimal?style=for-the-badge)
-![Code Size](https://img.shields.io/github/languages/code-size/monamijer/optimal?style=for-the-badge)
+**[Try it: monamijer.github.io/optimal](https://monamijer.github.io/optimal/)**
 
-</p>
+[![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
+[![Angular 19](https://img.shields.io/badge/Angular-19-red)](https://angular.dev)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
 
+![Home page with the binary search demo](docs/img/home.png)
 
-Optimal is a modern academic documentation platform designed to help students easily access, read and navigate university course materials.
+## Why it exists
 
-Inspired by the clarity and structure of MDN Web Docs Optimal replaces scattered PDFs and notes with a centralized documentation system built for learning.
+Most course material lives in scattered PDFs, or on platforms that need an account and a server. Optimal asks a different question: what if a course were a folder of Markdown files that anyone can read, fix and translate with a pull request, and the learning tools ran entirely on the learner's device?
 
----
+**What it shares with MDN and freeCodeCamp:** it is free, and anyone can fix or extend the content in the open.
 
+**What is different:**
 
-### 👨‍🎓 Student Focus
+- Frontend only: no backend, no account needed to learn
+- Progress and notes live in your browser (IndexedDB) and can be exported to one file
+- The next chapter opens after you pass the chapter quiz (70%)
+- A few deep courses instead of a very large catalogue
 
-- intuitive navigation
-- readable course pages
-- dynamic table of contents
-- scroll-aware navigation
+Optimal is small on purpose. It does not compete with their breadth; it explores a different design: local-first, content as code, learning by retrieval.
 
-### 👩‍🏫 Professor Focus
+## What is inside
 
-- simple course writing with Markdown
-- structured content organization
-- scalable course architecture
+Five courses, each with objectives, worked examples, quizzes and exercises:
 
-### ⚡ Performance Focus
+- **C by practice**: the structure of *The C Programming Language*, built around a small key-value database, with every example compiled and run
+- **Algorithms and data structures**
+- **Databases and SQL**
+- **Computer networking**
+- **Computer security**
 
-- Angular 19 modern architecture
-- optimized Markdown rendering
-- IntersectionObserver-based ScrollSpy
+Learning tools:
 
+- **Quizzes with a gate**: pass 70% to open the next chapter; a failed quiz can be retaken after 24 hours (a nudge to review, not an anti-cheat system, since everything runs on the client)
+- **Short-answer exercises** with hints and explanations
+- **Spaced review** of questions you missed, and a **weak spots** page
+- **Personal notebook**, kept separate from the course content
+- **Backup**: export and import your data as one file
+- Search, light and dark themes, English and French
 
-# 🔥 Core Features
+## Run it locally
 
-## 📖 Premium Markdown Rendering
-
-Courses are written using Markdown and transformed into clean documentation pages.
-
-Example:
-
-```markdown
-# Algorithms
-
-## Introduction
-Algorithms are fundamental to computer science.
-
-## Complexity
-We measure algorithm efficiency using complexity analysis.
-````
-
-Optimal automatically generates:
-
-* anchor links
-* dynamic table of contents
-* scroll navigation between sections
-
----
-
-## 🧭 Intelligent Navigation
-
-Optimal helps students explore course material efficiently.
-
-* **Dynamic Sidebar**
-  structured navigation for course modules
-
-* **Table of Contents + ScrollSpy**
-  highlights the current section while reading
-
-* **Breadcrumb Navigation**
-  keeps users aware of their location in the documentation
-
----
-
-## 🌗 Dark Mode
-
-Accessibility and comfort matter.
-
-Optimal supports:
-
-* automatic system preference detection
-* manual theme toggle
-* Bootstrap theme integration
-
----
-
-## ⚡ Modern Angular Architecture
-
-Optimal is built using the latest Angular ecosystem.
-
-* Angular 19
-* Signals
-* Standalone components
-* Modern control flow (`@if`, `@for`)
-* Lazy loaded features
-
-This ensures excellent performance and maintainability.
-
----
-
-# 🏗 Project Architecture
-
-Optimal follows a **feature-based scalable architecture**.
-
-```
-src/
-│
-├── app/
-│
-├── core/
-│   global services
-│   ├── markdown.service.ts
-│   ├── scrollspy.service.ts
-│   ├── theme.service.ts
-│
-├── layout/
-│   application layout
-│   ├── header/
-│   ├── sidebar/
-│
-├── shared/
-│   reusable UI components
-│
-└── features/
-    └── courses/
-        ├── models/
-        ├── services/
-        ├── pages/
-        └── components/
-```
-
-Course content is stored as Markdown files:
-
-```
-public/courses/
-```
-
----
-
-# 🚀 Getting Started
-
-### 1️⃣ Clone the repository
-
-```
+```bash
 git clone https://github.com/monamijer/optimal.git
-```
-
-### 2️⃣ Install dependencies
-
-```
+cd optimal
 npm install
+npm start          # http://localhost:4200
 ```
 
-### 3️⃣ Start development server
+Checks used before every pull request:
 
-```
-ng serve
-```
-if you don't have angular installed globally run:
-`
-```
-npx ng serve
+```bash
+npm run catalog:check   # validates every course and the generated catalog
+npm run test:scripts    # tests for the build scripts
+npx ng test --watch=false
+npm run build
 ```
 
-Open your browser at:
+## Contribute in 15 minutes
 
-```
-http://localhost:4200
-```
+You do not need to know Angular. Most contributions are Markdown:
 
----
+- **Fix a typo or an unclear sentence** in any chapter under `public/courses/`
+- **Add a quiz question** to a chapter (a fenced block, see [docs/ADDING-COURSES.md](docs/ADDING-COURSES.md))
+- **Review a French translation** (the French is written by an AI assistant and needs native eyes)
+- **Write a new chapter or course**: `npm run course:new -- my_course "My course"`
 
-# 🧪 Testing
+Look for issues labelled [`good first issue`](https://github.com/monamijer/optimal/labels/good%20first%20issue). Read [CONTRIBUTING.md](CONTRIBUTING.md), open a pull request, and your name goes in the contributors list.
 
-Run unit tests:
+## Stack and principles
 
-```
-ng test
-```
+Angular 19 (standalone components, signals), TypeScript, Bootstrap 5, Marked with DOMPurify (all Markdown is treated as untrusted), IndexedDB behind a `LearningStore` interface, and a build script that generates the course catalog from the content. The direction is in [docs/ROADMAP.md](docs/ROADMAP.md).
 
----
+## Known limits
 
-# 🛠 Tech Stack
+- Frontend only: there is no server, so no sync between devices (use the backup file) and quiz gates can be bypassed by a determined user
+- Browser storage can be cleared by the browser: export a backup now and then
+- Tested mainly in Chromium; Firefox and Safari reports are welcome
 
-| Technology | Purpose                   |
-| ---------- | ------------------------- |
-| Angular 19 | Frontend Framework        |
-| TypeScript | Type-safe development     |
-| Signals    | Reactive state management |
-| Marked     | Markdown parsing          |
-| DOMPurify  | HTML sanitization         |
-| Bootstrap  | UI framework              |
+## License
 
----
-
-# 🎯 Vision
-
-Optimal aims to evolve into a flexible academic knowledge platform where:
-
-* students can study efficiently
-* professors can publish structured course documentation
-* academic knowledge remains searchable and maintainable
-
-Future goals include:
-
-* advanced full-text search
-* collaborative content editing
-* versioned documentation
-* large academic knowledge bases
-
----
-
-# 🤝 Contributing
-
-Contributions are welcome and appreciated.
-
-To contribute:
-
-1. Fork the repository
-2. Create a new branch
-
-```
-git checkout -b feature/amazing-feature
-```
-
-3. Commit your changes
-
-```
-git commit -m "Add amazing feature"
-```
-
-4. Push your branch
-
-```
-git push origin feature/amazing-feature
-```
-
-5. Open a Pull Request
-
-Please read **CONTRIBUTING.md** before submitting changes.
-
----
-
-# 📄 License
-
-This project is licensed under the **MIT License**.
+[MIT](LICENSE)
