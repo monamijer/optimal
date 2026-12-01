@@ -87,7 +87,7 @@
     {
       "id": "c_langage",
       "title": "C by practice",
-      "description": "Learn C by building MiniBase, a small database: compiling, types, control flow, pointers, structures, files and the Unix interface. Follows the structure of The C Programming Language, with a use in the real world for every idea.",
+      "description": "Learn C by building MiniBase, a small database: compiling, types, control flow, pointers, structures, files and the Unix interface, with annexes: quick reference, standard library and the versions of C. Follows the structure of The C Programming Language, with a use in the real world for every idea.",
       "icon": "bi-terminal",
       "accessLevel": "free",
       "category": "Informatique fondamentale",
@@ -106,7 +106,10 @@
         "structures.md",
         "input-output.md",
         "unix-interface.md",
-        "debugging.md"
+        "debugging.md",
+        "reference-sheet.md",
+        "standard-library.md",
+        "c-versions.md"
       ],
       "i18n": {
         "fr": {
@@ -116,6 +119,7 @@
       },
       "langs": {
         "fr": [
+          "c-versions.md",
           "control-flow.md",
           "debugging.md",
           "functions-and-structure.md",
@@ -123,6 +127,8 @@
           "guided-tour.md",
           "input-output.md",
           "pointers-and-arrays.md",
+          "reference-sheet.md",
+          "standard-library.md",
           "structures.md",
           "types-and-expressions.md",
           "unix-interface.md"
