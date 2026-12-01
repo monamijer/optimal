@@ -34,8 +34,8 @@ export class MarkdownService {
     renderer.code = (code) =>
       (code.lang === 'quiz' ? renderQuiz(code.text, k => this.i18n.t(k), this.quizIndex++) : null) ??
       (code.lang === 'exercise' ? renderExercise(code.text, k => this.i18n.t(k), this.exerciseIndex++) : null) ??
-      // Long lines scroll sideways: the block must be reachable with the keyboard
-      defaultCode(code).replace(/^<pre/, '<pre tabindex="0"');
+      // Long lines scroll sideways: the block must be reachable with the keyboard. A copy button sits above each block.
+      this.codeBlock(defaultCode(code).replace(/^<pre/, '<pre tabindex="0"'));
     marked.use({ renderer });
   }
   toSlug(text: string): string{
@@ -68,6 +68,12 @@ export class MarkdownService {
         .filter((t: any) => t.type === 'code' && t.lang === 'exercise')
         .map((t: any) => parseExercise(t.text as string));
     }
+  /** Wraps a rendered code block with its copy button. The label is a CSS pseudo-element, so it never becomes page text. */
+  private codeBlock(pre: string): string {
+    const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    return `<div class="code-block"><button type="button" class="code-copy" data-label="${esc(this.i18n.t('code.copy'))}" aria-label="${esc(this.i18n.t('code.aria'))}"></button>${pre}<span class="visually-hidden code-status" role="status"></span></div>`;
+  }
+
     getHeadings(content: string){
       const tokens = marked.lexer(content);
       return tokens
