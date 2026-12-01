@@ -44,6 +44,30 @@ http://localhost:4200
 
 ---
 
+# ⏱ Contribute in 15 minutes (no Angular needed)
+
+Courses are Markdown files in `public/courses/<course_id>/`. A chapter has an English file (`name.md`) and a French file (`name.fr.md`).
+
+1. Pick a small task: a typo, an unclear paragraph, a missing quiz question, or an issue labelled `good first issue`.
+2. Edit the Markdown file. A quiz is a fenced block:
+
+````markdown
+```quiz
+Which expression is equal to a[3]?
+- [ ] a + 3
+- [x] *(a + 3)
+- [ ] &a + 3
+> The index is added to the address, then the result is dereferenced.
+```
+````
+
+3. Run `npm run catalog:check`. It validates every course (each chapter needs a quiz, English and French must have the same number of quizzes, fences must be closed).
+4. Open a pull request. Say what you changed and what you checked.
+
+Your name is added to the contributors list.
+
+---
+
 # 🧱 Project Structure
 
 Optimal follows a **feature-based architecture**:
