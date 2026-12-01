@@ -3,7 +3,7 @@
 <div align="center">
   <p><strong>Learn by doing. No account, no server: your progress stays in your browser.</strong></p>
   <p>Optimal is a free, open-source learning platform. Courses are plain Markdown files in this repository, with quizzes, short-answer exercises and spaced review built in. Everything runs in the browser (Angular 19), in English and French.</p>
-  <p><a href="https://monamijer.github.io/optimal/"><strong>Try it: monamijer.github.io/optimal</strong></a></p>
+  <p><a href="https://monamijer.github.io/optimal/"><strong>→ Try it: monamijer.github.io/optimal</strong></a></p>
   <p>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green" alt="License: MIT"></a>
     <a href="https://angular.dev"><img src="https://img.shields.io/badge/Angular-19-red" alt="Angular 19"></a>
@@ -18,9 +18,7 @@
 
 Most course material lives in scattered PDFs, or on platforms that need an account and a server.
 
-Optimal asks a different question:
-
-> What if a course were a folder of Markdown files that anyone can read, fix and translate with a pull request, and the learning tools ran entirely on the learner's device?
+Optimal asks a different question: what if a course were a folder of Markdown files that anyone can read, fix and translate with a pull request, and the learning tools ran entirely on the learner's device?
 
 **What it shares with MDN and freeCodeCamp:**
 
@@ -28,12 +26,10 @@ It is free, and anyone can fix or extend the content in the open.
 
 **What is different:**
 
-| | |
-|:--|:--|
-| 🖥️ **Frontend only** | No backend, no account needed to learn |
-| 💾 **Local-first** | Progress and notes live in your browser (IndexedDB) and can be exported to one file |
-| 🔓 **Progressive learning** | The next chapter opens after you pass the chapter quiz (70%) |
-| 🎯 **Focused content** | A few deep courses instead of a very large catalogue |
+- 🖥️ Frontend only: no backend, no account needed to learn
+- 💾 Progress and notes live in your browser (IndexedDB) and can be exported to one file
+- 🔓 The next chapter opens after you pass the chapter quiz (70%)
+- 🎯 A few deep courses instead of a very large catalogue
 
 Optimal is small on purpose. It does not compete with their breadth; it explores a different design: local-first, content as code, learning by retrieval.
 
@@ -43,13 +39,11 @@ Optimal is small on purpose. It does not compete with their breadth; it explores
 
 Five courses, each with objectives, worked examples, quizzes and exercises:
 
-| Course | |
-|:--|:--|
-| **C by practice** | The structure of *The C Programming Language*, built around a small key-value database, with every example compiled and run |
-| **Algorithms and data structures** | |
-| **Databases and SQL** | |
-| **Computer networking** | |
-| **Computer security** | |
+- **C by practice** — the structure of *The C Programming Language*, built around a small key-value database, with every example compiled and run
+- **Algorithms and data structures**
+- **Databases and SQL**
+- **Computer networking**
+- **Computer security**
 
 ### Learning tools
 
