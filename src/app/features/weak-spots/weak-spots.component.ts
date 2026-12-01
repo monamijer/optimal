@@ -9,6 +9,7 @@ import { QuizReviewService } from '../../core/services/quiz-review.service';
 import { ExerciseProgressService } from '../../core/services/exercise-progress.service';
 import { parseQuiz } from '../../core/services/quiz-markdown';
 import { collectWeakSpots, officialAccuracy } from '../../core/services/weak-spots';
+import { ChapterMastery, MASTERY_THRESHOLDS, chapterMastery } from '../../core/services/mastery';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { TPipe } from '../../core/i18n/t.pipe';
 
@@ -34,6 +35,9 @@ interface WeakChapter {
   retakeAt?: number;
 }
 
+interface MasteryRow extends ChapterMastery { chapterTitle: string }
+interface MasteryCourse { courseId: string; courseTitle: string; rows: MasteryRow[]; notAssessed: number }
+
 const plain = (s: string) => s.replace(/`/g, '');
 
 /** What the learner got wrong in official quiz attempts and has not mastered since, grouped by chapter. */
@@ -57,6 +61,8 @@ export class WeakSpotsComponent implements OnInit {
   readonly chapters = signal<WeakChapter[]>([]);
   readonly accuracy = signal({ right: 0, total: 0 });
   readonly weakCount = signal(0);
+  readonly mastery = signal<MasteryCourse[]>([]);
+  readonly thresholds = MASTERY_THRESHOLDS;
   readonly dueCount = computed(() => this.review.due().length);
   readonly unsolved = signal<{ courseId: string; chapterId: string; courseTitle: string; count: number }[]>([]);
 
@@ -115,6 +121,7 @@ export class WeakSpotsComponent implements OnInit {
         nextReview: s.due && Date.parse(s.due) > now ? s.due : undefined,
       });
     }
+    await this.buildMastery(attempts, files);
     this.chapters.set([...groups.values()].sort((a, b) => b.cards.length - a.cards.length || a.courseTitle.localeCompare(b.courseTitle)));
 
     const open = new Map<string, { courseId: string; chapterId: string; courseTitle: string; count: number }>();
@@ -129,5 +136,25 @@ export class WeakSpotsComponent implements OnInit {
     }
     this.unsolved.set([...open.values()].sort((a, b) => b.count - a.count));
     this.loading.set(false);
+  }
+
+  /** Mastery per chapter for the courses the learner has started, plus how many chapters were never assessed. */
+  private async buildMastery(attempts: ReturnType<QuizAttemptService['all']>, files: Map<string, string | null>): Promise<void> {
+    const byCourse = new Map<string, MasteryRow[]>();
+    for (const m of chapterMastery(attempts)) {
+      const course = this.courses.getCourseById(m.courseId);
+      const file = `${m.chapterId}.md`;
+      if (!course?.chapters?.includes(file)) continue; // stale entry: the chapter no longer exists
+      const path = this.courses.chapterPath(course, file);
+      if (!files.has(path)) files.set(path, await firstValueFrom(this.http.get(path, { responseType: 'text' })).catch(() => null));
+      const md = files.get(path);
+      const chapterTitle = (md && this.markdown.getHeadings(md).find(h => h.level === 1)?.text) || m.chapterId;
+      byCourse.set(m.courseId, [...(byCourse.get(m.courseId) ?? []), { ...m, chapterTitle }]);
+    }
+    this.mastery.set([...byCourse.entries()].map(([courseId, rows]) => {
+      const course = this.courses.getCourseById(courseId)!;
+      const assessed = new Set(rows.filter(r => r.level !== 'not-assessed').map(r => r.chapterId));
+      return { courseId, courseTitle: course.title, rows, notAssessed: (course.chapters?.length ?? 0) - assessed.size };
+    }));
   }
 }
