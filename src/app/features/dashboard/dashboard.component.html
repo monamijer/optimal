@@ -1,0 +1,64 @@
+<header class="db-head">
+  <h1>{{ 'dash.title' | t }}</h1>
+  <p>{{ 'dash.sub' | t }}</p>
+</header>
+
+@if (loading()) {
+  <p class="db-state" role="status">{{ 'review.loading' | t }}</p>
+} @else if (!started()) {
+  <div class="db-empty">
+    <p>{{ 'dash.empty1' | t }}</p>
+    <p>{{ 'dash.empty2' | t }}</p>
+    <a routerLink="/courses" class="db-btn">{{ 'nb.browse' | t }}</a>
+  </div>
+} @else {
+  <dl class="db-stats">
+    <div>
+      <dt>{{ 'dash.overall' | t }}</dt>
+      <dd>{{ overall().percent }}&#8239;%<small>{{ 'dash.overall.of' | t: { done: overall().done, total: overall().total } }}</small></dd>
+    </div>
+    <div><dt>{{ 'weak.due' | t }}</dt><dd>{{ due() }}</dd></div>
+    <div><dt>{{ 'dash.rework' | t }}</dt><dd>{{ toRework() }}</dd></div>
+  </dl>
+  <p class="db-help">{{ 'dash.doneHelp' | t }}</p>
+
+  @if (next().length) {
+    <section class="db-block" aria-labelledby="db-next-h">
+      <h2 id="db-next-h">{{ 'weak.next' | t }}</h2>
+      <app-recommendation-list [rows]="next()" />
+      <a routerLink="/weak-spots" class="db-more">{{ 'dash.seeAll' | t }}</a>
+    </section>
+  }
+
+  <section class="db-block" aria-labelledby="db-prog-h">
+    <h2 id="db-prog-h">{{ 'dash.inprogress' | t }}</h2>
+    @if (!inProgress().length) {
+      <p class="db-none">{{ 'dash.none.inprogress' | t }}</p>
+    }
+    <ul class="db-courses">
+      @for (c of inProgress(); track c.courseId) {
+        <li>
+          <a [routerLink]="['/courses', c.courseId]">{{ c.title }}</a>
+          <span class="db-meta">{{ 'dash.chapters' | t: { done: c.done, total: c.total } }} · {{ 'dash.passed' | t: { passed: c.passed } }}@if (c.visitedAt) { · {{ 'dash.lastVisit' | t: { date: date(c.visitedAt) } }} }</span>
+          <span class="db-bar" role="progressbar" [attr.aria-valuenow]="c.percent" aria-valuemin="0" aria-valuemax="100" [attr.aria-label]="c.title"><span [style.width.%]="c.percent"></span></span>
+          <span class="db-pct">{{ c.percent }}&#8239;%</span>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section class="db-block" aria-labelledby="db-done-h">
+    <h2 id="db-done-h">{{ 'dash.completed' | t }}</h2>
+    @if (!completed().length) {
+      <p class="db-none">{{ 'dash.none.completed' | t }}</p>
+    }
+    <ul class="db-courses">
+      @for (c of completed(); track c.courseId) {
+        <li>
+          <a [routerLink]="['/courses', c.courseId]"><i class="bi bi-check-circle-fill" aria-hidden="true"></i> {{ c.title }}</a>
+          <span class="db-meta">{{ 'dash.chapters' | t: { done: c.done, total: c.total } }}</span>
+        </li>
+      }
+    </ul>
+  </section>
+}
