@@ -12,6 +12,7 @@
 .bi-check-circle-fill::before { content: "\f26a"; }
 .bi-circle::before { content: "\f28a"; }
 .bi-code-slash::before { content: "\f2c6"; }
+.bi-dash-circle::before { content: "\f2e6"; }
 .bi-database-fill::before { content: "\f8be"; }
 .bi-download::before { content: "\f30a"; }
 .bi-envelope::before { content: "\f32f"; }
