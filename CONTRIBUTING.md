@@ -73,13 +73,13 @@ The check validates the course content and generated catalog. In particular, cha
 Quiz questions use a fenced `quiz` block. For example:
 
 ````markdown
-\`\`\`quiz
+```quiz
 Which expression is equal to a[3]?
 - [ ] a + 3
 - [x] *(a + 3)
 - [ ] &a + 3
 > The index is added to the address, then the result is dereferenced.
-\`\`\`
+```
 ````
 
 For more detail, see [docs/ADDING-COURSES.md](docs/ADDING-COURSES.md).
