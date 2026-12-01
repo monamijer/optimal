@@ -28,3 +28,12 @@
 .ws-meta { margin: 0.6rem 0 0; font: 400 0.82rem var(--font-ui); color: var(--ink-soft); }
 .ws-plain li { margin: 0 0 0.4rem; font: 400 0.95rem var(--font-ui); }
 .ws-plain a { color: var(--pen); }
+
+.ws-mastery-help { margin: 0 0 1rem; font: 400 0.9rem/1.5 var(--font-ui); color: var(--ink-soft); }
+.ws-course-h { margin: 1rem 0 0.5rem; font: 600 0.95rem var(--font-ui); color: var(--ink-soft); }
+.ws-mastery li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 1rem; padding: 0.4rem 0; border-bottom: 1px solid var(--line); }
+.ws-level { font: 500 0.88rem var(--font-ui); white-space: nowrap; }
+.ws-level[data-level='mastered'] { color: #2f7d4f; }
+.ws-level[data-level='reinforce'] { color: #8a6100; }
+.ws-level[data-level='not-mastered'] { color: #b3402a; }
+.ws-level[data-level='not-assessed'] { color: var(--ink-soft); }

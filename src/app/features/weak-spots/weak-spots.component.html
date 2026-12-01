@@ -22,6 +22,35 @@
     <a routerLink="/review" class="ws-btn">{{ 'weak.reviewNow' | t: { count: dueCount() } }}</a>
   }
 
+  @if (mastery().length) {
+    <section class="ws-chapter" aria-labelledby="ws-mastery-h">
+      <h2 id="ws-mastery-h">{{ 'weak.mastery' | t }}</h2>
+      <p class="ws-mastery-help">{{ 'weak.masteryHelp' | t: { mastered: thresholds.mastered, reinforce: thresholds.reinforce } }}</p>
+      @for (c of mastery(); track c.courseId) {
+        <h3 class="ws-course-h">{{ c.courseTitle }}</h3>
+        <ul class="ws-plain ws-mastery">
+          @for (r of c.rows; track r.chapterId) {
+            <li>
+              <a [routerLink]="['/courses', r.courseId]" [fragment]="r.chapterId">{{ r.chapterTitle }}</a>
+              <span class="ws-level" [attr.data-level]="r.level">
+                @switch (r.level) {
+                  @case ('mastered') { <i class="bi bi-check-circle-fill" aria-hidden="true"></i> }
+                  @case ('reinforce') { <i class="bi bi-arrow-repeat" aria-hidden="true"></i> }
+                  @case ('not-mastered') { <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i> }
+                  @default { <i class="bi bi-dash-circle" aria-hidden="true"></i> }
+                }
+                {{ 'weak.level.' + r.level | t }}@if (r.percent !== null) { · {{ r.percent }}&#8239;% ({{ r.right }}/{{ r.total }}) }
+              </span>
+            </li>
+          }
+        </ul>
+        @if (c.notAssessed > 0) {
+          <p class="ws-meta">{{ 'weak.notAssessed' | t: { count: c.notAssessed } }}</p>
+        }
+      }
+    </section>
+  }
+
   @if (!chapters().length) {
     <div class="ws-empty">
       <p>{{ 'weak.clean1' | t }}</p>
