@@ -27,6 +27,45 @@ describe('CourseSectionComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  describe('code blocks', () => {
+    const code = '```c\nint main(void)\n{\n    return 0;\n}\n```';
+    let root: HTMLElement;
+    beforeEach(() => {
+      fixture.componentRef.setInput('section', { id: 'c', title: 'C', content: code });
+      fixture.detectChanges();
+      root = fixture.nativeElement;
+    });
+
+    it('puts one copy button, reachable by keyboard and named, on the block', () => {
+      const buttons = root.querySelectorAll<HTMLButtonElement>('.code-block .code-copy');
+      expect(buttons.length).toBe(1);
+      expect(buttons[0].type).toBe('button');
+      expect(buttons[0].getAttribute('aria-label')).toBe('Copier le code');
+      expect(root.querySelector('.code-block pre')?.getAttribute('tabindex')).toBe('0');
+    });
+
+    it('copies exactly the code shown, then confirms and goes back', async () => {
+      jasmine.clock().install();
+      const write = spyOn(navigator.clipboard, 'writeText').and.resolveTo();
+      const shown = root.querySelector('.code-block pre code')!.textContent;
+      const button = root.querySelector<HTMLButtonElement>('.code-copy')!;
+      button.click();
+      await Promise.resolve(); await Promise.resolve();
+      expect(write).toHaveBeenCalledOnceWith(shown!);
+      expect(shown).toContain('    return 0;');
+      expect(button.dataset['label']).toBe('Copié');
+      expect(root.querySelector('.code-status')?.textContent).toBe('Copié');
+      jasmine.clock().tick(2100);
+      expect(button.dataset['label']).toBe('Copier');
+      expect(root.querySelector('.code-status')?.textContent).toBe('');
+      jasmine.clock().uninstall();
+    });
+
+    it('does not add the label to the page text', () => {
+      expect(root.querySelector('.code-block')?.textContent).not.toContain('Copier');
+    });
+  });
+
   describe('quiz', () => {
     const quiz = '```quiz\nQuestion ?\n- [ ] faux\n- [x] vrai\n> Parce que.\n```';
     let root: HTMLElement;
