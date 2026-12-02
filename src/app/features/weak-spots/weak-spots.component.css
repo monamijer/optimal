@@ -38,6 +38,3 @@
 .ws-level[data-level='not-mastered'] { color: #b3402a; }
 .ws-level[data-level='not-assessed'] { color: var(--ink-soft); }
 
-.ws-recs li { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
-.ws-recs a { font: 500 1rem var(--font-ui); }
-.ws-why-rec { font: 400 0.88rem/1.45 var(--font-ui); color: var(--ink-soft); }
