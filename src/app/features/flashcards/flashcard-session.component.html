@@ -1,0 +1,35 @@
+<nav class="fc-back"><a routerLink="/flashcards">{{ 'fc.back' | t }}</a></nav>
+<h1>{{ 'fc.sessionTitle' | t: { course: title() } }}</h1>
+
+@if (loading()) {
+  <p class="fc-state" role="status">{{ 'review.loading' | t }}</p>
+} @else if (!cards().length) {
+  <p class="fc-none">{{ 'fc.none' | t }}</p>
+  <a class="fc-btn" routerLink="/courses/{{ courseId() }}">{{ 'fc.toCourse' | t }}</a>
+} @else if (finished()) {
+  <section class="fc-done" aria-labelledby="fc-done-h">
+    <h2 id="fc-done-h">{{ 'fc.done' | t }}</h2>
+    <p>{{ 'fc.doneCounts' | t: { missed: counts()[0], almost: counts()[1], known: counts()[2] } }}</p>
+    <p class="fc-note">{{ 'fc.selfNote' | t }}</p>
+    <button type="button" class="fc-btn" (click)="start()">{{ 'fc.again' | t }}</button>
+    <a class="fc-link" routerLink="/flashcards">{{ 'fc.back' | t }}</a>
+  </section>
+} @else {
+  <p class="fc-progress" role="status">{{ 'fc.progress' | t: { n: position() + 1, total: cards().length } }}</p>
+  <article class="fc-card">
+    <div #question tabindex="-1" class="fc-front" [innerHTML]="front()"></div>
+    @if (!revealed()) {
+      <button type="button" class="fc-btn" (click)="reveal()">{{ 'fc.reveal' | t }}</button>
+    } @else {
+      <div #answer tabindex="-1" class="fc-back-face" role="group" [attr.aria-label]="'fc.answer' | t">
+        <div [innerHTML]="back()"></div>
+      </div>
+      <fieldset class="fc-rate">
+        <legend>{{ 'fc.rateLegend' | t }}</legend>
+        @for (l of levels; track l) {
+          <button type="button" class="fc-rate-btn" (click)="rate(l)">{{ 'fc.level.' + l | t }}</button>
+        }
+      </fieldset>
+    }
+  </article>
+}

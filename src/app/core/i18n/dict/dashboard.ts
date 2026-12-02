@@ -2,6 +2,16 @@ import type { Entry } from './index';
 
 export const DASHBOARD: Entry = {
   fr: {
+    'fc.nav': 'Flashcards', 'crumb.flashcards': 'Flashcards',
+    'fc.title': 'Flashcards',
+    'fc.sub': 'Retrouvez les questions de quiz que vous avez déjà passés, sans choix de réponses : rappelez-vous la réponse, révélez-la, puis notez-vous. Cette note reste dans ce navigateur et ne change ni vos résultats de quiz ni le déblocage des chapitres.',
+    'fc.counts': '{total} cartes : {unseen} jamais vues, {missed} ratées, {almost} presque, {known} sues.',
+    'fc.start': 'Commencer', 'fc.none': 'Aucune carte pour le moment. Passez le quiz d’un chapitre de ce cours : ses questions deviendront des cartes.',
+    'fc.toCourse': 'Aller au cours', 'fc.back': 'Retour aux paquets', 'fc.sessionTitle': 'Flashcards : {course}',
+    'fc.progress': 'Carte {n} sur {total}', 'fc.answer': 'Réponse', 'fc.reveal': 'Afficher la réponse',
+    'fc.rateLegend': 'Comment était-ce ?', 'fc.level.0': 'Raté', 'fc.level.1': 'Presque', 'fc.level.2': 'Su',
+    'fc.done': 'Session terminée', 'fc.doneCounts': '{missed} ratées, {almost} presque, {known} sues.',
+    'fc.selfNote': 'Ces notes sont les vôtres : elles servent à choisir les cartes de la prochaine session.', 'fc.again': 'Nouvelle session',
     'dash.nav': 'Tableau de bord', 'crumb.dashboard': 'Tableau de bord',
     'dash.title': 'Mon tableau de bord',
     'dash.sub': 'Où vous en êtes : vos cours, votre progression, ce qu’il faut réviser et la suite. Tout vient de ce que vous avez réellement fait dans ce navigateur.',
@@ -15,6 +25,16 @@ export const DASHBOARD: Entry = {
     'dash.chapters': '{done} chapitres sur {total}', 'dash.passed': '{passed} quiz réussis', 'dash.lastVisit': 'dernière visite le {date}',
   },
   en: {
+    'fc.nav': 'Flashcards', 'crumb.flashcards': 'Flashcards',
+    'fc.title': 'Flashcards',
+    'fc.sub': 'Revisit the quiz questions you have already taken, without answer choices: recall the answer, reveal it, then rate yourself. Your rating stays in this browser and changes neither your quiz results nor which chapters are unlocked.',
+    'fc.counts': '{total} cards: {unseen} not seen, {missed} missed, {almost} almost, {known} known.',
+    'fc.start': 'Start', 'fc.none': 'No cards yet. Take the quiz of a chapter in this course: its questions become cards.',
+    'fc.toCourse': 'Go to the course', 'fc.back': 'Back to decks', 'fc.sessionTitle': 'Flashcards: {course}',
+    'fc.progress': 'Card {n} of {total}', 'fc.answer': 'Answer', 'fc.reveal': 'Show the answer',
+    'fc.rateLegend': 'How did it go?', 'fc.level.0': 'Missed', 'fc.level.1': 'Almost', 'fc.level.2': 'Knew it',
+    'fc.done': 'Session finished', 'fc.doneCounts': '{missed} missed, {almost} almost, {known} known.',
+    'fc.selfNote': 'These ratings are yours: they decide which cards come first next time.', 'fc.again': 'New session',
     'dash.nav': 'Dashboard', 'crumb.dashboard': 'Dashboard',
     'dash.title': 'My dashboard',
     'dash.sub': 'Where you stand: your courses, your progress, what to review and what comes next. Everything comes from what you actually did in this browser.',
