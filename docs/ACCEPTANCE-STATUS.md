@@ -63,7 +63,7 @@ Audit of the criteria in "Optimal 2.0" against the code on `main` (December 2026
 | Item | Status | Notes |
 |---|---|---|
 | 8.1 Performance | 🟡 | Lazy routes and cached chapters; no image or bundle audit this time. |
-| 8.2 Local storage | 🟡 | IndexedDB behind `LearningStore`, with an in-memory fallback. The fallback is **not announced to the learner as non-persistent** (only the browser's persistence flag is shown on the backup page). |
+| 8.2 Local storage | 🟡 | IndexedDB behind `LearningStore`, with an in-memory fallback. When the fallback is active, a notice says the data will be lost on close and links to the backup page (checked in Chromium with IndexedDB forced to fail, EN and FR, and at 375px; not checked in a real private window or in Firefox/Safari). Quota errors on write also switch to the fallback, which is not tested separately. |
 | 8.3 Backup and restore | ✅ | Versioned JSON, SHA-256 checksum, 5 MB and 5000-record limits, merge and replace modes, corrupted files refused with a message. Unit-tested. |
 | 8.4 Offline mode | ❌ | No service worker or manifest. |
 | 8.5 GitHub Pages | 🟡 | Manual deploy works; the workflow copies `index.html` to `404.html` for deep links. Checked on the live site by the owner earlier; not re-checked now. The workflow only runs `icons:check` before building: unit tests and `catalog:check` are not enforced in CI (the build runs the catalog step). |
