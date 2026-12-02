@@ -93,6 +93,13 @@ describe('answer exercises', () => {
     expect(parseExercise('Q\n--- setup\nx\n--- solution\ny\n--- explain\nz')).toBeNull();
   });
 
+  it('gives each exercise form a unique accessible name', () => {
+    const a = renderExercise(src, k => 'Exercise', 0)!;
+    const b = renderExercise(src, k => 'Exercise', 1)!;
+    expect(a).toContain('aria-label="Exercise 1"');
+    expect(b).toContain('aria-label="Exercise 2"');
+  });
+
   it('renders a text field without leaking the answers into the page', () => {
     const html = renderExercise(src, k => k, 2)!;
     expect(html).toContain('<input');
