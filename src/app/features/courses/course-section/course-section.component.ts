@@ -88,6 +88,11 @@ export class CourseSectionComponent {
       void this.router.navigateByUrl(link);
       return;
     }
+    const copyButton = target.closest<HTMLButtonElement>('.code-copy');
+    if (copyButton) {
+      void this.copyCode(copyButton);
+      return;
+    }
     const exButton = target.closest<HTMLButtonElement>('.ex-check, .ex-run, .ex-hint-btn, .ex-reset, .ex-solution-btn');
     const exForm = exButton?.closest<HTMLFormElement>('form.exercise');
     if (exButton && exForm) {
@@ -99,6 +104,44 @@ export class CourseSectionComponent {
     if (!button || !form) return;
     if (button.classList.contains('quiz-retry')) this.resetQuiz(form);
     else this.checkQuiz(form, button);
+  }
+
+  /** Copies exactly the code shown in the block next to the button, then confirms (visually and for screen readers). */
+  private async copyCode(button: HTMLButtonElement): Promise<void> {
+    const block = button.closest('.code-block');
+    const pre = block?.querySelector('pre');
+    const status = block?.querySelector<HTMLElement>('.code-status');
+    if (!pre) return;
+    const text = (pre.querySelector('code') ?? pre).textContent ?? '';
+    const ok = await this.writeClipboard(text);
+    const key = ok ? 'code.copied' : 'code.fail';
+    button.dataset['label'] = this.i18n.t(ok ? 'code.copied' : 'code.failShort');
+    button.classList.toggle('copied', ok);
+    if (status) status.textContent = this.i18n.t(key);
+    setTimeout(() => {
+      button.dataset['label'] = this.i18n.t('code.copy');
+      button.classList.remove('copied');
+      if (status) status.textContent = '';
+    }, 2000);
+  }
+
+  private async writeClipboard(text: string): Promise<boolean> {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Insecure context or permission denied: fall back to a temporary selection.
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.cssText = 'position:fixed;top:0;left:-9999px';
+      document.body.appendChild(area);
+      area.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch { ok = false; }
+      area.remove();
+      return ok;
+    }
   }
 
   /** Code exercises: the SQL runs in a worker; the page only shows the verdict and the result table. */

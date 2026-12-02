@@ -325,3 +325,16 @@ form.exercise.is-solved .ex-badge {
 .exercise .ex-table tr:last-child td { border-bottom: 0; }
 .exercise .ex-null { color: var(--ink-soft); font-style: italic; }
 .exercise .ex-out .ex-count { margin: 0; padding: 0.4rem 0.75rem; font: 400 0.8rem var(--font-ui); color: var(--ink-soft); border-top: 1px solid var(--line); }
+
+/* Code blocks: a copy button sits on top of the block, as a tab attached to it */
+.course-main .code-block { margin: 0 0 1rem; }
+.course-main .code-block pre { margin: 0; border-top-left-radius: 0; border-top-right-radius: 0; }
+.course-main .code-copy {
+  display: block; margin: 0 0 0 auto; padding: 0.25rem 0.8rem;
+  border: 0; border-radius: 8px 8px 0 0; background: var(--code-bg); color: var(--code-fg);
+  font: 500 0.78rem/1.4 var(--font-ui); cursor: pointer; opacity: 0.85;
+}
+.course-main .code-copy::before { content: attr(data-label); }
+.course-main .code-copy:hover, .course-main .code-copy:focus-visible { opacity: 1; }
+.course-main .code-copy:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.course-main .code-copy.copied { color: #7fd6a0; }
