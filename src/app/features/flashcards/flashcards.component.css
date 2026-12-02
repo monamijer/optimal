@@ -1,0 +1,22 @@
+:host { display: block; max-width: 44rem; }
+h1 { margin: 0 0 .4rem; }
+.fc-head p, .fc-state, .fc-note, .fc-progress { color: var(--ink-soft); max-width: 60ch; }
+.fc-decks { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; gap: .8rem; }
+.fc-decks li { padding: .9rem 1rem; border: 2px solid var(--line); border-radius: 8px; }
+.fc-decks h2 { font-size: 1.1rem; margin: 0 0 .3rem; }
+.fc-decks p { margin: 0 0 .6rem; font: 500 .92rem var(--font-ui); }
+.fc-none { color: var(--ink-soft); }
+.fc-btn, .fc-rate-btn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0 1.1rem; border-radius: 6px; font: 700 .95rem var(--font-ui); cursor: pointer; text-decoration: none; }
+.fc-btn { background: var(--ink); color: var(--paper); border: 2px solid var(--ink); }
+.fc-rate-btn { background: transparent; color: var(--ink); border: 2px solid var(--ink); }
+.fc-btn:focus-visible, .fc-rate-btn:focus-visible, .fc-link:focus-visible, .fc-back a:focus-visible { outline: 3px solid var(--pen); outline-offset: 2px; }
+.fc-back { margin: 0 0 .6rem; font: 600 .9rem var(--font-ui); }
+.fc-card { margin-top: .6rem; padding: 1.1rem 1.2rem; border: 2px solid var(--ink); border-radius: 10px; background: var(--paper); }
+.fc-front { font-size: 1.15rem; margin-bottom: 1rem; }
+.fc-front:focus, .fc-back-face:focus { outline: none; }
+.fc-back-face { margin: 0 0 1rem; padding: .7rem .9rem; background: var(--marker-soft); border-left: 5px solid var(--marker); border-radius: 6px; }
+.fc-back-face ul { margin: 0 0 .5rem; padding-left: 1.2rem; }
+.fc-back-face blockquote { margin: .5rem 0 0; color: var(--ink-soft); }
+.fc-rate { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.fc-rate legend { font: 600 .9rem var(--font-ui); color: var(--ink-soft); margin-bottom: .4rem; float: none; width: auto; padding: 0; }
+.fc-done .fc-link { margin-left: 1rem; font: 600 .95rem var(--font-ui); }

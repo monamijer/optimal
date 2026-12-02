@@ -24,6 +24,7 @@
       <li><a routerLink="/dashboard" routerLinkActive="active" (click)="close()"><i class="bi bi-speedometer2" aria-hidden="true"></i>{{ 'dash.nav' | t }}</a></li>
       <li><a routerLink="/notebook" routerLinkActive="active" (click)="close()"><i class="bi bi-journal-text" aria-hidden="true"></i><span class="grow">{{ 'side.notebook' | t }}</span>@if (notebook.count()) { <span class="pct">{{ notebook.count() }}</span> }</a></li>
       <li><a routerLink="/review" routerLinkActive="active" (click)="close()"><i class="bi bi-arrow-repeat" aria-hidden="true"></i><span class="grow">{{ 'review.nav' | t }}</span>@if (reviewDue()) { <span class="pct">{{ reviewDue() }}</span> }</a></li>
+      <li><a routerLink="/flashcards" routerLinkActive="active" (click)="close()"><i class="bi bi-card-text" aria-hidden="true"></i><span class="grow">{{ 'fc.nav' | t }}</span></a></li>
       <li><a routerLink="/weak-spots" routerLinkActive="active" (click)="close()"><i class="bi bi-bullseye" aria-hidden="true"></i><span class="grow">{{ 'weak.nav' | t }}</span></a></li>
       <li><a routerLink="/backup" routerLinkActive="active" (click)="close()"><i class="bi bi-download" aria-hidden="true"></i>{{ 'side.backup' | t }}</a></li>
     </ul>

@@ -9,6 +9,7 @@
 .bi-box-arrow-in-right::before { content: "\f1be"; }
 .bi-box-arrow-right::before { content: "\f1c3"; }
 .bi-bullseye::before { content: "\f1de"; }
+.bi-card-text::before { content: "\f228"; }
 .bi-check-circle-fill::before { content: "\f26a"; }
 .bi-circle::before { content: "\f28a"; }
 .bi-code-slash::before { content: "\f2c6"; }

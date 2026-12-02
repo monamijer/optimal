@@ -3,6 +3,7 @@ import { LEARNING_STORE, LearningStore } from '../../core/storage/learning-store
 import { MemoryLearningStore } from '../../core/storage/memory-learning-store';
 import { ProgressService } from '../../core/services/progress.service';
 import { NotebookService } from '../notebook/notebook.service';
+import { FlashcardService } from '../../core/services/flashcard.service';
 import { BackupError, BackupService } from './backup.service';
 
 const DAY = 86_400_000;
@@ -52,6 +53,21 @@ describe('BackupService', () => {
     await expectAsync(service.parse(fileOf({ hello: 1 }))).toBeRejectedWithError(BackupError, /bk\.err\.notBackup/);
     const newer = { ...(await service.build()), schemaVersion: 99 };
     await expectAsync(service.parse(fileOf(newer))).toBeRejectedWithError(BackupError, /bk\.err\.newer/);
+  });
+
+  it('keeps flashcard ratings through export and restore, and rejects an impossible level', async () => {
+    const rec = { courseId: 'algorithms', chapterId: 'sorting', index: 1, level: 2, at: '2026-12-02T10:00:00.000Z', times: 3 };
+    await store.put('flashcards', 'algorithms:sorting:1', rec);
+    const backup = await service.build();
+    expect(backup.data['flashcards'].length).toBe(1);
+    const bad = JSON.parse(JSON.stringify(backup));
+    bad.data['flashcards'][0].value.level = 7;
+    bad.checksum = '';
+    await expectAsync(service.parse(fileOf(bad))).toBeRejectedWithError(BackupError, /bk\.err\.entry/);
+    store = new MemoryLearningStore();
+    await setup();
+    await service.restore(backup, 'replace');
+    expect(TestBed.inject(FlashcardService).ratings()['algorithms:sorting:1'].level).toBe(2);
   });
 
   it('rejects entries with the wrong shape', async () => {
