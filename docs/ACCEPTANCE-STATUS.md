@@ -26,7 +26,7 @@ Audit of the criteria in "Optimal 2.0" against the code on `main` (December 2026
 | 4.3 Personalized recommendations | ❌ | Weak spots exist, but nothing recommends a next chapter or review with a reason. |
 | 4.4 Spaced review (Leitner) | ✅ | `QuizReviewService`, unit-tested (box changes, due dates, no duplicates). Persistence across browser restarts not tested in the browser this time. |
 | 4.5 Flashcards | ❌ | Not implemented (the review uses quiz questions). |
-| 4.6 Learning statistics | 🟡 | Overall official accuracy is shown on the weak spots page. No full statistics page (answered, mastered, to review, over time); mobile and non-color-only legibility of charts not applicable yet. |
+| 4.6 Learning statistics | 🟡 | `/statistics`: questions answered, mastered and to reinforce, overall accuracy, chapters by mastery level (80/50% thresholds) and right/wrong answers per day over 14 days. Official answers only; unit-tested (5 tests); checked in Chromium (empty state, real quiz answers in EN and FR, reload, no overflow at 320/375/768px, axe clean on the page). The daily chart uses color and a hatch pattern and has a table with the numbers. Not covered: per-course breakdown, time spent (not recorded), longer periods, Firefox/Safari, screen readers. |
 
 ## 5. Knowledge organization
 
