@@ -16,14 +16,14 @@
 .ws-chapter h2 a { color: var(--ink); text-decoration: none; }
 .ws-chapter h2 a:hover { color: var(--pen); text-decoration: underline; }
 .ws-course { font: 500 0.85rem var(--font-ui); color: var(--ink-soft); }
-.ws-retake { margin: 0 0 0.75rem; font: 500 0.9rem var(--font-ui); color: #b3402a; }
+.ws-retake { margin: 0 0 0.75rem; font: 500 0.9rem var(--font-ui); color: var(--bad); }
 .ws-cards, .ws-plain { list-style: none; margin: 0; padding: 0; }
 .ws-card { margin: 0 0 1rem; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--sheet); }
 .ws-q { margin: 0 0 0.6rem; font: 500 1.05rem/1.45 var(--font-read); }
 .ws-row { margin: 0 0 0.3rem; font: 400 0.95rem/1.45 var(--font-ui); }
 .ws-row span { font-weight: 600; margin-right: 0.3rem; }
-.ws-bad span { color: #b3402a; }
-.ws-good span { color: #2f7d4f; }
+.ws-bad span { color: var(--bad); }
+.ws-good span { color: var(--ok); }
 .ws-why { margin: 0.5rem 0 0; font: 400 0.95rem/1.55 var(--font-read); color: var(--ink-soft); }
 .ws-meta { margin: 0.6rem 0 0; font: 400 0.82rem var(--font-ui); color: var(--ink-soft); }
 .ws-plain li { margin: 0 0 0.4rem; font: 400 0.95rem var(--font-ui); }
@@ -33,7 +33,7 @@
 .ws-course-h { margin: 1rem 0 0.5rem; font: 600 0.95rem var(--font-ui); color: var(--ink-soft); }
 .ws-mastery li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 1rem; padding: 0.4rem 0; border-bottom: 1px solid var(--line); }
 .ws-level { font: 500 0.88rem var(--font-ui); white-space: nowrap; }
-.ws-level[data-level='mastered'] { color: #2f7d4f; }
-.ws-level[data-level='reinforce'] { color: #8a6100; }
-.ws-level[data-level='not-mastered'] { color: #b3402a; }
+.ws-level[data-level='mastered'] { color: var(--ok); }
+.ws-level[data-level='reinforce'] { color: var(--warn); }
+.ws-level[data-level='not-mastered'] { color: var(--bad); }
 .ws-level[data-level='not-assessed'] { color: var(--ink-soft); }
