@@ -62,7 +62,7 @@ Audit of the criteria in "Optimal 2.0" against the code on `main` (December 2026
 
 | Item | Status | Notes |
 |---|---|---|
-| 8.1 Performance | 🟡 | Lazy routes and cached chapters; no image or bundle audit this time. |
+| 8.1 Performance | 🟡 | Lazy routes and cached chapters. The initial JavaScript went from 501 kB to 425 kB (145 to 122 kB transferred) by keeping the Markdown parser out of it: the home page and the search service no longer import it, and search loads it only when the index is built. The 500 kB budget warning is gone. Measured with the production build and its stats file; checked in Chromium (home, search, course page). The framework (Angular core and router) and both language dictionaries are now the bulk of the initial bundle. No image audit, no Lighthouse run, not measured on a slow network or a real phone. |
 | 8.2 Local storage | 🟡 | IndexedDB behind `LearningStore`, with an in-memory fallback. The fallback is **not announced to the learner as non-persistent** (only the browser's persistence flag is shown on the backup page). |
 | 8.3 Backup and restore | ✅ | Versioned JSON, SHA-256 checksum, 5 MB and 5000-record limits, merge and replace modes, corrupted files refused with a message. Unit-tested. |
 | 8.4 Offline mode | ❌ | No service worker or manifest. |

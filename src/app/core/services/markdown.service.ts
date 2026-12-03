@@ -1,3 +1,4 @@
+import { toSlug } from './slug';
 import { Injectable, inject } from '@angular/core';
 import { I18nService } from '../i18n/i18n.service';
 import { marked } from "marked";
@@ -38,14 +39,8 @@ export class MarkdownService {
       this.codeBlock(defaultCode(code).replace(/^<pre/, '<pre tabindex="0"'));
     marked.use({ renderer });
   }
-  toSlug(text: string): string{
-    return text
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/[^a-z0-9\s-]/g, '')
-      .trim()
-      .replace(/\s+/g, '-');
+  toSlug(text: string): string {
+    return toSlug(text);
   }
     /** `quizBase` is the position of the first quiz of `content` in its chapter (used when only some quizzes are shown). */
     parse(content: string, quizBase = 0, exerciseBase = 0): string{
