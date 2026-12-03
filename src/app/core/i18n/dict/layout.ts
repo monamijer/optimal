@@ -2,6 +2,9 @@ import type { Entry } from './index';
 
 export const LAYOUT: Entry = {
   fr: {
+    'storage.volatile': 'Votre navigateur bloque le stockage (navigation privée ?). Votre progression et vos notes seront perdues à la fermeture de cet onglet.',
+    'storage.export': 'Exporter une sauvegarde',
+    'storage.aria': 'Stockage non persistant',
     'nav.menu': 'Menu',
     'nav.homeAria': 'Optimal, accueil',
     'nav.main': 'Principal',
@@ -24,6 +27,9 @@ export const LAYOUT: Entry = {
     'footer.top': 'Haut de page',
   },
   en: {
+    'storage.volatile': 'Your browser is blocking storage (private mode?). Your progress and notes will be lost when you close this tab.',
+    'storage.export': 'Export a backup',
+    'storage.aria': 'Non-persistent storage',
     'nav.menu': 'Menu',
     'nav.homeAria': 'Optimal, home',
     'nav.main': 'Main',

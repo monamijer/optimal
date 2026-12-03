@@ -1,7 +1,9 @@
+import { signal } from '@angular/core';
 import type { LearningRecord, LearningStore } from './learning-store';
 
 /** In-memory store: fallback when IndexedDB is unavailable, and the test double. */
 export class MemoryLearningStore implements LearningStore {
+  readonly volatile = signal(true).asReadonly();
   private data = new Map<string, Map<string, LearningRecord>>();
 
   async get<T>(collection: string, id: string) {
