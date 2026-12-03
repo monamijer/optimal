@@ -1,0 +1,25 @@
+{
+  "$schema": "./node_modules/@angular/service-worker/config/schema.json",
+  "index": "/index.html",
+  "assetGroups": [
+    {
+      "name": "app",
+      "installMode": "prefetch",
+      "resources": {
+        "files": ["/favicon.ico", "/index.html", "/*.css", "/*.js", "/*.woff2"]
+      }
+    },
+    {
+      "name": "courses",
+      "installMode": "prefetch",
+      "updateMode": "prefetch",
+      "resources": { "files": ["/courses/**"] }
+    },
+    {
+      "name": "on-demand",
+      "installMode": "lazy",
+      "updateMode": "prefetch",
+      "resources": { "files": ["/images/**", "/vendor/**", "/sql-worker.js", "/*.png", "/*.webp", "/*.ico"] }
+    }
+  ]
+}

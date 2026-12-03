@@ -24,7 +24,7 @@
     </button>
 
     <button type="button" class="lang-btn" (click)="i18n.setLang(i18n.nextLang())"
-      [attr.aria-label]="'nav.language' | t" [attr.lang]="i18n.nextLang()">{{ i18n.nextLang().toUpperCase() }}</button>
+      [attr.aria-label]="'nav.languageTo' | t: { lang: i18n.nextLang().toUpperCase() }">{{ i18n.nextLang().toUpperCase() }}</button>
 
     <button type="button" class="icon-btn" (click)="toggleTheme()"
       [attr.aria-label]="theme.theme() === 'light' ? ('nav.darkOn' | t) : ('nav.lightOn' | t)">

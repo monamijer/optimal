@@ -97,7 +97,7 @@ export function renderExercise(source: string, t: (key: string) => string = k =>
   const paragraphs = ex.prompt.split(/\n\s*\n/).map(p => `<p>${inline(p.replace(/\n/g, ' '))}</p>`).join('');
   if (ex.kind === 'answer') {
     return (
-      `<form class="exercise exercise-answer" data-ei="${index}" aria-label="${escape(t('ex.label'))}">` +
+      `<form class="exercise exercise-answer" data-ei="${index}" aria-label="${escape(t('ex.label'))} ${index + 1}">` +
       `<span class="ex-badge">${escape(t('ex.solved'))}</span>` +
       `<div class="ex-prompt">${paragraphs}</div>` +
       `<label class="visually-hidden" for="${id}">${escape(t('ex.answerLabel'))}</label>` +
@@ -113,7 +113,7 @@ export function renderExercise(source: string, t: (key: string) => string = k =>
   }
   const rows = Math.min(10, Math.max(3, ex.starter.split('\n').length + 1));
   return (
-    `<form class="exercise" data-ei="${index}" aria-label="${escape(t('ex.label'))}">` +
+    `<form class="exercise" data-ei="${index}" aria-label="${escape(t('ex.label'))} ${index + 1}">` +
     `<span class="ex-badge">${escape(t('ex.solved'))}</span>` +
     `<div class="ex-prompt">${paragraphs}</div>` +
     `<label class="visually-hidden" for="${id}">${escape(t('ex.editor'))}</label>` +

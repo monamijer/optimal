@@ -53,7 +53,7 @@ Audit of the criteria in "Optimal 2.0" against the code on `main` (December 2026
 | 7.1 Visual identity (variables, type scale) | 🟡 | CSS variables exist; a few hard-coded colors remain in 6 component stylesheets. |
 | 7.2 Reading interface | 🟡 | Fixed reading column, progress bar, table of contents. Not measured against each line. |
 | 7.3 Responsive | ✅ once #60 is merged (#52 fixed phones) | 10 pages x 5 widths x EN/FR measured: two real overflow bugs found (phones in French, tablets) and fixed in pull requests. Light theme only measured reliably. |
-| 7.4 Accessibility | 🟡 | Skip link, button labels, `prefers-reduced-motion`, visible focus in the parts seen. No automated audit run on this version; contrast, form errors and screen readers not verified. The skip link text "Aller au contenu" is hard-coded in French. |
+| 7.4 Accessibility | 🟡 | axe-core (WCAG 2.0/2.1/2.2 A and AA, best practices) on 12 routes x EN/FR x light/dark x desktop/mobile: 0 violations after the fixes in the accessibility PR. Keyboard checked in Chromium: skip link, drawer, search dialog, Escape. Not verified: screen readers, Firefox, Safari, real devices; axe only covers automatable rules. |
 | 7.5 UI states (loading, empty, error) | 🟡 | Empty states exist on notebook, review and weak spots; network-error states not verified. |
 | 7.6 Dark mode | 🟡 | A theme service and toggle exist and the choice is stored. Contrast of tables and code in dark mode not verified. |
 | 7.7 Micro-interactions | 🟡 | Not audited. |
@@ -65,7 +65,7 @@ Audit of the criteria in "Optimal 2.0" against the code on `main` (December 2026
 | 8.1 Performance | 🟡 | Lazy routes and cached chapters; no image or bundle audit this time. |
 | 8.2 Local storage | 🟡 | IndexedDB behind `LearningStore`, with an in-memory fallback. When the fallback is active, a notice says the data will be lost on close and links to the backup page (checked in Chromium with IndexedDB forced to fail, EN and FR, and at 375px; not checked in a real private window or in Firefox/Safari). Quota errors on write also switch to the fallback, which is not tested separately. |
 | 8.3 Backup and restore | ✅ | Versioned JSON, SHA-256 checksum, 5 MB and 5000-record limits, merge and replace modes, corrupted files refused with a message. Unit-tested. |
-| 8.4 Offline mode | ❌ | No service worker or manifest. |
+| 8.4 Offline mode | 🟡 | Service worker (`@angular/service-worker`, production build only): app shell and all course files are cached on the first visit; images and the SQL engine are cached when first used. Checked in Chromium on a production build under `/optimal/`: reload and navigation while offline, and a new deploy replacing old files (applied on the second reload). Not checked: Firefox, Safari, the deployed site, install as an app (no web manifest yet). Search index and learner data were not tested offline separately. |
 | 8.5 GitHub Pages | 🟡 | Manual deploy works; the workflow copies `index.html` to `404.html` for deep links. Checked on the live site by the owner earlier; not re-checked now. The workflow only runs `icons:check` before building: unit tests and `catalog:check` are not enforced in CI (the build runs the catalog step). |
 | 8.6 Documentation | 🟡 | README rewritten and merged; this file is new. Screenshots should be refreshed to the deployed version. |
 
