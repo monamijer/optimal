@@ -2,6 +2,9 @@ import type { Entry } from './index';
 
 export const LAYOUT: Entry = {
   fr: {
+    'storage.volatile': 'Votre navigateur bloque le stockage (navigation privée ?). Votre progression et vos notes seront perdues à la fermeture de cet onglet.',
+    'storage.export': 'Exporter une sauvegarde',
+    'storage.aria': 'Stockage non persistant',
     'nav.menu': 'Menu',
     'nav.homeAria': 'Optimal, accueil',
     'nav.main': 'Principal',
@@ -14,6 +17,7 @@ export const LAYOUT: Entry = {
     'nav.login': 'Se connecter',
     'nav.logout': 'Se déconnecter',
     'nav.language': 'Langue',
+    'nav.languageTo': 'Passer la langue en {lang}', 'nav.skip': 'Aller au contenu',
     'footer.who': 'Projet en développement.',
     'footer.aria': 'Pied de page',
     'footer.backup': 'Sauvegarde',
@@ -23,6 +27,9 @@ export const LAYOUT: Entry = {
     'footer.top': 'Haut de page',
   },
   en: {
+    'storage.volatile': 'Your browser is blocking storage (private mode?). Your progress and notes will be lost when you close this tab.',
+    'storage.export': 'Export a backup',
+    'storage.aria': 'Non-persistent storage',
     'nav.menu': 'Menu',
     'nav.homeAria': 'Optimal, home',
     'nav.main': 'Main',
@@ -35,6 +42,7 @@ export const LAYOUT: Entry = {
     'nav.login': 'Sign in',
     'nav.logout': 'Sign out',
     'nav.language': 'Language',
+    'nav.languageTo': 'Switch language to {lang}', 'nav.skip': 'Skip to content',
     'footer.who': 'Work in progress.',
     'footer.aria': 'Footer',
     'footer.backup': 'Backup',

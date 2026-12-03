@@ -7,6 +7,7 @@ import { QuizReviewService } from '../../core/services/quiz-review.service';
 import { RecRow, RecommendationService } from '../../core/services/recommendation.service';
 import { chapterMastery } from '../../core/services/mastery';
 import { CourseSummary, overallProgress, summarizeCourses } from '../../core/services/dashboard-summary';
+import { DailyGoalComponent } from '../../shared/daily-goal/daily-goal.component';
 import { RecommendationListComponent } from '../../shared/recommendation-list/recommendation-list.component';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { TPipe } from '../../core/i18n/t.pipe';
@@ -14,7 +15,7 @@ import { TPipe } from '../../core/i18n/t.pipe';
 /** Where the learner stands: courses started and finished, progress, reviews due and what to do next. Real data only. */
 @Component({
   selector: 'app-dashboard',
-  imports: [RouterLink, TPipe, RecommendationListComponent],
+  imports: [RouterLink, TPipe, RecommendationListComponent, DailyGoalComponent],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

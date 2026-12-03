@@ -22,11 +22,14 @@
   </dl>
   <p class="db-help">{{ 'dash.doneHelp' | t }}</p>
 
+  <app-daily-goal />
+
   @if (next().length) {
     <section class="db-block" aria-labelledby="db-next-h">
       <h2 id="db-next-h">{{ 'weak.next' | t }}</h2>
       <app-recommendation-list [rows]="next()" />
       <a routerLink="/weak-spots" class="db-more">{{ 'dash.seeAll' | t }}</a>
+      <a routerLink="/statistics" class="db-more">{{ 'stats.nav' | t }}</a>
     </section>
   }
 

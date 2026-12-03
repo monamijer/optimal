@@ -9,3 +9,5 @@ app-sidebar { flex: none; align-self: stretch; }
   background: var(--ink); color: var(--paper); padding: 0.6rem 1rem; border-radius: 0 0 10px 10px; font-weight: 500;
 }
 .skip-link:focus { top: 0; text-decoration: none; }
+
+.content-area:focus { outline: none; }

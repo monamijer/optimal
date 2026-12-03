@@ -14,7 +14,7 @@ Audit of the criteria in "Optimal 2.0" against the code on `main` (December 2026
 | 3.1 Chapter number and total shown | 🟡 | The chapter count is shown on the course page; a "chapter X of N" label while reading was not verified. |
 | 3.2 Progress: completed chapters, percentage, last visit | 🟡 | `ProgressService` stores completed chapters, percent and last visit; the course card shows the percentage. Distinct "not started / in progress / done" states are not shown as such. |
 | 3.3 Student dashboard | ❌ | The home page has a "resume" block only. No page with started/finished courses, global progress and reviews due. |
-| 3.4 Learning goals | ❌ | Nothing in the code. |
+| 3.4 Learning goals | 🟡 | One goal type: questions answered per day (none, 5, 10 or 20), set on the dashboard, with today's progress and the number of days reached over the last 7. No streaks on purpose. Saved in the browser and included in backups (export, restore, validation; unit-tested). Checked in Chromium: set, change, remove, keyboard, reload, reached state, EN and FR, no overflow at 320/375/768px, axe clean on the section. Not covered: goals per course or deadline, reminders, Firefox/Safari, screen readers. "Today" is computed when the page loads, so a tab left open past midnight shows yesterday until reloaded. |
 | 3.5 Smart resume | 🟡 | Last course and chapter are stored and the home page offers to resume. Fallback when a chapter no longer exists: not verified. |
 
 ## 4. Assessment and adaptive learning
@@ -26,7 +26,7 @@ Audit of the criteria in "Optimal 2.0" against the code on `main` (December 2026
 | 4.3 Personalized recommendations | ❌ | Weak spots exist, but nothing recommends a next chapter or review with a reason. |
 | 4.4 Spaced review (Leitner) | ✅ | `QuizReviewService`, unit-tested (box changes, due dates, no duplicates). Persistence across browser restarts not tested in the browser this time. |
 | 4.5 Flashcards | ❌ | Not implemented (the review uses quiz questions). |
-| 4.6 Learning statistics | 🟡 | Overall official accuracy is shown on the weak spots page. No full statistics page (answered, mastered, to review, over time); mobile and non-color-only legibility of charts not applicable yet. |
+| 4.6 Learning statistics | 🟡 | `/statistics`: questions answered, mastered and to reinforce, overall accuracy, chapters by mastery level (80/50% thresholds) and right/wrong answers per day over 14 days. Official answers only; unit-tested (5 tests); checked in Chromium (empty state, real quiz answers in EN and FR, reload, no overflow at 320/375/768px, axe clean on the page). The daily chart uses color and a hatch pattern and has a table with the numbers. Not covered: per-course breakdown, time spent (not recorded), longer periods, Firefox/Safari, screen readers. |
 
 ## 5. Knowledge organization
 
@@ -53,7 +53,7 @@ Audit of the criteria in "Optimal 2.0" against the code on `main` (December 2026
 | 7.1 Visual identity (variables, type scale) | 🟡 | CSS variables exist; a few hard-coded colors remain in 6 component stylesheets. |
 | 7.2 Reading interface | 🟡 | Fixed reading column, progress bar, table of contents. Not measured against each line. |
 | 7.3 Responsive | ✅ once #60 is merged (#52 fixed phones) | 10 pages x 5 widths x EN/FR measured: two real overflow bugs found (phones in French, tablets) and fixed in pull requests. Light theme only measured reliably. |
-| 7.4 Accessibility | 🟡 | Skip link, button labels, `prefers-reduced-motion`, visible focus in the parts seen. No automated audit run on this version; contrast, form errors and screen readers not verified. The skip link text "Aller au contenu" is hard-coded in French. |
+| 7.4 Accessibility | 🟡 | axe-core (WCAG 2.0/2.1/2.2 A and AA, best practices) on 12 routes x EN/FR x light/dark x desktop/mobile: 0 violations after the fixes in the accessibility PR. Keyboard checked in Chromium: skip link, drawer, search dialog, Escape. Not verified: screen readers, Firefox, Safari, real devices; axe only covers automatable rules. |
 | 7.5 UI states (loading, empty, error) | 🟡 | Empty states exist on notebook, review and weak spots; network-error states not verified. |
 | 7.6 Dark mode | 🟡 | A theme service and toggle exist and the choice is stored. Contrast of tables and code in dark mode not verified. |
 | 7.7 Micro-interactions | 🟡 | Not audited. |
@@ -62,10 +62,10 @@ Audit of the criteria in "Optimal 2.0" against the code on `main` (December 2026
 
 | Item | Status | Notes |
 |---|---|---|
-| 8.1 Performance | 🟡 | Lazy routes and cached chapters. The initial JavaScript went from 501 kB to 425 kB (145 to 122 kB transferred) by keeping the Markdown parser out of it: the home page and the search service no longer import it, and search loads it only when the index is built. The 500 kB budget warning is gone. Measured with the production build and its stats file; checked in Chromium (home, search, course page). The framework (Angular core and router) and both language dictionaries are now the bulk of the initial bundle. No image audit, no Lighthouse run, not measured on a slow network or a real phone. |
-| 8.2 Local storage | 🟡 | IndexedDB behind `LearningStore`, with an in-memory fallback. The fallback is **not announced to the learner as non-persistent** (only the browser's persistence flag is shown on the backup page). |
+| 8.1 Performance | 🟡 | Lazy routes and cached chapters; no image or bundle audit this time. |
+| 8.2 Local storage | 🟡 | IndexedDB behind `LearningStore`, with an in-memory fallback. When the fallback is active, a notice says the data will be lost on close and links to the backup page (checked in Chromium with IndexedDB forced to fail, EN and FR, and at 375px; not checked in a real private window or in Firefox/Safari). Quota errors on write also switch to the fallback, which is not tested separately. |
 | 8.3 Backup and restore | ✅ | Versioned JSON, SHA-256 checksum, 5 MB and 5000-record limits, merge and replace modes, corrupted files refused with a message. Unit-tested. |
-| 8.4 Offline mode | ❌ | No service worker or manifest. |
+| 8.4 Offline mode | 🟡 | Service worker (`@angular/service-worker`, production build only): app shell and all course files are cached on the first visit; images and the SQL engine are cached when first used. Checked in Chromium on a production build under `/optimal/`: reload and navigation while offline, and a new deploy replacing old files (applied on the second reload). Not checked: Firefox, Safari, the deployed site, install as an app (no web manifest yet). Search index and learner data were not tested offline separately. |
 | 8.5 GitHub Pages | 🟡 | Manual deploy works; the workflow copies `index.html` to `404.html` for deep links. Checked on the live site by the owner earlier; not re-checked now. The workflow only runs `icons:check` before building: unit tests and `catalog:check` are not enforced in CI (the build runs the catalog step). |
 | 8.6 Documentation | 🟡 | README rewritten and merged; this file is new. Screenshots should be refreshed to the deployed version. |
 
