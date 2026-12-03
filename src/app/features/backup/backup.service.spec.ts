@@ -3,6 +3,7 @@ import { LEARNING_STORE, LearningStore } from '../../core/storage/learning-store
 import { MemoryLearningStore } from '../../core/storage/memory-learning-store';
 import { ProgressService } from '../../core/services/progress.service';
 import { NotebookService } from '../notebook/notebook.service';
+import { GoalService } from '../../core/services/goal.service';
 import { BackupError, BackupService } from './backup.service';
 
 const DAY = 86_400_000;
@@ -52,6 +53,24 @@ describe('BackupService', () => {
     await expectAsync(service.parse(fileOf({ hello: 1 }))).toBeRejectedWithError(BackupError, /bk\.err\.notBackup/);
     const newer = { ...(await service.build()), schemaVersion: 99 };
     await expectAsync(service.parse(fileOf(newer))).toBeRejectedWithError(BackupError, /bk\.err\.newer/);
+  });
+
+  it('keeps the daily goal through export and restore', async () => {
+    await store.put('goals', 'daily', { dailyQuestions: 10 });
+    const backup = await service.build();
+    expect(backup.data['goals'].length).toBe(1);
+    store = new MemoryLearningStore();
+    await setup();
+    await service.restore(backup, 'replace');
+    expect(TestBed.inject(GoalService).daily()).toBe(10);
+  });
+
+  it('rejects an impossible goal', async () => {
+    await store.put('goals', 'daily', { dailyQuestions: 10 });
+    const backup = await service.build();
+    (backup.data['goals'][0].value as { dailyQuestions: number }).dailyQuestions = -3;
+    backup.checksum = '';
+    await expectAsync(service.parse(fileOf(backup))).toBeRejectedWithError(BackupError, /bk\.err\.entry/);
   });
 
   it('rejects entries with the wrong shape', async () => {
