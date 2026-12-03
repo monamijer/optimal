@@ -4,6 +4,8 @@
 
   <div class="shell">
     <app-sidebar></app-sidebar>
+    <main class="content-area" id="contenu">
+      <app-storage-notice></app-storage-notice>
     <main class="content-area" id="contenu" tabindex="-1">
       <app-backup-reminder></app-backup-reminder>
       @if (!layout.drawerOnly()) { <app-breadcrumb></app-breadcrumb> }
