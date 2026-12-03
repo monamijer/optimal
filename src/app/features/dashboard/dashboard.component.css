@@ -20,7 +20,7 @@
 .db-courses li { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 1rem; align-items: center; padding: 0.7rem 0; border-bottom: 1px solid var(--line); }
 .db-courses a { grid-column: 1 / -1; font: 500 1.05rem var(--font-ui); color: var(--ink); text-decoration: none; }
 .db-courses a:hover { color: var(--pen); text-decoration: underline; }
-.db-courses .bi { color: #2f7d4f; }
+.db-courses .bi { color: var(--ok); }
 .db-meta { grid-column: 1 / -1; font: 400 0.85rem var(--font-ui); color: var(--ink-soft); }
 .db-bar { height: 8px; border-radius: 999px; background: var(--line); overflow: hidden; }
 .db-bar span { display: block; height: 100%; background: var(--pen); }
