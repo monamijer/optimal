@@ -53,7 +53,7 @@ Audit of the criteria in "Optimal 2.0" against the code on `main` (December 2026
 | 7.1 Visual identity (variables, type scale) | 🟡 | CSS variables exist; a few hard-coded colors remain in 6 component stylesheets. |
 | 7.2 Reading interface | 🟡 | Fixed reading column, progress bar, table of contents. Not measured against each line. |
 | 7.3 Responsive | ✅ once #60 is merged (#52 fixed phones) | 10 pages x 5 widths x EN/FR measured: two real overflow bugs found (phones in French, tablets) and fixed in pull requests. Light theme only measured reliably. |
-| 7.4 Accessibility | 🟡 | Skip link, button labels, `prefers-reduced-motion`, visible focus in the parts seen. No automated audit run on this version; contrast, form errors and screen readers not verified. The skip link text "Aller au contenu" is hard-coded in French. |
+| 7.4 Accessibility | 🟡 | axe-core (WCAG 2.0/2.1/2.2 A and AA, best practices) on 12 routes x EN/FR x light/dark x desktop/mobile: 0 violations after the fixes in the accessibility PR. Keyboard checked in Chromium: skip link, drawer, search dialog, Escape. Not verified: screen readers, Firefox, Safari, real devices; axe only covers automatable rules. |
 | 7.5 UI states (loading, empty, error) | 🟡 | Empty states exist on notebook, review and weak spots; network-error states not verified. |
 | 7.6 Dark mode | 🟡 | A theme service and toggle exist and the choice is stored. Contrast of tables and code in dark mode not verified. |
 | 7.7 Micro-interactions | 🟡 | Not audited. |

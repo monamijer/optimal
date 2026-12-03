@@ -1,10 +1,10 @@
 <div class="app-wrapper">
-  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <a class="skip-link" href="#contenu" (click)="skipToContent($event)">{{ 'nav.skip' | t }}</a>
   <app-header></app-header>
 
   <div class="shell">
     <app-sidebar></app-sidebar>
-    <main class="content-area" id="contenu">
+    <main class="content-area" id="contenu" tabindex="-1">
       <app-backup-reminder></app-backup-reminder>
       @if (!layout.drawerOnly()) { <app-breadcrumb></app-breadcrumb> }
       <router-outlet></router-outlet>
