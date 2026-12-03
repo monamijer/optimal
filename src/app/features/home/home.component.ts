@@ -1,7 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ProgressService } from '../../core/services/progress.service';
-import { MarkdownService } from '../../core/services/markdown.service';
+import { toSlug } from '../../core/services/slug';
 import { CourseCardComponent } from '../../shared/course-card/course-card.component';
 import { CourseService } from '../courses/services/course.service';
 import { I18nService } from '../../core/i18n/i18n.service';
@@ -23,8 +23,7 @@ export class HomeComponent {
 
   /** The heading that explains the demo, in the Algorithms course. */
   private i18n = inject(I18nService);
-  private markdown = inject(MarkdownService);
-  readonly explainFragment = computed(() => this.markdown.toSlug(this.i18n.t('home.fragment')));
+  readonly explainFragment = computed(() => toSlug(this.i18n.t('home.fragment')));
 
   /** Last course the learner opened, with the progress saved in this browser. */
   resume = computed(() => {
