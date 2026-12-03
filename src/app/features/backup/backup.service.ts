@@ -1,5 +1,7 @@
 import { FlashcardService } from '../../core/services/flashcard.service';
 import { isCardLevel } from '../../core/services/flashcards';
+import { GoalService } from '../../core/services/goal.service';
+import { isValidDailyGoal } from '../../core/services/goal';
 import { effect, inject, Injectable, signal } from '@angular/core';
 import { LEARNING_STORE, LearningRecord } from '../../core/storage/learning-store';
 import { ExerciseProgressService } from '../../core/services/exercise-progress.service';
@@ -41,7 +43,7 @@ interface Meta { lastExportAt?: number; snoozedUntil?: number }
 export class BackupError extends Error {}
 
 /** Collections that are saved in a backup file; anything else in the store is ignored. */
-const BACKUP_COLLECTIONS = ['progress', 'highlights', 'quizzes', 'exercises', 'attempts', 'flashcards'];
+const BACKUP_COLLECTIONS = ['progress', 'highlights', 'quizzes', 'exercises', 'attempts', 'goals', 'flashcards'];
 
 /** Canonical JSON: collections and records in a fixed order, so the checksum is stable. */
 function canonical(data: Record<string, LearningRecord[]>): string {
@@ -138,6 +140,11 @@ function cleanRecord(collection: string, raw: unknown): LearningRecord | null {
     if (![index, times].every(n => typeof n === 'number' && Number.isInteger(n) && n >= 0 && n < 1_000_000)) return null;
     return { id, updatedAt, value: { courseId, chapterId, index, level, at, times } };
   }
+  if (collection === 'goals') {
+    const q = value['dailyQuestions'];
+    if (id !== 'daily' || !isValidDailyGoal(q)) return null;
+    return { id, updatedAt, value: { dailyQuestions: q } };
+  }
   return null;
 }
 
@@ -149,6 +156,7 @@ export class BackupService {
   private exercises = inject(ExerciseProgressService);
   private attempts = inject(QuizAttemptService);
   private flashcards = inject(FlashcardService);
+  private goals = inject(GoalService);
   private notebook = inject(NotebookService);
 
   /** True when the reminder banner should be shown. */
@@ -244,7 +252,7 @@ export class BackupService {
         await this.store.put(collection, record.id, record.value, record.updatedAt);
       }
     }
-    await Promise.all([this.progress.reload(), this.notebook.reload(), this.quizReview.reload(), this.exercises.reload(), this.attempts.reload(), this.flashcards.reload()]);
+    await Promise.all([this.progress.reload(), this.notebook.reload(), this.quizReview.reload(), this.exercises.reload(), this.attempts.reload(), this.goals.reload(), this.flashcards.reload()]);
     // What was just restored is, by definition, saved elsewhere
     this.writeMeta({ ...this.readMeta(), lastExportAt: Date.now() });
     this.lastExportAt.set(Date.now());

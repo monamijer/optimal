@@ -1,0 +1,59 @@
+<header class="st-head">
+  <h1>{{ 'stats.title' | t }}</h1>
+  <p>{{ 'stats.sub' | t }}</p>
+</header>
+
+@if (loading()) {
+  <p class="st-state" role="status">{{ 'review.loading' | t }}</p>
+} @else if (!stats().given) {
+  <div class="st-empty">
+    <p>{{ 'stats.empty' | t }}</p>
+    <a routerLink="/courses" class="st-btn">{{ 'nb.browse' | t }}</a>
+  </div>
+} @else {
+  <dl class="st-tiles">
+    <div><dt>{{ 'stats.answered' | t }}</dt><dd>{{ stats().answered }}</dd></div>
+    <div><dt>{{ 'stats.mastered' | t }}</dt><dd>{{ stats().mastered }}</dd></div>
+    <div><dt>{{ 'stats.reinforce' | t }}</dt><dd>{{ stats().toReinforce }}</dd></div>
+    <div><dt>{{ 'stats.accuracy' | t }}</dt><dd>{{ stats().accuracy }}&#8239;%<small>{{ 'stats.accuracy.of' | t: { n: stats().given } }}</small></dd></div>
+  </dl>
+  <p class="st-help">{{ 'stats.help' | t }}</p>
+
+  <section class="st-block" aria-labelledby="st-ch-h">
+    <h2 id="st-ch-h">{{ 'stats.chapters' | t }}</h2>
+    <ul class="st-levels">
+      <li>{{ 'stats.lvl.mastered' | t: { min: thresholds.mastered } }} <strong>{{ stats().chapters.mastered }}</strong></li>
+      <li>{{ 'stats.lvl.reinforce' | t: { min: thresholds.reinforce, max: thresholds.mastered } }} <strong>{{ stats().chapters.reinforce }}</strong></li>
+      <li>{{ 'stats.lvl.not' | t: { min: thresholds.reinforce } }} <strong>{{ stats().chapters.notMastered }}</strong></li>
+    </ul>
+    <a routerLink="/weak-spots" class="st-more">{{ 'dash.seeAll' | t }}</a>
+  </section>
+
+  <section class="st-block" aria-labelledby="st-days-h">
+    <h2 id="st-days-h">{{ 'stats.days' | t }}</h2>
+    <table class="st-days">
+      <caption class="visually-hidden">{{ 'stats.days.caption' | t }}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{{ 'stats.col.day' | t }}</th>
+          <th scope="col" class="bar-col"><span class="visually-hidden">{{ 'stats.col.bar' | t }}</span></th>
+          <th scope="col" class="num">{{ 'stats.col.right' | t }}</th>
+          <th scope="col" class="num">{{ 'stats.col.wrong' | t }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (d of stats().days; track d.day) {
+          <tr [class.idle]="!d.right && !d.wrong">
+            <th scope="row">{{ label(d.day) }}</th>
+            <td class="bar-col" aria-hidden="true">
+              <span class="bar"><i class="right" [style.width]="width(d.right)"></i><i class="wrong" [style.width]="width(d.wrong)"></i></span>
+            </td>
+            <td class="num">{{ d.right || '–' }}</td>
+            <td class="num">{{ d.wrong || '–' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    <p class="st-legend" aria-hidden="true"><i class="sw right"></i> {{ 'stats.col.right' | t }} <i class="sw wrong"></i> {{ 'stats.col.wrong' | t }}</p>
+  </section>
+}

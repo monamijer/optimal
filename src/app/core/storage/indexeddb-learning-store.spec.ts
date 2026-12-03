@@ -23,4 +23,15 @@ describe('IndexedDbLearningStore', () => {
     await store.delete('progress', 'a');
     expect(await store.get('progress', 'a')).toBeUndefined();
   });
+
+  it('is not volatile while IndexedDB works, and becomes volatile when it fails', async () => {
+    expect(store.volatile()).toBeFalse();
+    await store.put('progress', 'a', 1);
+    expect(store.volatile()).toBeFalse();
+    const broken = new IndexedDbLearningStore();
+    spyOn(indexedDB, 'open').and.throwError('blocked');
+    await broken.put('progress', 'a', 1);
+    expect(broken.volatile()).toBeTrue();
+    expect((await broken.get<number>('progress', 'a'))?.value).toBe(1);
+  });
 });
