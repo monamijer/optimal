@@ -1,0 +1,33 @@
+name: CI
+
+# Checks only: this workflow never deploys (deployments stay manual, see deploy.yml).
+# It runs on pull requests and again on every push to main, so a merge that breaks
+# main shows up as a red check on that commit instead of at deployment time.
+on:
+  pull_request:
+    branches: ["main"]
+  push:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run icons:check
+      - run: npm run catalog:check
+      - run: npm run test:scripts
+      - run: npx ng test --watch=false --browsers=ChromeHeadlessNoSandbox
+      - run: npx ng build --configuration production --base-href /optimal/
