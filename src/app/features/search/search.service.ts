@@ -2,10 +2,10 @@ import { I18nService } from '../../core/i18n/i18n.service';
 import { inject, Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
-import { marked } from 'marked';
+import type { Token } from 'marked';
 import { CourseService } from '../courses/services/course.service';
 import { AuthService } from '../../services/auth.service';
-import { MarkdownService } from '../../core/services/markdown.service';
+import { toSlug } from '../../core/services/slug';
 
 interface Entry {
   courseId: string;
@@ -45,7 +45,6 @@ export class SearchService {
   private http = inject(HttpClient);
   private courses = inject(CourseService);
   private auth = inject(AuthService);
-  private markdown = inject(MarkdownService);
   private i18n = inject(I18nService);
 
   readonly isOpen = signal(false);
@@ -139,12 +138,15 @@ export class SearchService {
     this.indexing.set(true);
     try {
       await this.courses.ready;
+      // Loaded only when the index is built, so the Markdown parser stays out of the initial bundle.
+      const { marked } = await import('marked');
+      const lex = (md: string) => marked.lexer(md);
       const entries: Entry[] = [];
       await Promise.all(this.courses.courses().map(async course => {
         for (const file of course.chapters ?? []) {
           try {
             const md = await firstValueFrom(this.http.get(this.courses.chapterPath(course, file), { responseType: 'text' }));
-            entries.push(...this.split(course.id, course.title, course.accessLevel === 'premium', file.replace('.md', ''), md));
+            entries.push(...this.split(course.id, course.title, course.accessLevel === 'premium', file.replace('.md', ''), md, lex));
           } catch {
             /* a missing chapter must not break the search */
           }
@@ -157,7 +159,7 @@ export class SearchService {
   }
 
   /** One entry per heading, holding the plain text that follows it. */
-  private split(courseId: string, courseTitle: string, premium: boolean, chapterId: string, md: string): Entry[] {
+  private split(courseId: string, courseTitle: string, premium: boolean, chapterId: string, md: string, lex: (md: string) => Token[]): Entry[] {
     const out: Entry[] = [];
     let current: { heading: string; headingId: string; text: string[] } | null = null;
     const flush = () => {
@@ -170,11 +172,11 @@ export class SearchService {
         headingNorm: normalize(current.heading),
       });
     };
-    for (const token of marked.lexer(md)) {
+    for (const token of lex(md)) {
       if (token.type === 'heading') {
         flush();
         const heading = (token as { text: string }).text;
-        current = { heading, headingId: this.markdown.toSlug(heading), text: [] };
+        current = { heading, headingId: toSlug(heading), text: [] };
       } else if (token.type !== 'space' && current && !(token.type === 'code' && (token as { lang?: string }).lang === 'quiz')) {
         current.text.push(('text' in token && typeof token.text === 'string' ? token.text : token.raw) as string);
       }
