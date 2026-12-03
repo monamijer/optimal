@@ -1,3 +1,4 @@
+import { TPipe } from '../../core/i18n/t.pipe';
 import { Component } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { HeaderComponent } from '../header/header.component';
@@ -10,10 +11,18 @@ import { BreadcrumbComponent } from '../../shared/breadcrumb/breadcrumb.componen
 
 @Component({
   selector: 'app-main-layout',
-  imports: [HeaderComponent, SidebarComponent, FooterComponent, BreadcrumbComponent, BackupReminderComponent, SearchDialogComponent, RouterOutlet],
+  imports: [HeaderComponent, SidebarComponent, FooterComponent, BreadcrumbComponent, BackupReminderComponent, SearchDialogComponent, RouterOutlet, TPipe],
   templateUrl: './main-layout.component.html',
   styleUrl: './main-layout.component.css'
 })
 export class MainLayoutComponent {
     constructor(public layout: LayoutService) {}
+
+    /** The app uses the router, so a plain "#contenu" link would navigate to the home page: move the focus instead. */
+    skipToContent(event: Event): void {
+        event.preventDefault();
+        const main = document.getElementById('contenu');
+        main?.focus({ preventScroll: true });
+        main?.scrollIntoView();
+    }
 }
