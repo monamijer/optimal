@@ -1,3 +1,4 @@
+import { signal } from '@angular/core';
 import type { LearningRecord, LearningStore } from './learning-store';
 import { MemoryLearningStore } from './memory-learning-store';
 
@@ -17,6 +18,8 @@ export class IndexedDbLearningStore implements LearningStore {
   private dbPromise: Promise<IDBDatabase> | null = null;
   private fallback = new MemoryLearningStore();
   private useFallback = false;
+  private readonly _volatile = signal(false);
+  readonly volatile = this._volatile.asReadonly();
 
   async get<T>(collection: string, id: string) {
     return this.run(
@@ -91,6 +94,7 @@ export class IndexedDbLearningStore implements LearningStore {
       return await work(db.transaction(STORE, mode).objectStore(STORE));
     } catch {
       this.useFallback = true;
+      this._volatile.set(true);
       return fallback();
     }
   }

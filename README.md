@@ -52,6 +52,7 @@ Five courses, each with objectives, worked examples, quizzes and exercises:
 - **Spaced review** of questions you missed, **flashcards** built from the quizzes you have taken, and a **weak spots** page
 - **Personal notebook**, kept separate from the course content
 - **Backup** — export and import your data as one file
+- **Works offline** after the first visit (a service worker caches the app and the courses)
 - Search, light and dark themes, English and French
 
 ---

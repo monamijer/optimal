@@ -1,4 +1,4 @@
-import { InjectionToken } from '@angular/core';
+import { InjectionToken, type Signal } from '@angular/core';
 import { IndexedDbLearningStore } from './indexeddb-learning-store';
 import { MemoryLearningStore } from './memory-learning-store';
 
@@ -23,6 +23,8 @@ export interface LearningStore {
   /** Everything, grouped by collection (basis of the export/backup feature). */
   dump(): Promise<Record<string, LearningRecord[]>>;
   clear(): Promise<void>;
+  /** True when data is only kept in memory and will be lost on close (IndexedDB unavailable or failing). */
+  readonly volatile?: Signal<boolean>;
 }
 
 export const LEARNING_STORE = new InjectionToken<LearningStore>('LEARNING_STORE', {

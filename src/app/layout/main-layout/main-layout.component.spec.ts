@@ -1,27 +1,16 @@
-import { provideRouter } from '@angular/router';
-import { provideHttpClient } from '@angular/common/http';
-import { provideHttpClientTesting } from '@angular/common/http/testing';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { MainLayoutComponent } from './main-layout.component';
+import { LayoutService } from '../../core/services/layout.service';
 
-describe('MainLayoutComponent', () => {
-  let component: MainLayoutComponent;
-  let fixture: ComponentFixture<MainLayoutComponent>;
-
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
-      imports: [MainLayoutComponent]
-    })
-    .compileComponents();
-
-    fixture = TestBed.createComponent(MainLayoutComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
-
-  it('should create', () => {
-    expect(component).toBeTruthy();
+describe('MainLayoutComponent skip link', () => {
+  it('moves focus to #contenu instead of letting the router navigate', () => {
+    const main = document.createElement('main');
+    main.id = 'contenu';
+    main.tabIndex = -1;
+    document.body.appendChild(main);
+    const event = new Event('click', { cancelable: true });
+    new MainLayoutComponent({} as LayoutService).skipToContent(event);
+    expect(event.defaultPrevented).toBeTrue();
+    expect(document.activeElement).toBe(main);
+    main.remove();
   });
 });
