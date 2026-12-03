@@ -6,6 +6,7 @@
 }
 .bi-arrow-repeat::before { content: "\f130"; }
 .bi-arrow-right::before { content: "\f138"; }
+.bi-bar-chart-line::before { content: "\f17c"; }
 .bi-box-arrow-in-right::before { content: "\f1be"; }
 .bi-box-arrow-right::before { content: "\f1c3"; }
 .bi-bullseye::before { content: "\f1de"; }

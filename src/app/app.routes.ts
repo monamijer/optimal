@@ -16,6 +16,11 @@ export const routes: Routes = [
             import('./features/home/home.component').then(m => m.HomeComponent),
         },
         {
+          path: 'statistics',
+          data: { breadcrumb: 'crumb.statistics' },
+          loadComponent: () => import('./features/statistics/statistics.component').then(m => m.StatisticsComponent),
+        },
+        {
           path: 'dashboard',
           data: { breadcrumb: 'crumb.dashboard' },
           loadComponent: () => import('./features/dashboard/dashboard.component').then(m => m.DashboardComponent),
