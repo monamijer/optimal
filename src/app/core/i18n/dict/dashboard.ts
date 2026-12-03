@@ -2,6 +2,12 @@ import type { Entry } from './index';
 
 export const DASHBOARD: Entry = {
   fr: {
+    'goal.title': 'Objectif du jour', 'goal.legend': 'Questions à répondre chaque jour',
+    'goal.none': 'Aucun objectif', 'goal.choice': '{n} questions',
+    'goal.today': 'Aujourd’hui : {n} questions (objectif : {target})', 'goal.today.one': 'Aujourd’hui : 1 question (objectif : {target})',
+    'goal.reached': 'Objectif atteint aujourd’hui.', 'goal.remaining': 'Encore {n} questions pour atteindre l’objectif.',
+    'goal.week': 'Atteint {n} jours sur les 7 derniers.', 'goal.week.one': 'Atteint 1 jour sur les 7 derniers.',
+    'goal.remaining.one': 'Encore 1 question pour atteindre l’objectif.',
     'stats.nav': 'Statistiques', 'crumb.statistics': 'Statistiques',
     'stats.title': 'Mes statistiques',
     'stats.sub': 'Calculées uniquement à partir de vos réponses aux quiz, enregistrées dans ce navigateur.',
@@ -28,6 +34,12 @@ export const DASHBOARD: Entry = {
     'dash.chapters': '{done} chapitres sur {total}', 'dash.passed': '{passed} quiz réussis', 'dash.lastVisit': 'dernière visite le {date}',
   },
   en: {
+    'goal.title': 'Daily goal', 'goal.legend': 'Questions to answer each day',
+    'goal.none': 'No goal', 'goal.choice': '{n} questions',
+    'goal.today': 'Today: {n} questions (goal: {target})', 'goal.today.one': 'Today: 1 question (goal: {target})',
+    'goal.reached': 'Goal reached today.', 'goal.remaining': '{n} more questions to reach the goal.',
+    'goal.week': 'Reached on {n} of the last 7 days.',
+    'goal.remaining.one': '1 more question to reach the goal.',
     'stats.nav': 'Statistics', 'crumb.statistics': 'Statistics',
     'stats.title': 'My statistics',
     'stats.sub': 'Computed only from your quiz answers, which are stored in this browser.',

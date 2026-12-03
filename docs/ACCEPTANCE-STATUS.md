@@ -14,7 +14,7 @@ Audit of the criteria in "Optimal 2.0" against the code on `main` (December 2026
 | 3.1 Chapter number and total shown | 🟡 | The chapter count is shown on the course page; a "chapter X of N" label while reading was not verified. |
 | 3.2 Progress: completed chapters, percentage, last visit | 🟡 | `ProgressService` stores completed chapters, percent and last visit; the course card shows the percentage. Distinct "not started / in progress / done" states are not shown as such. |
 | 3.3 Student dashboard | ❌ | The home page has a "resume" block only. No page with started/finished courses, global progress and reviews due. |
-| 3.4 Learning goals | ❌ | Nothing in the code. |
+| 3.4 Learning goals | 🟡 | One goal type: questions answered per day (none, 5, 10 or 20), set on the dashboard, with today's progress and the number of days reached over the last 7. No streaks on purpose. Saved in the browser and included in backups (export, restore, validation; unit-tested). Checked in Chromium: set, change, remove, keyboard, reload, reached state, EN and FR, no overflow at 320/375/768px, axe clean on the section. Not covered: goals per course or deadline, reminders, Firefox/Safari, screen readers. "Today" is computed when the page loads, so a tab left open past midnight shows yesterday until reloaded. |
 | 3.5 Smart resume | 🟡 | Last course and chapter are stored and the home page offers to resume. Fallback when a chapter no longer exists: not verified. |
 
 ## 4. Assessment and adaptive learning
