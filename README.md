@@ -49,7 +49,7 @@ Five courses, each with objectives, worked examples, quizzes and exercises:
 
 - **Quizzes with a gate** — pass 70% to open the next chapter; a failed quiz can be retaken after 24 hours (a nudge to review, not an anti-cheat system, since everything runs on the client)
 - **Short-answer exercises** with hints and explanations
-- **Spaced review** of questions you missed, and a **weak spots** page
+- **Spaced review** of questions you missed, **flashcards** built from the quizzes you have taken, and a **weak spots** page
 - **Personal notebook**, kept separate from the course content
 - **Backup** — export and import your data as one file
 - **Works offline** after the first visit (a service worker caches the app and the courses)
