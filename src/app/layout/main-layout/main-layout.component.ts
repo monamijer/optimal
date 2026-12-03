@@ -12,7 +12,7 @@ import { BreadcrumbComponent } from '../../shared/breadcrumb/breadcrumb.componen
 
 @Component({
   selector: 'app-main-layout',
-  imports: [HeaderComponent, SidebarComponent, FooterComponent, BreadcrumbComponent, BackupReminderComponent, StorageNoticeComponent, SearchDialogComponent, RouterOutlet],
+  imports: [HeaderComponent, SidebarComponent, FooterComponent, BreadcrumbComponent, BackupReminderComponent, StorageNoticeComponent, SearchDialogComponent, RouterOutlet, TPipe],
   templateUrl: './main-layout.component.html',
   styleUrl: './main-layout.component.css'
 })
