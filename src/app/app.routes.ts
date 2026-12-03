@@ -41,6 +41,14 @@ export const routes: Routes = [
           loadComponent: () => import('./features/review/review.component').then(m => m.ReviewComponent),
         },
         {
+          path: 'flashcards',
+          data: { breadcrumb: 'crumb.flashcards' },
+          children: [
+            { path: '', loadComponent: () => import('./features/flashcards/flashcard-decks.component').then(m => m.FlashcardDecksComponent) },
+            { path: ':courseId', loadComponent: () => import('./features/flashcards/flashcard-session.component').then(m => m.FlashcardSessionComponent) },
+          ],
+        },
+        {
           path: 'weak-spots',
           data: { breadcrumb: 'crumb.weak' },
           loadComponent: () => import('./features/weak-spots/weak-spots.component').then(m => m.WeakSpotsComponent),

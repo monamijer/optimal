@@ -1,3 +1,5 @@
+import { FlashcardService } from '../../core/services/flashcard.service';
+import { isCardLevel } from '../../core/services/flashcards';
 import { GoalService } from '../../core/services/goal.service';
 import { isValidDailyGoal } from '../../core/services/goal';
 import { effect, inject, Injectable, signal } from '@angular/core';
@@ -41,7 +43,7 @@ interface Meta { lastExportAt?: number; snoozedUntil?: number }
 export class BackupError extends Error {}
 
 /** Collections that are saved in a backup file; anything else in the store is ignored. */
-const BACKUP_COLLECTIONS = ['progress', 'highlights', 'quizzes', 'exercises', 'attempts', 'goals'];
+const BACKUP_COLLECTIONS = ['progress', 'highlights', 'quizzes', 'exercises', 'attempts', 'goals', 'flashcards'];
 
 /** Canonical JSON: collections and records in a fixed order, so the checksum is stable. */
 function canonical(data: Record<string, LearningRecord[]>): string {
@@ -129,6 +131,15 @@ function cleanRecord(collection: string, raw: unknown): LearningRecord | null {
     }
     return { id, updatedAt, value: { courseId, chapterId, rounds: cleanRounds } };
   }
+  if (collection === 'flashcards') {
+    const courseId = str(value['courseId'], 120);
+    const chapterId = str(value['chapterId'], 120);
+    const { index, level, times } = value;
+    const at = str(value['at'], 40);
+    if (!courseId || !chapterId || !at || !isCardLevel(level)) return null;
+    if (![index, times].every(n => typeof n === 'number' && Number.isInteger(n) && n >= 0 && n < 1_000_000)) return null;
+    return { id, updatedAt, value: { courseId, chapterId, index, level, at, times } };
+  }
   if (collection === 'goals') {
     const q = value['dailyQuestions'];
     if (id !== 'daily' || !isValidDailyGoal(q)) return null;
@@ -144,6 +155,7 @@ export class BackupService {
   private quizReview = inject(QuizReviewService);
   private exercises = inject(ExerciseProgressService);
   private attempts = inject(QuizAttemptService);
+  private flashcards = inject(FlashcardService);
   private goals = inject(GoalService);
   private notebook = inject(NotebookService);
 
@@ -240,7 +252,7 @@ export class BackupService {
         await this.store.put(collection, record.id, record.value, record.updatedAt);
       }
     }
-    await Promise.all([this.progress.reload(), this.notebook.reload(), this.quizReview.reload(), this.exercises.reload(), this.attempts.reload(), this.goals.reload()]);
+    await Promise.all([this.progress.reload(), this.notebook.reload(), this.quizReview.reload(), this.exercises.reload(), this.attempts.reload(), this.goals.reload(), this.flashcards.reload()]);
     // What was just restored is, by definition, saved elsewhere
     this.writeMeta({ ...this.readMeta(), lastExportAt: Date.now() });
     this.lastExportAt.set(Date.now());
