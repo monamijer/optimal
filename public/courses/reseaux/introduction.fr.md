@@ -37,12 +37,26 @@ Quand vous ouvrez une page, beaucoup de choses se produisent en une fraction de 
 
 1. Votre navigateur demande au **DNS** de traduire le nom du site en adresse IP.
 2. Votre ordinateur ouvre une **connexion TCP** vers cette adresse.
-3. Il envoie une **requête HTTP** (`GET /`).
+3. Pour HTTPS, une **poignée de main TLS** sécurise la connexion ; puis il envoie une **requête HTTP** (`GET /`).
 4. Les paquets traversent votre commutateur, votre routeur domestique, votre opérateur et plusieurs routeurs en chemin.
 5. Le serveur répond avec la page, là encore sous forme de paquets.
 6. Votre navigateur réassemble les données et affiche la page.
 
 Les chapitres suivants expliquent chacune de ces étapes, couche par couche.
+
+## Pratique : durée d'un transfert
+
+Faites ce calcul, saisissez la réponse et appuyez sur **Vérifier**.
+
+```exercise
+Un fichier de 50 Mo est envoyé sur une liaison de 100 Mbit/s. En ignorant la latence et le surcoût des protocoles, combien de secondes dure le transfert ? (1 Mo = 1 000 000 octets, 1 octet = 8 bits.)
+--- answer
+4
+--- explain
+50 Mo × 8 = 400 Mbit, et 400 Mbit ÷ 100 Mbit/s = 4 secondes.
+--- hint
+Convertissez d'abord les mégaoctets en mégabits.
+```
 
 ## Points clés : la communication entre machines
 

@@ -54,6 +54,21 @@ Beaucoup de ces attaques exploitent la même faiblesse : les protocoles d'origi
 - **Journalisez et surveillez** : on ne peut pas réagir à ce que l'on ne voit pas.
 - Partez du principe que le réseau interne peut être compromis : ne vous reposez pas sur le seul périmètre (« défense en profondeur »).
 
+## Pratique : l'ordre des règles
+
+Faites ce calcul, saisissez la réponse et appuyez sur **Vérifier**.
+
+```exercise
+Un pare-feu évalue ses règles dans l'ordre et la première qui correspond l'emporte : 1) autoriser TCP port 443 depuis 198.51.100.0/24 ; 2) tout refuser ; 3) autoriser TCP port 22. Un paquet pour le port TCP 22 arrive depuis 198.51.100.7. Répondez `allow` ou `deny`.
+--- answer
+deny
+denied
+--- explain
+La règle 1 ne correspond pas (mauvais port) et la règle 2 correspond à tout : le paquet est refusé. La règle 3 n'est jamais atteinte : l'ordre compte.
+--- hint
+Arrêtez-vous à la première règle qui correspond.
+```
+
 ## Points clés : la sécurité réseau
 
 - Protégez la confidentialité, l'intégrité et la disponibilité.

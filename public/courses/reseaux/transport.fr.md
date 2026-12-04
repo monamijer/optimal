@@ -58,7 +58,7 @@ Cela coûte un aller-retour avant le premier octet de données, ce qui est l'une
 | Livraison garantie | oui, avec retransmission | non |
 | Ordre conservé | oui | non |
 | Vitesse et surcoût | plus lent, plus lourd | plus rapide, plus léger |
-| Usage typique | web, courriel, transfert de fichiers, SSH | DNS, appels, jeux, streaming |
+| Usage typique | web, courriel, transfert de fichiers, SSH | DNS, appels, jeux, vidéo en direct |
 
 La retransmission a un coût : si un paquet est perdu, TCP retient tout ce qui le suit jusqu'à ce qu'il soit récupéré. Pour un appel vidéo en direct, il vaut mieux ignorer le paquet perdu que figer l'image. C'est le compromis.
 

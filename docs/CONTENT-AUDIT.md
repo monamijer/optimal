@@ -35,3 +35,21 @@ Fixed:
 - Window functions: `lag()` gives the previous date, not the delay; wording fixed.
 
 Not changed: types are loosely enforced by SQLite (affinity), unlike PostgreSQL; the chapters already tag PostgreSQL-only statements.
+
+## Computer networking
+
+Method: no live network or networking tools were available in the workspace (`ping`, `dig`, `traceroute`, `ip`, `ss` absent, outbound traffic filtered), so only calculations could be run; tool output, DNS and TLS descriptions were reviewed against standard behavior, not executed.
+- Run (Python `ipaddress`): every subnet table (/24 split into four /26, network/broadcast/usable hosts), the binary expansion of `192.168.10.77`, private ranges (172.16.0.0/12 ends at 172.31.255.255; 172.32.0.1 is public), link-local 169.254.0.0/16, longest-prefix match for the routing exercises and quizzes, and the three subnet exercises (172.16.5.128, 30, 10.4.3.255). All correct.
+- `curl` to a closed local port fails with a connection error, as the chapter describes for "refused"; the "timed out" case could not be reproduced here.
+- EN/FR parity checked by script (code blocks, exercises, answers, quiz answer positions): identical.
+
+Fixed:
+- The usable-hosts formula 2^(32−n) − 2 does not hold for `/31` (2) and `/32` (1): caveat added.
+- The web-request walkthrough omitted TLS for HTTPS.
+- HTTP/3 runs over QUIC (UDP); the chapter said HTTP is over TCP: note added.
+- UDP "streaming" replaced by "live video" (most streaming uses TCP-based HTTP).
+- Browsers no longer all show a padlock: wording generalized.
+- `ping -c` is Linux/macOS; the Windows option is noted.
+- Four chapters had no exercise: added a transfer-time calculation (introduction, answer 4), a frame-size calculation (models, 1058), a firewall rule-order case (security, deny) and a TTL/hops case (troubleshooting, 6), all computed or derived by hand from the chapter's own rules.
+
+Not changed: the 203.0.113.0/24 documentation range is used as a "public" address in the routing example (acceptable for teaching; not routable in reality).
