@@ -132,7 +132,7 @@ The most common ranking functions:
 | `rank()` | ties share a rank, then a gap: 1, 1, 3 |
 | `dense_rank()` | ties share a rank, no gap: 1, 1, 2 |
 
-`lag()` and `lead()` read the previous or next row. The delay between a customer's consecutive orders needs nothing more than that:
+`lag()` and `lead()` read the previous or next row. With the previous date at hand, the delay between a customer's consecutive orders is one subtraction away:
 
 ```sql
 SELECT customer_id, id AS order_id, ordered_at,

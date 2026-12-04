@@ -27,7 +27,7 @@ Tout est au même endroit, ce qui semble pratique, mais trois types de problème
 
 - **Anomalie de mise à jour** : l'e-mail d'Amina est stocké sur chaque ligne. Modifiez-le dans une ligne et oubliez-en une autre, et les données se contredisent. Regardez : la ligne 3 a déjà une orthographe différente.
 - **Anomalie d'insertion** : vous ne pouvez pas enregistrer un nouveau produit tant que personne ne l'a commandé, car une ligne a besoin d'une commande.
-- **Anomalie de suppression** : supprimez l'unique commande de Brian et vous perdez aussi le fait que le Notebook coûte 450.
+- **Anomalie de suppression** : supprimez la commande 2, la seule qui contient un Backpack, et vous perdez aussi le fait que le Backpack coûte 3900.
 
 La base de données ne peut même pas remarquer la contradiction par elle-même. Nous pouvons la trouver avec une requête :
 
@@ -56,7 +56,7 @@ Un résumé pratique : chaque colonne hors clé doit dépendre de **la clé, de
 
 ## Le résultat
 
-L'application des trois règles à `orders_flat` donne exactement la base de données d'exemple de ce cours :
+L'application des trois règles à `orders_flat` donne une conception très proche de la base de données d'exemple de ce cours (qui omet la colonne e-mail pour rester courte) :
 
 | Fait | Se trouve dans |
 |---|---|

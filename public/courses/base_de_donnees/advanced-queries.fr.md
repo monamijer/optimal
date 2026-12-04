@@ -132,7 +132,7 @@ Les fonctions de classement les plus courantes :
 | `rank()` | les ex æquo partagent un rang, puis un saut : 1, 1, 3 |
 | `dense_rank()` | les ex æquo partagent un rang, sans saut : 1, 1, 2 |
 
-`lag()` et `lead()` lisent la ligne précédente ou suivante. Le délai entre deux commandes consécutives d'un client ne demande rien de plus :
+`lag()` et `lead()` lisent la ligne précédente ou suivante. Avec la date précédente sous la main, le délai entre deux commandes consécutives d'un client n'est plus qu'une soustraction :
 
 ```sql
 SELECT customer_id, id AS order_id, ordered_at,

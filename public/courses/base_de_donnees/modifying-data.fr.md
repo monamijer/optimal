@@ -98,6 +98,8 @@ VALUES (2, 999, 1, 5);
 
 Par défaut, vous ne pouvez pas supprimer un client qui a encore des commandes. Vous pouvez choisir un autre comportement lors de la déclaration de la clé étrangère :
 
+**Remarque SQLite :** SQLite n'applique pas les clés étrangères tant que vous n'exécutez pas `PRAGMA foreign_keys = ON;` sur la connexion, et l'éditeur de ce site ne le fait pas. Les deux exemples marqués « fails: foreign key » échouent donc dans PostgreSQL, mais réussissent par défaut dans SQLite.
+
 ```sql
 CREATE TABLE wishlist_items (
     customer_id integer NOT NULL REFERENCES customers (id) ON DELETE CASCADE,
