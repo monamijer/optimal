@@ -16,7 +16,7 @@ A good algorithm is:
 
 ## A first example: finding the largest number
 
-The problem: find the largest element of an array of integers. The idea fits in three sentences. Keep the first element as the "best candidate", look at the others one by one, and whenever one is larger, it becomes the new candidate.
+The problem: find the largest element of an array of integers (which must contain at least one element). The idea fits in three sentences. Keep the first element as the "best candidate", look at the others one by one, and whenever one is larger, it becomes the new candidate.
 
 ```c
 int find_max(const int values[], int count) {
@@ -45,6 +45,20 @@ Choosing the right **data structure** (how information is stored) matters as muc
 3. **Classic algorithms**: searching, sorting and recursion.
 
 Each chapter ends with key takeaways and a quiz. Examples are written in C. If you know variables, loops and functions, you have the background you need.
+
+## Practice: an edge case
+
+Work this out, type the answer and press **Check**.
+
+```exercise
+How many comparisons does `find_max` make on an array that contains a single element?
+--- answer
+0
+--- explain
+The loop starts at i = 1 and `count` is 1, so it never runs: the only element is the answer. With n elements it makes n − 1 comparisons.
+--- hint
+Look at the loop condition `i < count`.
+```
 
 ## Key takeaways: introduction
 

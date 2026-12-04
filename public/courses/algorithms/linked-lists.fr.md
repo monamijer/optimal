@@ -29,6 +29,8 @@ Node *push_front(Node *head, int value) {
 }
 ```
 
+Si `malloc` échoue, `push_front` renvoie l'ancienne tête inchangée et l'appelant ne peut pas le savoir : du code réel signalerait l'erreur, par exemple avec un code de retour.
+
 ## Parcourir et rechercher en O(n)
 
 ```c
@@ -70,6 +72,32 @@ Si vous détenez déjà un pointeur vers l'endroit de l'opération, la suppressi
 En pratique, les tableaux sont souvent plus rapides qu'on ne le pense, car une mémoire contiguë convient bien au cache du processeur. Une liste chaînée a du sens lorsque vous insérez et supprimez fréquemment en tête ou à des endroits que vous détenez déjà.
 
 Erreurs courantes : oublier de faire `free` sur les nœuds supprimés, ce qui provoque une **fuite de mémoire**, et utiliser un nœud après l'avoir libéré, ce qui est un comportement indéfini.
+
+Pour libérer toute une liste, lisez `next` **avant** de libérer chaque nœud :
+
+```c
+void free_list(Node *head) {
+    while (head != NULL) {
+        Node *next = head->next;   /* lire avant de libérer le nœud */
+        free(head);
+        head = next;
+    }
+}
+```
+
+## Pratique : suivre les pointeurs
+
+Faites ce calcul, saisissez la réponse et appuyez sur **Vérifier**.
+
+```exercise
+La liste est 4 → 7 → 9 → NULL et `head` pointe vers le nœud contenant 4. Après `remove_after(head)`, quelle valeur suit 4 ?
+--- answer
+9
+--- explain
+`remove_after` détache le nœud qui suit `prev` (le 7) en donnant à `prev->next` le successeur du 7, puis le libère. La liste devient 4 → 9.
+--- hint
+Vers quel nœud `target` pointe-t-il ?
+```
 
 ## À retenir : les listes chaînées
 

@@ -56,6 +56,35 @@ A **queue** works like a waiting line: the first to arrive is the first served. 
 
 With a linked list that keeps a pointer to both the head **and** the tail, both operations are O(1). With an array, use a **circular buffer**: the start and end indexes wrap back to 0 after the last cell (`(i + 1) % CAPACITY`), which avoids shifting elements at each removal.
 
+Here is a circular buffer: `front` is the first element and the next free cell is `(front + size) % QUEUE_CAPACITY`.
+
+```c
+#define QUEUE_CAPACITY 5
+
+typedef struct {
+    int items[QUEUE_CAPACITY];
+    int front;     /* index of the first element */
+    int size;
+} Queue;
+
+void queue_init(Queue *q) { q->front = 0; q->size = 0; }
+
+int enqueue(Queue *q, int value) {
+    if (q->size == QUEUE_CAPACITY) return 0;                    /* queue is full */
+    q->items[(q->front + q->size) % QUEUE_CAPACITY] = value;    /* wraps around */
+    q->size++;
+    return 1;
+}
+
+int dequeue(Queue *q, int *value) {
+    if (q->size == 0) return 0;                                 /* queue is empty */
+    *value = q->items[q->front];
+    q->front = (q->front + 1) % QUEUE_CAPACITY;
+    q->size--;
+    return 1;
+}
+```
+
 ### Common uses of queues
 
 - a print queue;
@@ -69,6 +98,20 @@ With a linked list that keeps a pointer to both the head **and** the tail, both 
 | Output order | most recent to oldest | oldest to most recent |
 | Principle | LIFO | FIFO |
 | Example | undoing an action | waiting at a counter |
+
+## Practice: circular buffer
+
+Work this out, type the answer and press **Check**.
+
+```exercise
+A `Queue` has `QUEUE_CAPACITY` 5, `front` = 3 and `size` = 4. At which index will `enqueue` write the next value?
+--- answer
+2
+--- explain
+(front + size) % QUEUE_CAPACITY = (3 + 4) % 5 = 7 % 5 = 2: the buffer wraps back to the start.
+--- hint
+Compute (front + size) % 5.
+```
 
 ## Key takeaways: stacks and queues
 
