@@ -1,5 +1,7 @@
 # Network security and protocols
 
+> Objectives: link attacks and defenses to network layers, explain ARP poisoning, and replace insecure protocols with secure ones.
+
 Understanding network protocols is essential for security. Each layer of the OSI model has its own vulnerabilities and protection mechanisms.
 
 ## The OSI model and security
@@ -66,6 +68,8 @@ nmap -A -T4 192.168.1.0/24        # Full scan of the local network
 nmap --script vuln 192.168.1.1    # NSE vulnerability scan
 ```
 
+`-O` and `-sS` need root privileges.
+
 ### Tcpdump: traffic capture
 
 ```bash
@@ -128,6 +132,13 @@ FTP is clear text; SFTP (over SSH) and FTPS (over TLS) encrypt the transfer.
 Two exist: one runs over SSH, the other over TLS.
 ```
 
+
+## Key takeaways: network security
+
+- Each OSI layer has its own attacks and defenses.
+- ARP has no authentication: use Dynamic ARP Inspection, static entries or TLS.
+- Replace Telnet, FTP and HTTP with SSH, SFTP/FTPS and HTTPS.
+- Scan and capture traffic only on networks you are authorized to test.
 
 ## Quiz: network security
 
