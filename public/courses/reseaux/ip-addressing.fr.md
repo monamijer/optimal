@@ -27,7 +27,7 @@ Prenons `192.168.10.0/24` :
 | Adresses d'hôtes utilisables | 192.168.10.1 à 192.168.10.254 |
 | Nombre d'hôtes utilisables | 2⁸ − 2 = 254 |
 
-La première adresse désigne le réseau lui-même et la dernière atteint tous les hôtes à la fois, donc aucune des deux ne peut être attribuée à une machine. En général, un sous-réseau `/n` a 2^(32−n) − 2 hôtes utilisables.
+La première adresse désigne le réseau lui-même et la dernière atteint tous les hôtes à la fois, donc aucune des deux ne peut être attribuée à une machine. En général, un sous-réseau `/n` a 2^(32−n) − 2 hôtes utilisables, pour les préfixes jusqu'à `/30`. Un `/31` a deux adresses utilisables (liaisons point à point) et un `/32` désigne une seule machine.
 
 ### Découper un réseau
 

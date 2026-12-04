@@ -27,7 +27,7 @@ Caching makes DNS fast, and also explains why a change can take time to be seen 
 
 ## HTTP: the language of the web
 
-HTTP is a request-response protocol over TCP. A client sends a request, and the server replies.
+HTTP is a request-response protocol over TCP (HTTP/3 uses QUIC, built on UDP). A client sends a request, and the server replies.
 
 ```text
 GET /courses HTTP/1.1
@@ -74,7 +74,7 @@ Plain HTTP travels in clear: anyone on the path (a Wi-Fi hotspot, an operator) c
 - **integrity**: modifications are detected;
 - **authentication**: the server proves its identity with a **certificate**, signed by a certificate authority that your browser trusts.
 
-During the TLS handshake, the client and server agree on algorithms and exchange keys, so that a **shared secret** is established without ever sending it over the network. The rest of the traffic is then encrypted with fast symmetric encryption. The padlock in the browser means: "you are talking to the owner of this domain, and nobody else can read or alter this conversation". It does not mean the site is honest, only that the connection is private and authentic.
+During the TLS handshake, the client and server agree on algorithms and exchange keys, so that a **shared secret** is established without ever sending it over the network. The rest of the traffic is then encrypted with fast symmetric encryption. The padlock (or the equivalent indicator) in the browser means: "you are talking to the owner of this domain, and nobody else can read or alter this conversation". It does not mean the site is honest, only that the connection is private and authentic.
 
 ## Practice: status codes
 

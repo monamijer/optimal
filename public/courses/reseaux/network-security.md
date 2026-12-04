@@ -54,6 +54,21 @@ Many of these attacks exploit the same weakness: the original protocols (ARP, pl
 - **Log and monitor**: you cannot react to what you do not see.
 - Assume that the internal network can be breached: do not rely on the perimeter alone ("defense in depth").
 
+## Practice: rule order
+
+Work this out, type the answer and press **Check**.
+
+```exercise
+A firewall evaluates its rules in order and the first match wins: 1) allow TCP port 443 from 198.51.100.0/24; 2) deny everything; 3) allow TCP port 22. A packet for TCP port 22 arrives from 198.51.100.7. Answer `allow` or `deny`.
+--- answer
+deny
+denied
+--- explain
+Rule 1 does not match (wrong port) and rule 2 matches everything, so the packet is denied. Rule 3 is never reached: order matters.
+--- hint
+Stop at the first rule that matches.
+```
+
 ## Key takeaways: securing a network
 
 - Protect confidentiality, integrity and availability.

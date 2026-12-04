@@ -58,7 +58,7 @@ This costs one round trip before the first byte of data, which is one reason why
 | Delivery guaranteed | yes, with retransmission | no |
 | Order kept | yes | no |
 | Speed and overhead | slower, heavier | faster, lighter |
-| Typical use | web, email, file transfer, SSH | DNS, calls, games, streaming |
+| Typical use | web, email, file transfer, SSH | DNS, calls, games, live video |
 
 Retransmission has a cost: if one packet is lost, TCP holds back everything behind it until it is recovered. For a live video call, it is better to skip the lost packet than to freeze the picture. That is the trade-off.
 

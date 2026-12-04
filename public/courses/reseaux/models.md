@@ -57,6 +57,21 @@ The same message uses a different address at each layer, because each layer answ
 
 A MAC address (48 bits, written `3c:52:82:aa:10:0b`) is only meaningful on one local network. An IP address is used to cross networks. At each hop, the IP addresses stay the same while the MAC addresses change.
 
+## Practice: encapsulation
+
+Work this out, type the answer and press **Check**.
+
+```exercise
+A TCP segment carries 1,000 bytes of HTTP data. The TCP header is 20 bytes, the IP header 20 bytes, the Ethernet header 14 bytes and the Ethernet trailer 4 bytes. How many bytes does the frame have on the wire (ignoring the preamble)?
+--- answer
+1058
+1,058
+--- explain
+1,000 + 20 + 20 + 14 + 4 = 1,058: each layer adds its own header, and the link layer adds a trailer.
+--- hint
+Add the data and every header and trailer.
+```
+
 ## Key takeaways: layers
 
 - Layers hide details: each one serves the layer above and uses the one below.
