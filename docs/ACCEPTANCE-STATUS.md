@@ -44,7 +44,7 @@ Audit of the criteria in "Optimal 2.0" against the code on `main` (December 2026
 | 6.1 Markdown rendering, DOMPurify | ✅ | Marked + DOMPurify; no console errors on the pages visited. |
 | 6.2 Code blocks | 🟡 | Monospace, horizontal scroll, keyboard-focusable. **No copy button**, no syntax highlighting. |
 | 6.3 Math formulas | ❌ | No KaTeX. Only worth adding when a course needs formulas. |
-| 6.4 Course quality | 🟡 | The C course has objectives, examples, exercises, quizzes, key takeaways. The other four courses were not audited against the list. |
+| 6.4 Course quality | 🟡 | C and Algorithms audited (see `docs/CONTENT-AUDIT.md`; code compiled and run). Databases and SQL, Networking, Security not yet audited. |
 
 ## 7. UI, UX and accessibility
 

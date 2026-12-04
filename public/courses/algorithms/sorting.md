@@ -87,9 +87,23 @@ We split in two log₂(n) times, and each level of merging goes over n elements:
 | Selection | O(n²) | O(n²) | O(1) | few swaps |
 | Merge | O(n log n) | O(n log n) | O(n) | steady, stable |
 
-For a million elements, n² is a trillion operations while n log n is only about twenty million: the difference is enormous. Standard libraries use O(n log n) sorts (for example `qsort` in C, `sort` in Python or JavaScript). In practice you rarely write your own sort, but you need to know what they cost.
+For a million elements, n² is a trillion operations while n log n is only about twenty million: the difference is enormous. Standard libraries generally use O(n log n) sorts in practice (Python's `sort`, for instance; the C standard does not promise any complexity for `qsort`). In practice you rarely write your own sort, but you need to know what they cost.
 
 A sort is **stable** if it keeps the relative order of equal elements. The merge sort above is (thanks to the `<=`), and so is insertion sort; selection sort is not.
+
+## Practice: counting shifts
+
+Work this out, type the answer and press **Check**.
+
+```exercise
+`insertion_sort` runs on {4, 3, 2, 1}. How many times is a value shifted right (the line marked `shift right`) in total?
+--- answer
+6
+--- explain
+Inserting 3 shifts 1 value, inserting 2 shifts 2, inserting 1 shifts 3: 1 + 2 + 3 = 6. This is the worst case, n(n − 1)/2 shifts.
+--- hint
+Count the shifts for each new element: i = 1, 2, 3.
+```
 
 ## Key takeaways: sorting
 
