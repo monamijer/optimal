@@ -16,3 +16,22 @@ Fixed:
 - FR: "Practice" now precedes the takeaways in arrays and searching (as in EN); takeaway headings unified to "Points clés".
 
 Not changed (scope): no trees, hash tables or graphs; the course description matches what exists.
+
+
+## Databases and SQL
+
+Method: a real PostgreSQL 16 instance and SQLite (sql.js, the engine used by the in-page editor) were used.
+- All `sql` blocks of the 9 chapters were run in order on the sample database in PostgreSQL; result tables in the text were compared with the actual output.
+- Every exercise solution (with its `check` query) was run in SQLite; the read-only ones were also run in PostgreSQL with the same rows.
+- Blocks not marked `postgresql-only` were run in SQLite.
+- Concurrency claims were reproduced with two sessions: non-repeatable read at READ COMMITTED, snapshot stability at REPEATABLE READ, `deadlock detected`, `FOR UPDATE` blocking an update.
+- EN/FR parity checked by script (SQL, exercises, quiz answer positions, headings): identical.
+
+Fixed:
+- `GROUP BY status` example had a tie on `orders_count`, so the displayed order was not guaranteed (PostgreSQL returned `cancelled` before `shipped`): added `status` to `ORDER BY`.
+- Normalization: the "delete anomaly" example was wrong (the Notebook price also lives in order 1); it now uses the Backpack. The claim that normalization gives "exactly" the sample database was softened (the sample has no e-mail column).
+- Indexes: on the 7-row sample, PostgreSQL still prints `Seq Scan` even with the index; the text now says so.
+- Modifying data: SQLite (and the site's editor) does not enforce foreign keys by default, so the "fails: foreign key" examples only fail in PostgreSQL; a note was added.
+- Window functions: `lag()` gives the previous date, not the delay; wording fixed.
+
+Not changed: types are loosely enforced by SQLite (affinity), unlike PostgreSQL; the chapters already tag PostgreSQL-only statements.

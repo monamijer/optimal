@@ -44,6 +44,8 @@ Planning Time: ... ms
 Execution Time: ... ms
 ```
 
+On the 7-row sample database, PostgreSQL still prints `Seq Scan` even with the index: reading seven rows is cheaper than walking an index. The `Index Scan` above appears on a table large enough for the index to pay off.
+
 The words to look for:
 
 | Plan node | Meaning |

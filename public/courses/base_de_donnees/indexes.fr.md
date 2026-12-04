@@ -44,6 +44,8 @@ Planning Time: ... ms
 Execution Time: ... ms
 ```
 
+Sur la base d'exemple de 7 lignes, PostgreSQL affiche tout de même `Seq Scan`, même avec l'index : lire sept lignes coûte moins cher que parcourir un index. Le `Index Scan` ci-dessus apparaît sur une table assez grosse pour que l'index soit rentable.
+
 Les mots à repérer :
 
 | Nœud du plan | Signification |
