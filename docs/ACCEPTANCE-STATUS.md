@@ -34,7 +34,7 @@ Audit of the criteria in "Optimal 2.0" against the code on `main` (December 2026
 |---|---|---|
 | 5.1 Global search | 🟡 | Own index, accents and case ignored, results show course and chapter. Offline use is not possible yet (no service worker). Not browser-tested this time. |
 | 5.2 Notebook | 🟡 | Highlights with notes; edit and delete exist. Free-standing notes (not tied to a highlight), tying to a course or chapter and "kept when content is removed" were not verified. |
-| 5.3 Highlighting and annotations | 🟡 | Implemented (`highlight-dom`, unit-tested). Reopening the chapter from a highlight and survival of the rendered HTML after reload: not verified in the browser. |
+| 5.3 Highlighting and annotations | ✅ | Selecting text offers Highlight or Note (also Alt+H). Checked in Chromium on the production build: a highlight with a note is painted at once, is painted again after a reload, appears in the notebook with its note, and "See in the course" opens the right chapter and shows the highlight again, including from another chapter of a gated course (Databases, chapter 2). Quote matching is unit-tested (`highlight-dom`). Not checked: highlights across inline code or links, and a quote that no longer exists after a content edit (it stays in the notebook and is simply not painted). |
 | 5.4 Table of contents | ✅ | Current chapter highlighted, headings of the open chapter, done and locked marks; heading id collisions are reported by the catalog check. Keyboard and mobile drawer not tested separately. |
 
 ## 6. Content quality
