@@ -1,5 +1,7 @@
 # Sécurité informatique
 
+> Objectifs : nommer les trois piliers de la triade CIA, distinguer vulnérabilité, menace et risque, et classer un incident selon le pilier qu'il atteint.
+
 Bienvenue dans le cours complet de sécurité informatique. Il couvre la théorie et la pratique, du niveau débutant au niveau professionnel.
 
 ## La triade CIA : les 3 piliers fondamentaux
@@ -36,7 +38,7 @@ Vérifier l'identité d'un utilisateur. Il existe trois facteurs d'authentificat
 
 ### Non-répudiation
 
-L'impossibilité de nier avoir effectué une action. Mécanismes : journaux signés, certificats numériques. C'est le fondement juridique de toute transaction numérique.
+L'impossibilité de nier avoir effectué une action. Mécanismes : journaux signés, certificats numériques. Elle contribue à donner une valeur juridique à une transaction numérique.
 
 ### Autorisation
 
@@ -58,7 +60,7 @@ Un danger potentiel qui exploite une vulnérabilité. Sources : pirates, logici
 
 ### Risque
 
-La combinaison de la probabilité et de l'impact d'une menace. Formule : `Risk = Threat × Vulnerability × Impact`.
+La combinaison de la probabilité et de l'impact d'une menace. Formule : `Risk = Threat × Vulnerability × Impact`. C'est un modèle de score simplifié : les méthodes réelles combinent probabilité et impact.
 
 ### Exploit
 
@@ -114,6 +116,12 @@ Une personne qui ne devrait pas voir la donnée peut la lire : confidentialité
 Qui a le droit de lire la donnée ?
 ```
 
+
+## Points clés : les bases
+
+- La triade CIA : confidentialité, intégrité, disponibilité ; authentification, autorisation et non-répudiation la complètent.
+- Une vulnérabilité est une faiblesse, une menace l'exploite, et le risque combine probabilité et impact.
+- Un zero-day n'a pas encore de correctif : réduisez la surface d'attaque.
 
 ## Quiz : les bases
 

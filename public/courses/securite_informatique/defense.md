@@ -1,5 +1,7 @@
 # Defense mechanisms and hardening
 
+> Objectives: apply defense in depth: firewall rules, IDS/IPS, SSH and Linux hardening, disk encryption and monitoring.
+
 Defense in depth is the central principle: multiply layers of security so that no single failure compromises the whole system.
 
 ## Firewall: the first line of defense
@@ -9,7 +11,7 @@ A firewall filters network traffic according to defined rules. There are two mai
 ### Basic rules of a good firewall
 
 ```bash
-# nftables — recommended configuration on modern Linux
+# nftables — example configuration for modern Linux
 table inet filter {
     chain input {
         type filter hook input priority 0; policy drop;
@@ -23,7 +25,7 @@ table inet filter {
         # Accept SSH, HTTP, HTTPS
         tcp dport { 22, 80, 443 } accept
 
-        # Log and reject everything else
+        # Log and drop everything else
         log prefix "DROP: " drop
     }
     chain output { type filter hook output priority 0; policy accept; }
@@ -70,10 +72,13 @@ PermitRootLogin no           # Forbid direct root login
 PasswordAuthentication no    # Key-based authentication only
 PubkeyAuthentication yes
 MaxAuthTries 3               # Maximum 3 attempts
-ClientAliveInterval 300      # Disconnect after 5 minutes of inactivity
+ClientAliveInterval 300      # Probe the client after 5 minutes of silence
+ClientAliveCountMax 2        # Drop it after 2 unanswered probes
 AllowUsers myuser            # Whitelist of allowed users
 Protocol 2                   # SSH v2 only (obsolete option: current OpenSSH only speaks v2)
 ```
+
+Changing the port only hides SSH from naive scans; it is not a protection. If you change it, open that port in the firewall instead of 22.
 
 ### SSH keys: good practice
 
@@ -166,11 +171,11 @@ sudo cryptsetup luksHeaderBackup /dev/sdb1 --header-backup-file luks-header.img
 # Errors since the last boot
 journalctl -p err -b
 
-# SSH logs for the last 7 days
+# SSH logs for the last 7 days (the unit is called `ssh` on Debian/Ubuntu)
 journalctl -u sshd --since "7 days ago"
 
-# Failed login attempts
-grep "Failed password" /var/log/auth.log | awk '{print $11}' | sort | uniq -c | sort -rn
+# Failed login attempts per source address (auth.log is Debian/Ubuntu; RHEL uses /var/log/secure)
+grep "Failed password" /var/log/auth.log | awk '{for (i=1;i<=NF;i++) if ($i=="from") print $(i+1)}' | sort | uniq -c | sort -rn
 ```
 
 ### Auditing ports and services
@@ -212,6 +217,13 @@ PermitRootLogin no
 Look at the sample configuration.
 ```
 
+
+## Key takeaways: defense
+
+- Defense in depth: several layers, none assumed perfect.
+- Default deny in the firewall: open only the ports you need.
+- Harden SSH (keys only, no root login) and the system; encrypt disks and back up the LUKS header.
+- Review logs and listening ports regularly.
 
 ## Quiz: defense
 
