@@ -254,6 +254,20 @@ pre code { background: none; padding: 0; }
   padding: 1rem 1.15rem; font-size: 0.9rem; line-height: 1.6;
 }
 .course-main pre code { background: none; color: inherit; padding: 0; }
+
+/* Syntax colors: code blocks keep a dark background in both themes (highlight.js token classes). Contrast >= 4.5:1. */
+.course-main pre code {
+  .hljs-comment, .hljs-quote { color: #9aa3b5; font-style: italic; }
+  .hljs-keyword, .hljs-selector-tag, .hljs-doctag { color: #ff8fb8; }
+  .hljs-type, .hljs-built_in, .hljs-title.class_, .hljs-name { color: #6fdcc0; }
+  .hljs-string, .hljs-regexp, .hljs-meta .hljs-string { color: #f2cb77; }
+  .hljs-number, .hljs-literal, .hljs-symbol, .hljs-bullet { color: #ffab70; }
+  .hljs-title, .hljs-title.function_, .hljs-section { color: #8db8ff; }
+  .hljs-meta, .hljs-meta .hljs-keyword { color: #c9a9ff; }
+  .hljs-variable, .hljs-attr, .hljs-attribute, .hljs-property, .hljs-params { color: #d3d8e6; }
+  .hljs-emphasis { font-style: italic; }
+  .hljs-strong { font-weight: 700; }
+}
 .course-main [id] { scroll-margin-top: calc(var(--header-h) + 1rem); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
