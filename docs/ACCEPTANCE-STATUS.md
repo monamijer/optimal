@@ -42,7 +42,7 @@ Audit of the criteria in "Optimal 2.0" against the code on `main` (December 2026
 | Item | Status | Notes |
 |---|---|---|
 | 6.1 Markdown rendering, DOMPurify | ✅ | Marked + DOMPurify; no console errors on the pages visited. |
-| 6.2 Code blocks | 🟡 | Monospace, horizontal scroll, keyboard-focusable. **No copy button**, no syntax highlighting. |
+| 6.2 Code blocks | ✅ | Monospace, horizontal scroll, keyboard-focusable, copy button, and lazy syntax highlighting (highlight.js: C, SQL, Bash, PHP, JavaScript, HTML; loaded only on pages with code). Checked in Chromium on the C block of the Algorithms course: text identical to the source, token contrast 8.5:1 (light) and 9.1:1 (dark), axe 0 violations. SQL and Bash highlighting is covered by unit tests, not by a browser check. |
 | 6.3 Math formulas | ❌ | No KaTeX. Only worth adding when a course needs formulas. |
 | 6.4 Course quality | 🟢 | All five courses audited (see `docs/CONTENT-AUDIT.md`). Code and queries were run where possible; tool outputs that need a network, ssh, LUKS or mount privileges were reviewed, not executed. No browser check of course pages. |
 
@@ -55,7 +55,7 @@ Audit of the criteria in "Optimal 2.0" against the code on `main` (December 2026
 | 7.3 Responsive | ✅ once #60 is merged (#52 fixed phones) | 10 pages x 5 widths x EN/FR measured: two real overflow bugs found (phones in French, tablets) and fixed in pull requests. Light theme only measured reliably. |
 | 7.4 Accessibility | 🟡 | axe-core (WCAG 2.0/2.1/2.2 A and AA, best practices) on 12 routes x EN/FR x light/dark x desktop/mobile: 0 violations after the fixes in the accessibility PR. Keyboard checked in Chromium: skip link, drawer, search dialog, Escape. Not verified: screen readers, Firefox, Safari, real devices; axe only covers automatable rules. |
 | 7.5 UI states (loading, empty, error) | 🟡 | Empty states exist on notebook, review and weak spots; network-error states not verified. |
-| 7.6 Dark mode | 🟡 | A theme service and toggle exist and the choice is stored. Contrast of tables and code in dark mode not verified. |
+| 7.6 Dark mode | 🟡 | A theme service and toggle exist and the choice is stored. Code token contrast measured in dark mode (min 9.1:1) and axe reports 0 violations in dark mode on the Algorithms and Databases introduction pages (which include a table). Contrast of every table style on every page not measured. |
 | 7.7 Micro-interactions | 🟡 | Not audited. |
 
 ## 8. Performance, storage, publication
