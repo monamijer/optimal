@@ -57,6 +57,8 @@ unsigned long fib_iterative(unsigned int n) {
 
 Vous pouvez aussi garder la version récursive et **mémoïser** les résultats déjà calculés : chaque valeur n'est alors calculée qu'une seule fois.
 
+Attention aussi au dépassement : `unsigned long` fait 64 bits sous Linux et macOS, mais seulement 32 sous Windows. `factorial(20)` est la plus grande factorielle qui tient sur 64 bits (`factorial(12)` sur 32 bits), et `fib_iterative` est exacte jusqu'à n = 93 ; au-delà, le résultat déborde silencieusement et devient faux.
+
 ## Récursivité ou boucle ?
 
 Toute fonction récursive peut s'écrire avec une boucle, et inversement. Choisissez la récursivité quand elle exprime le problème plus clairement : parcours d'arbre, tri fusion (chapitre précédent), recherche dichotomique écrite récursivement. Choisissez une boucle quand la profondeur risque d'être grande ou quand la récursivité recalcule les mêmes choses.

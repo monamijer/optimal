@@ -16,7 +16,7 @@ Un bon algorithme est :
 
 ## Un premier exemple : trouver le plus grand nombre
 
-Le problème : trouver le plus grand élément d'un tableau d'entiers. L'idée tient en trois phrases. On garde le premier élément comme « meilleur candidat », on regarde les autres un par un, et dès que l'un d'eux est plus grand, il devient le nouveau candidat.
+Le problème : trouver le plus grand élément d'un tableau d'entiers (qui doit contenir au moins un élément). L'idée tient en trois phrases. On garde le premier élément comme « meilleur candidat », on regarde les autres un par un, et dès que l'un d'eux est plus grand, il devient le nouveau candidat.
 
 ```c
 int find_max(const int values[], int count) {
@@ -45,6 +45,20 @@ Choisir la bonne **structure de données** (la façon dont l'information est sto
 3. **Les algorithmes classiques** : recherche, tri et récursivité.
 
 Chaque chapitre se termine par des points clés et un quiz. Les exemples sont écrits en C. Si vous connaissez les variables, les boucles et les fonctions, vous avez le bagage nécessaire.
+
+## Pratique : un cas limite
+
+Faites ce calcul, saisissez la réponse et appuyez sur **Vérifier**.
+
+```exercise
+Combien de comparaisons `find_max` fait-elle sur un tableau d'un seul élément ?
+--- answer
+0
+--- explain
+La boucle commence à i = 1 et `count` vaut 1 : elle ne s'exécute jamais, et l'unique élément est la réponse. Avec n éléments, on fait n − 1 comparaisons.
+--- hint
+Regardez la condition de boucle `i < count`.
+```
 
 ## Points clés : introduction
 

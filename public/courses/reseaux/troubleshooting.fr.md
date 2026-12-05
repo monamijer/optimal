@@ -27,6 +27,8 @@ Envoie des requêtes d'écho ICMP et mesure le temps d'aller-retour.
 $ ping -c 3 192.168.10.1
 ```
 
+Sous Windows, l'option est `-n` au lieu de `-c`.
+
 Vérifiez trois choses : les réponses reviennent-elles, combien de temps mettent-elles (latence), et combien sont perdues. Certains serveurs et pare-feu ignorent le ping, donc le silence ne signifie pas toujours « hors service ».
 
 ### traceroute
@@ -82,6 +84,20 @@ $ curl -I https://example.org
 | Avertissement de certificat | certificat expiré, mauvais nom, ou homme du milieu |
 
 La différence entre « refusée » et « délai dépassé » mérite d'être retenue : un refus est une réponse (quelqu'un est là), un délai dépassé est un silence.
+
+## Pratique : TTL et sauts
+
+Faites ce calcul, saisissez la réponse et appuyez sur **Vérifier**.
+
+```exercise
+Un serveur se trouve derrière 5 routeurs. Chaque routeur décrémente le TTL de 1 et jette un paquet dont le TTL atteint 0. Quel est le plus petit TTL initial qui permet à un paquet d'atteindre le serveur ?
+--- answer
+6
+--- explain
+Avec un TTL de 5, le cinquième routeur le ramène à 0 et jette le paquet. Avec 6, le paquet arrive avec un TTL de 1. C'est le principe de traceroute : TTL 1 s'arrête au premier routeur, TTL 2 au deuxième, etc.
+--- hint
+Chacun des routeurs doit en retirer un.
+```
 
 ## Points clés : diagnostiquer les problèmes réseau
 

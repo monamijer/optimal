@@ -56,6 +56,35 @@ Une **file** fonctionne comme une file d'attente : le premier arrivé est le pr
 
 Avec une liste chaînée qui conserve un pointeur vers la tête **et** vers la queue, les deux opérations sont en O(1). Avec un tableau, utilisez un **tampon circulaire** : les indices de début et de fin reviennent à 0 après la dernière case (`(i + 1) % CAPACITY`), ce qui évite de décaler les éléments à chaque retrait.
 
+Voici un tampon circulaire : `front` est le premier élément et la prochaine cellule libre est `(front + size) % QUEUE_CAPACITY`.
+
+```c
+#define QUEUE_CAPACITY 5
+
+typedef struct {
+    int items[QUEUE_CAPACITY];
+    int front;     /* indice du premier élément */
+    int size;
+} Queue;
+
+void queue_init(Queue *q) { q->front = 0; q->size = 0; }
+
+int enqueue(Queue *q, int value) {
+    if (q->size == QUEUE_CAPACITY) return 0;                    /* file pleine */
+    q->items[(q->front + q->size) % QUEUE_CAPACITY] = value;    /* retour au début */
+    q->size++;
+    return 1;
+}
+
+int dequeue(Queue *q, int *value) {
+    if (q->size == 0) return 0;                                 /* file vide */
+    *value = q->items[q->front];
+    q->front = (q->front + 1) % QUEUE_CAPACITY;
+    q->size--;
+    return 1;
+}
+```
+
 ### Usages courants des files
 
 - une file d'impression ;
@@ -69,6 +98,20 @@ Avec une liste chaînée qui conserve un pointeur vers la tête **et** vers la q
 | Ordre de sortie | du plus récent au plus ancien | du plus ancien au plus récent |
 | Principe | LIFO | FIFO |
 | Exemple | annuler une action | attendre à un guichet |
+
+## Pratique : le tampon circulaire
+
+Faites ce calcul, saisissez la réponse et appuyez sur **Vérifier**.
+
+```exercise
+Une `Queue` a `QUEUE_CAPACITY` = 5, `front` = 3 et `size` = 4. À quel indice `enqueue` écrira-t-elle la prochaine valeur ?
+--- answer
+2
+--- explain
+(front + size) % QUEUE_CAPACITY = (3 + 4) % 5 = 7 % 5 = 2 : le tampon repart du début.
+--- hint
+Calculez (front + size) % 5.
+```
 
 ## À retenir : piles et files
 

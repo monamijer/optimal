@@ -27,7 +27,7 @@ Le cache rend le DNS rapide, et explique aussi pourquoi un changement peut mettr
 
 ## HTTP : le langage du web
 
-HTTP est un protocole requête-réponse au-dessus de TCP. Un client envoie une requête, et le serveur répond.
+HTTP est un protocole requête-réponse au-dessus de TCP (HTTP/3 utilise QUIC, bâti sur UDP). Un client envoie une requête, et le serveur répond.
 
 ```text
 GET /courses HTTP/1.1
@@ -74,7 +74,7 @@ Le HTTP simple circule en clair : n'importe qui sur le chemin (un point d'accè
 - l'**intégrité** : les modifications sont détectées ;
 - l'**authentification** : le serveur prouve son identité avec un **certificat**, signé par une autorité de certification à laquelle votre navigateur fait confiance.
 
-Pendant la poignée de main TLS, le client et le serveur se mettent d'accord sur des algorithmes et échangent des clés, de sorte qu'un **secret partagé** est établi sans jamais être envoyé sur le réseau. Le reste du trafic est ensuite chiffré avec un chiffrement symétrique rapide. Le cadenas du navigateur signifie : « vous parlez au propriétaire de ce domaine, et personne d'autre ne peut lire ou modifier cette conversation ». Il ne signifie pas que le site est honnête, seulement que la connexion est privée et authentique.
+Pendant la poignée de main TLS, le client et le serveur se mettent d'accord sur des algorithmes et échangent des clés, de sorte qu'un **secret partagé** est établi sans jamais être envoyé sur le réseau. Le reste du trafic est ensuite chiffré avec un chiffrement symétrique rapide. Le cadenas (ou l'indicateur équivalent) du navigateur signifie : « vous parlez au propriétaire de ce domaine, et personne d'autre ne peut lire ou modifier cette conversation ». Il ne signifie pas que le site est honnête, seulement que la connexion est privée et authentique.
 
 ## Pratique : codes de statut
 

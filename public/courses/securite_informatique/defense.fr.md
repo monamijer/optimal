@@ -1,5 +1,7 @@
 # Mécanismes de défense et durcissement
 
+> Objectifs : appliquer la défense en profondeur : règles de pare-feu, IDS/IPS, durcissement de SSH et de Linux, chiffrement des disques et supervision.
+
 La défense en profondeur est le principe central : multipliez les couches de sécurité afin qu'aucune défaillance isolée ne compromette l'ensemble du système.
 
 ## Pare-feu : la première ligne de défense
@@ -9,7 +11,7 @@ Un pare-feu filtre le trafic réseau selon des règles définies. Il existe deux
 ### Règles de base d'un bon pare-feu
 
 ```bash
-# nftables — configuration recommandée sur Linux moderne
+# nftables — exemple de configuration pour Linux moderne
 table inet filter {
     chain input {
         type filter hook input priority 0; policy drop;
@@ -23,7 +25,7 @@ table inet filter {
         # Accepter SSH, HTTP, HTTPS
         tcp dport { 22, 80, 443 } accept
 
-        # Journaliser et rejeter tout le reste
+        # Journaliser et bloquer tout le reste
         log prefix "DROP: " drop
     }
     chain output { type filter hook output priority 0; policy accept; }
@@ -70,10 +72,13 @@ PermitRootLogin no           # Interdire la connexion directe en root
 PasswordAuthentication no    # Authentification par clé uniquement
 PubkeyAuthentication yes
 MaxAuthTries 3               # Maximum 3 tentatives
-ClientAliveInterval 300      # Déconnexion après 5 minutes d'inactivité
+ClientAliveInterval 300      # Sonder le client après 5 minutes de silence
+ClientAliveCountMax 2        # Le déconnecter après 2 sondes sans réponse
 AllowUsers myuser            # Liste blanche des utilisateurs autorisés
 Protocol 2                   # SSH v2 uniquement (option obsolète : OpenSSH actuel ne parle que v2)
 ```
+
+Changer le port masque seulement SSH aux scans naïfs ; ce n'est pas une protection. Si vous le changez, ouvrez ce port dans le pare-feu à la place du 22.
 
 ### Clés SSH : bonnes pratiques
 
@@ -166,11 +171,11 @@ sudo cryptsetup luksHeaderBackup /dev/sdb1 --header-backup-file luks-header.img
 # Erreurs depuis le dernier démarrage
 journalctl -p err -b
 
-# Journaux SSH des 7 derniers jours
+# Journaux SSH des 7 derniers jours (l'unité s'appelle `ssh` sous Debian/Ubuntu)
 journalctl -u sshd --since "7 days ago"
 
-# Tentatives de connexion échouées
-grep "Failed password" /var/log/auth.log | awk '{print $11}' | sort | uniq -c | sort -rn
+# Tentatives de connexion échouées par adresse source (auth.log : Debian/Ubuntu ; RHEL utilise /var/log/secure)
+grep "Failed password" /var/log/auth.log | awk '{for (i=1;i<=NF;i++) if ($i=="from") print $(i+1)}' | sort | uniq -c | sort -rn
 ```
 
 ### Audit des ports et des services
@@ -212,6 +217,13 @@ PermitRootLogin no
 Regardez la configuration d'exemple.
 ```
 
+
+## Points clés : la défense
+
+- Défense en profondeur : plusieurs couches, aucune supposée parfaite.
+- Refus par défaut dans le pare-feu : n'ouvrez que les ports nécessaires.
+- Durcissez SSH (clés uniquement, pas de connexion root) et le système ; chiffrez les disques et sauvegardez l'en-tête LUKS.
+- Examinez régulièrement les journaux et les ports à l'écoute.
 
 ## Quiz : défense
 

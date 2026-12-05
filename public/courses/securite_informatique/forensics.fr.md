@@ -1,5 +1,7 @@
 # Investigation numérique (forensique)
 
+> Objectifs : collecter et analyser des preuves numériques sans les altérer, en suivant l'ordre de volatilité.
+
 L'investigation numérique (forensique) est la discipline qui consiste à collecter, préserver et analyser des preuves numériques pour comprendre ce qui s'est passé sur un système : qui a fait quoi, quand et comment. Le résultat doit être suffisamment fiable pour appuyer une décision technique, et parfois juridique.
 
 ## Principes fondamentaux
@@ -29,13 +31,13 @@ Une **image forensique** est une copie bit à bit d'un disque, y compris de l'es
 
 ```bash
 # Bit-by-bit copy of a drive to an image file (use a write blocker on the source)
-sudo dd if=/dev/sdb of=evidence.img bs=4M conv=noerror,sync status=progress
+sudo dd if=/dev/sdb of=evidence.img bs=4M status=progress
 
 # Fingerprint of the original and of the copy: they must be identical
 sudo sha256sum /dev/sdb evidence.img
 ```
 
-`conv=noerror,sync` poursuit la copie malgré les secteurs illisibles et les remplit, afin que les décalages restent corrects. Sur un disque défaillant, un outil conçu pour cela comme `ddrescue` est plus prudent. Notez le hachage immédiatement et recalculez-le avant chaque analyse.
+Sur un disque défaillant, ajoutez `conv=noerror,sync` **et utilisez `bs=512`** : avec `sync`, un bloc lu partiellement est complété jusqu'à la taille du bloc ; avec `bs=4M`, l'image grossit donc et son hachage ne correspond plus dès que la taille du disque n'est pas un multiple de 4 Mio (vérifié sur un fichier de test de 1 Mio). `ddrescue` est plus prudent encore. Notez le hachage immédiatement et recalculez-le avant chaque analyse.
 
 ## Analyser une image
 
@@ -45,6 +47,8 @@ Ne montez jamais l'original. Montez l'image en lecture seule, ou utilisez des ou
 # Mount a copy read-only, without running anything from it
 sudo mount -o ro,noexec,loop evidence.img /mnt/evidence
 ```
+
+Sur ext3/ext4, ajoutez l'option `noload` pour que le journal ne soit pas rejoué (le rejouer écrit dans l'image). Pour une image de disque entier contenant des partitions, attachez-la d'abord avec `losetup -r -P`.
 
 Techniques utiles :
 

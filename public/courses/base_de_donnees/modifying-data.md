@@ -98,6 +98,8 @@ VALUES (2, 999, 1, 5);
 
 By default, you cannot delete a customer who still has orders. You can choose another behavior when declaring the foreign key:
 
+**SQLite note:** SQLite does not enforce foreign keys unless you run `PRAGMA foreign_keys = ON;` on the connection, and the editor of this site does not. The two examples marked "fails: foreign key" therefore fail in PostgreSQL, but succeed in SQLite by default.
+
 ```sql
 CREATE TABLE wishlist_items (
     customer_id integer NOT NULL REFERENCES customers (id) ON DELETE CASCADE,

@@ -60,12 +60,6 @@ La recherche dichotomique exige un tableau trié, et trier coûte généralement
 
 Autre limite : la recherche dichotomique a besoin d'un accès direct à l'élément du milieu, donc d'un tableau. Dans une liste chaînée, atteindre le milieu coûte O(n) et l'avantage disparaît.
 
-## À retenir : la recherche
-
-- Non trié : recherche linéaire, O(n).
-- Trié et stocké dans un tableau : recherche dichotomique, O(log n).
-- Trier d'abord n'est rentable que si vous cherchez plusieurs fois.
-
 ## Pratique : suivre une recherche dichotomique
 
 Faites ces calculs, saisissez la réponse et appuyez sur **Vérifier**.
@@ -79,6 +73,12 @@ mid = 4 (valeur 16, trop petite), puis mid = 7 (valeur 56, trop grande), puis mi
 --- hint
 Commencez avec low = 0 et high = 9.
 ```
+
+## À retenir : la recherche
+
+- Non trié : recherche linéaire, O(n).
+- Trié et stocké dans un tableau : recherche dichotomique, O(log n).
+- Trier d'abord n'est rentable que si vous cherchez plusieurs fois.
 
 ```quiz
 Environ combien de comparaisons la recherche dichotomique nécessite-t-elle, au maximum, dans un tableau trié de 1 000 000 éléments ?

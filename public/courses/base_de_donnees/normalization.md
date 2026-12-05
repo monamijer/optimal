@@ -27,7 +27,7 @@ Everything is in one place, which looks convenient, but three kinds of problems 
 
 - **Update anomaly**: Amina's email is stored on every line. Change it in one row and forget another, and the data contradicts itself. Look: row 3 already has a different spelling.
 - **Insert anomaly**: you cannot record a new product until someone orders it, because a row needs an order.
-- **Delete anomaly**: delete Brian's only order and you also lose the fact that the Notebook costs 450.
+- **Delete anomaly**: delete order 2, the only one with a Backpack, and you also lose the fact that the Backpack costs 3900.
 
 The database cannot even notice the contradiction by itself. We can find it with a query:
 
@@ -56,7 +56,7 @@ A handy summary: every non-key column must depend on **the key, the whole key, a
 
 ## The result
 
-Applying the three rules to `orders_flat` gives exactly the sample database of this course:
+Applying the three rules to `orders_flat` gives a design very close to the sample database of this course (which leaves out the e-mail column to stay short):
 
 | Fact | Lives in |
 |---|---|

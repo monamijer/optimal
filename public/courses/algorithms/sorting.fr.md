@@ -87,9 +87,23 @@ On coupe en deux log₂(n) fois, et chaque niveau de fusion parcourt n élément
 | Sélection | O(n²) | O(n²) | O(1) | peu d'échanges |
 | Fusion | O(n log n) | O(n log n) | O(n) | régulier, stable |
 
-Pour un million d'éléments, n² représente mille milliards d'opérations, alors que n log n n'en fait qu'une vingtaine de millions : la différence est énorme. Les bibliothèques standard utilisent des tris en O(n log n) (par exemple `qsort` en C, `sort` en Python ou en JavaScript). En pratique, vous écrivez rarement votre propre tri, mais vous devez savoir ce qu'ils coûtent.
+Pour un million d'éléments, n² représente mille milliards d'opérations, alors que n log n n'en fait qu'une vingtaine de millions : la différence est énorme. Les bibliothèques standard utilisent généralement des tris en O(n log n) en pratique (le `sort` de Python, par exemple ; la norme C ne promet aucune complexité pour `qsort`). En pratique, vous écrivez rarement votre propre tri, mais vous devez savoir ce qu'ils coûtent.
 
 Un tri est **stable** s'il conserve l'ordre relatif des éléments égaux. Le tri fusion ci-dessus l'est (grâce au `<=`), tout comme le tri par insertion ; le tri par sélection ne l'est pas.
+
+## Pratique : compter les décalages
+
+Faites ce calcul, saisissez la réponse et appuyez sur **Vérifier**.
+
+```exercise
+`insertion_sort` s'exécute sur {4, 3, 2, 1}. Combien de fois une valeur est-elle décalée vers la droite (la ligne `shift right`) au total ?
+--- answer
+6
+--- explain
+Insérer 3 décale 1 valeur, insérer 2 en décale 2, insérer 1 en décale 3 : 1 + 2 + 3 = 6. C'est le pire cas, n(n − 1)/2 décalages.
+--- hint
+Comptez les décalages pour chaque nouvel élément : i = 1, 2, 3.
+```
 
 ## Points clés : le tri
 

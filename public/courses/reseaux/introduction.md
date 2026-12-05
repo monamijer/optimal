@@ -37,12 +37,26 @@ When you open a page, a lot happens in a fraction of a second:
 
 1. Your browser asks **DNS** to translate the site name into an IP address.
 2. Your computer opens a **TCP connection** to that address.
-3. It sends an **HTTP request** (`GET /`).
+3. For HTTPS, a **TLS handshake** secures the connection; then it sends an **HTTP request** (`GET /`).
 4. Packets cross your switch, your home router, your operator and several routers on the way.
 5. The server answers with the page, again as packets.
 6. Your browser reassembles the data and displays the page.
 
 The next chapters explain each of these steps, layer by layer.
+
+## Practice: transfer time
+
+Work this out, type the answer and press **Check**.
+
+```exercise
+A 50 MB file is sent over a 100 Mbit/s link. Ignoring latency and protocol overhead, how many seconds does the transfer take? (1 MB = 1,000,000 bytes, 1 byte = 8 bits.)
+--- answer
+4
+--- explain
+50 MB × 8 = 400 Mbit, and 400 Mbit ÷ 100 Mbit/s = 4 seconds.
+--- hint
+Convert megabytes to megabits first.
+```
 
 ## Key takeaways: how computers talk
 

@@ -57,6 +57,21 @@ Le même message utilise une adresse différente à chaque couche, car chaque co
 
 Une adresse MAC (48 bits, écrite `3c:52:82:aa:10:0b`) n'a de sens que sur un seul réseau local. Une adresse IP sert à traverser les réseaux. À chaque saut, les adresses IP restent les mêmes tandis que les adresses MAC changent.
 
+## Pratique : l'encapsulation
+
+Faites ce calcul, saisissez la réponse et appuyez sur **Vérifier**.
+
+```exercise
+Un segment TCP transporte 1 000 octets de données HTTP. L'en-tête TCP fait 20 octets, l'en-tête IP 20 octets, l'en-tête Ethernet 14 octets et la queue Ethernet 4 octets. Combien d'octets la trame compte-t-elle sur le câble (sans le préambule) ?
+--- answer
+1058
+1 058
+--- explain
+1 000 + 20 + 20 + 14 + 4 = 1 058 : chaque couche ajoute son en-tête, et la couche liaison ajoute une queue.
+--- hint
+Additionnez les données, tous les en-têtes et la queue.
+```
+
 ## Points clés : les couches
 
 - Les couches masquent les détails : chacune sert la couche du dessus et utilise celle du dessous.

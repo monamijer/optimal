@@ -27,6 +27,8 @@ Sends ICMP echo requests and measures the round-trip time.
 $ ping -c 3 192.168.10.1
 ```
 
+On Windows the option is `-n` instead of `-c`.
+
 Check three things: do the replies come back at all, how long do they take (latency), and how many are lost. Some servers and firewalls ignore ping, so silence does not always mean "down".
 
 ### traceroute
@@ -82,6 +84,20 @@ $ curl -I https://example.org
 | Certificate warning | expired certificate, wrong name, or a man in the middle |
 
 The difference between "refused" and "timed out" is worth remembering: a refusal is an answer (someone is there), a timeout is silence.
+
+## Practice: TTL and hops
+
+Work this out, type the answer and press **Check**.
+
+```exercise
+A server is behind 5 routers. Each router decrements the TTL by 1 and drops a packet whose TTL reaches 0. What is the smallest initial TTL that lets a packet reach the server?
+--- answer
+6
+--- explain
+With TTL 5, the fifth router brings it to 0 and drops it. With TTL 6 the packet arrives with TTL 1. This is how traceroute works: TTL 1 stops at the first router, TTL 2 at the second, and so on.
+--- hint
+How many routers must each take one off?
+```
 
 ## Key takeaways: diagnosing network problems
 

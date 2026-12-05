@@ -71,13 +71,6 @@ int list_append(IntList *list, int value) {
 
 Doubler la capacité à chaque fois rend l'ajout en O(1) en moyenne (c'est ce qu'on appelle un coût **amorti**), même si un ajout isolé peut coûter O(n) lorsque le tableau est copié.
 
-## À retenir : les tableaux
-
-- Des éléments contigus du même type, indexés à partir de 0.
-- L'accès par indice est en O(1) ; l'insertion ou la suppression au milieu est en O(n).
-- Ne sortez jamais des bornes `0..n-1`.
-- Un tableau dynamique double sa capacité pour garder des ajouts en O(1) amorti.
-
 ## Pratique : adresses
 
 Faites ces calculs, saisissez la réponse et appuyez sur **Vérifier**.
@@ -91,6 +84,13 @@ début + i × taille d'un élément = 1000 + 5 × 4 = 1020.
 --- hint
 Utilisez début + i × taille.
 ```
+
+## À retenir : les tableaux
+
+- Des éléments contigus du même type, indexés à partir de 0.
+- L'accès par indice est en O(1) ; l'insertion ou la suppression au milieu est en O(n).
+- Ne sortez jamais des bornes `0..n-1`.
+- Un tableau dynamique double sa capacité pour garder des ajouts en O(1) amorti.
 
 ```quiz
 Quelle opération est la plus coûteuse sur un grand tableau ?

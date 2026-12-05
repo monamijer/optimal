@@ -19,7 +19,7 @@
       "name": "on-demand",
       "installMode": "lazy",
       "updateMode": "prefetch",
-      "resources": { "files": ["/images/**", "/vendor/**", "/sql-worker.js", "/*.png", "/*.webp", "/*.ico"] }
+      "resources": { "files": ["/images/**", "/vendor/**", "/sql-worker.js", "/*.png", "/*.webp", "/*.ico", "/icons/**", "/manifest.webmanifest"] }
     }
   ]
 }

@@ -178,14 +178,14 @@ FROM customers;
 SELECT status, count(*) AS orders_count
 FROM orders
 GROUP BY status
-ORDER BY orders_count DESC;
+ORDER BY orders_count DESC, status;
 ```
 
 | status | orders_count |
 |---|---|
 | paid | 5 |
-| shipped | 1 |
 | cancelled | 1 |
+| shipped | 1 |
 
 Every column in `SELECT` must either appear in `GROUP BY` or be inside an aggregate. To filter **groups**, use `HAVING`; `WHERE` filters rows **before** grouping.
 

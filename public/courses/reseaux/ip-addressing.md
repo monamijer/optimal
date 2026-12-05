@@ -27,7 +27,7 @@ Take `192.168.10.0/24`:
 | Usable host addresses | 192.168.10.1 to 192.168.10.254 |
 | Number of usable hosts | 2⁸ − 2 = 254 |
 
-The first address names the network itself and the last one reaches all hosts at once, so neither can be given to a machine. In general, a `/n` subnet has 2^(32−n) − 2 usable hosts.
+The first address names the network itself and the last one reaches all hosts at once, so neither can be given to a machine. In general, a `/n` subnet has 2^(32−n) − 2 usable hosts, for prefixes up to `/30`. A `/31` has two usable addresses (point-to-point links) and a `/32` is a single host.
 
 ### Splitting a network
 

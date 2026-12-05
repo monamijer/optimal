@@ -57,6 +57,8 @@ unsigned long fib_iterative(unsigned int n) {
 
 You can also keep the recursive version and **memoize** the results already computed: each value is then computed only once.
 
+Beware of overflow too: `unsigned long` has 64 bits on Linux and macOS but only 32 on Windows. `factorial(20)` is the largest factorial that fits in 64 bits (`factorial(12)` with 32 bits), and `fib_iterative` is exact up to n = 93; beyond that the result silently wraps around.
+
 ## Recursion or loop?
 
 Every recursive function can be written with a loop, and the other way around. Choose recursion when it expresses the problem more clearly: tree traversal, merge sort (previous chapter), binary search written recursively. Choose a loop when the depth may be large or when the recursion recomputes the same things.

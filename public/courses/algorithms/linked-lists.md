@@ -29,6 +29,8 @@ Node *push_front(Node *head, int value) {
 }
 ```
 
+If `malloc` fails, `push_front` returns the old head unchanged and the caller cannot tell: real code would signal the error, for instance with a return code.
+
 ## Traversing and searching in O(n)
 
 ```c
@@ -70,6 +72,32 @@ If you already hold a pointer to the place of the operation, deleting is O(1): n
 In practice, arrays are often faster than expected because contiguous memory is friendly to the processor cache. A linked list makes sense when you frequently insert and delete at the head or at places you already hold.
 
 Common mistakes: forgetting to `free` deleted nodes, which causes a **memory leak**, and using a node after freeing it, which is undefined behavior.
+
+To release a whole list, read `next` **before** freeing each node:
+
+```c
+void free_list(Node *head) {
+    while (head != NULL) {
+        Node *next = head->next;   /* read it before freeing the node */
+        free(head);
+        head = next;
+    }
+}
+```
+
+## Practice: following pointers
+
+Work this out, type the answer and press **Check**.
+
+```exercise
+The list is 4 → 7 → 9 → NULL and `head` points to the node holding 4. After `remove_after(head)`, which value follows 4?
+--- answer
+9
+--- explain
+`remove_after` unlinks the node after `prev` (the 7) by setting `prev->next` to the 7's successor, then frees it. The list becomes 4 → 9.
+--- hint
+Which node does `target` point to?
+```
 
 ## Key takeaways: linked lists
 
