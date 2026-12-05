@@ -1,5 +1,7 @@
 # Cryptographie appliquée
 
+> Objectifs : choisir entre chiffrement symétrique et asymétrique, stocker correctement les mots de passe et décrire comment TLS 1.3 protège une connexion.
+
 La cryptographie est le fondement mathématique de toute la sécurité informatique. Elle permet de chiffrer, de signer et de vérifier l'intégrité des données.
 
 ## Chiffrement symétrique
@@ -17,7 +19,7 @@ AES est le standard mondial depuis 2001. Ses variantes dépendent de la taille d
 ### Algorithmes à éviter
 
 - **DES** (56 bits) : cassé depuis 1999, ne l'utilisez jamais
-- **3DES** : déprécié depuis 2023, remplacez-le par AES
+- **3DES** : interdit par le NIST pour chiffrer après 2023, remplacez-le par AES
 - **RC4** : vulnérable, interdit dans TLS depuis la RFC 7465
 
 ---
@@ -28,7 +30,7 @@ Une paire de clés mathématiquement liées : la **clé publique** (qui peut ê
 
 ### RSA
 
-Fondé sur la difficulté de factoriser de grands entiers. Tailles recommandées : **RSA-2048 au minimum**, RSA-4096 pour une sécurité maximale. RSA-1024 est considéré comme cassé.
+Fondé sur la difficulté de factoriser de grands entiers. Tailles recommandées : **RSA-2048 au minimum**, RSA-4096 pour une sécurité maximale. RSA-1024 n'est plus considéré comme sûr.
 
 ### Courbes elliptiques (ECC)
 
@@ -57,7 +59,7 @@ Une transformation à sens unique de données en une empreinte de taille fixe. P
 
 - **SHA-256** : le standard actuel, utilisé dans Bitcoin et dans les certificats TLS
 - **SHA-512** : version 512 bits, plus robuste
-- **SHA-3** : une famille alternative, résistante aux attaques contre SHA-2
+- **SHA-3** : une famille à la conception interne différente (SHA-2 lui-même n'est pas cassé)
 
 ### Hachage des mots de passe
 
@@ -66,6 +68,8 @@ Les mots de passe ne sont pas chiffrés, ils sont hachés avec des fonctions sp�
 - **bcrypt** : standard depuis 1999, toujours sûr
 - **Argon2id** : vainqueur du Password Hashing Competition de 2015, recommandé en 2024
 - **scrypt** : résistant aux attaques matérielles (GPU/ASIC)
+
+Un **sel** (*salt*) est une valeur aléatoire stockée à côté de chaque empreinte et mélangée au mot de passe avant le hachage : deux utilisateurs ayant le même mot de passe obtiennent des empreintes différentes, et les tables précalculées deviennent inutiles.
 
 ### À ne jamais utiliser pour les mots de passe
 
@@ -101,7 +105,7 @@ Toute la communication est chiffrée avec AES-256-GCM ou ChaCha20-Poly1305. La *
 
 ```bash
 # Inspecter le certificat d'un serveur
-openssl s_client -connect google.com:443 2>/dev/null | openssl x509 -text -noout
+echo | openssl s_client -connect google.com:443 2>/dev/null | openssl x509 -text -noout
 
 # Vérifier les dates de validité
 echo | openssl s_client -connect google.com:443 2>/dev/null | openssl x509 -noout -dates
@@ -123,7 +127,10 @@ sha256sum file.iso
 
 # Hacher une chaîne
 echo -n "Hello World" | sha256sum
+# a591a6d40bf420404a011733cfb7b190d62c65bf0bcda32b57b277d9ad9f146e  -
 ```
+
+`openssl enc` ne sait pas utiliser GCM : le mode CBC ne détecte aucune modification. Pour un chiffrement de fichiers authentifié, utilisez un outil fondé sur AES-GCM ou ChaCha20-Poly1305, comme `age`.
 
 ---
 
@@ -168,6 +175,13 @@ Chaque bit de plus double le nombre de clés possibles : 2ⁿ devient 2ⁿ⁺¹
 Une clé de n bits a 2ⁿ valeurs possibles.
 ```
 
+
+## Points clés : la cryptographie
+
+- Le chiffrement symétrique (AES) est rapide mais exige une clé partagée ; l'asymétrique résout l'échange de clés ; TLS combine les deux.
+- Stockez les mots de passe avec des hachages lents et salés (Argon2id, bcrypt), jamais avec MD5 ou SHA-1.
+- Évitez DES, 3DES, RC4 et RSA-1024 ; préférez les modes authentifiés comme AES-GCM.
+- TLS 1.3 utilise des clés éphémères : les sessions passées restent protégées (confidentialité persistante).
 
 ## Quiz : la cryptographie
 

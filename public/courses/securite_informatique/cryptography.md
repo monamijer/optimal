@@ -1,5 +1,7 @@
 # Applied cryptography
 
+> Objectives: choose between symmetric and asymmetric encryption, store passwords correctly, and describe how TLS 1.3 protects a connection.
+
 Cryptography is the mathematical foundation of all computer security. It makes it possible to encrypt, sign and verify the integrity of data.
 
 ## Symmetric encryption
@@ -17,7 +19,7 @@ AES has been the world standard since 2001. Its variants depend on the key size:
 ### Algorithms to avoid
 
 - **DES** (56 bits): broken since 1999, never use it
-- **3DES**: deprecated since 2023, replace it with AES
+- **3DES**: disallowed by NIST for encryption after 2023, replace it with AES
 - **RC4**: vulnerable, forbidden in TLS since RFC 7465
 
 ---
@@ -28,7 +30,7 @@ A pair of mathematically linked keys: the **public key** (which can be shared fr
 
 ### RSA
 
-Based on the difficulty of factoring large integers. Recommended sizes: **RSA-2048 minimum**, RSA-4096 for maximum security. RSA-1024 is considered broken.
+Based on the difficulty of factoring large integers. Recommended sizes: **RSA-2048 minimum**, RSA-4096 for maximum security. RSA-1024 is no longer considered safe.
 
 ### Elliptic curves (ECC)
 
@@ -57,7 +59,7 @@ A one-way transformation of data into a fixed-size fingerprint. Essential proper
 
 - **SHA-256**: the current standard, used in Bitcoin and in TLS certificates
 - **SHA-512**: 512-bit version, stronger
-- **SHA-3**: an alternative family, resistant to attacks on SHA-2
+- **SHA-3**: a family with a different internal design (SHA-2 itself is not broken)
 
 ### Password hashing
 
@@ -66,6 +68,8 @@ Passwords are not encrypted, they are hashed with functions specially designed t
 - **bcrypt**: standard since 1999, still secure
 - **Argon2id**: winner of the 2015 Password Hashing Competition, recommended in 2024
 - **scrypt**: resistant to hardware attacks (GPU/ASIC)
+
+A **salt** is a random value stored next to each hash and mixed into the password before hashing: two users with the same password get different hashes, and precomputed tables become useless.
 
 ### Never use for passwords
 
@@ -101,7 +105,7 @@ All communication is encrypted with AES-256-GCM or ChaCha20-Poly1305. **Perfect 
 
 ```bash
 # Inspect a server's certificate
-openssl s_client -connect google.com:443 2>/dev/null | openssl x509 -text -noout
+echo | openssl s_client -connect google.com:443 2>/dev/null | openssl x509 -text -noout
 
 # Check the validity dates
 echo | openssl s_client -connect google.com:443 2>/dev/null | openssl x509 -noout -dates
@@ -117,13 +121,15 @@ openssl enc -aes-256-cbc -pbkdf2 -salt -in secret.txt -out secret.enc
 
 # Decrypt
 openssl enc -d -aes-256-cbc -pbkdf2 -in secret.enc -out secret.txt
-
 # Compute the SHA-256 hash of a file
 sha256sum file.iso
 
 # Hash a string
 echo -n "Hello World" | sha256sum
+# a591a6d40bf420404a011733cfb7b190d62c65bf0bcda32b57b277d9ad9f146e  -
 ```
+
+`openssl enc` cannot use GCM: CBC mode detects no tampering. For authenticated encryption of files, use a tool built on AES-GCM or ChaCha20-Poly1305, such as `age`.
 
 ---
 
@@ -168,6 +174,13 @@ Each extra bit doubles the number of possible keys: 2ⁿ becomes 2ⁿ⁺¹.
 A key of n bits has 2ⁿ possible values.
 ```
 
+
+## Key takeaways: cryptography
+
+- Symmetric encryption (AES) is fast but needs a shared key; asymmetric encryption solves the key exchange; TLS combines both.
+- Store passwords with slow, salted hashes (Argon2id, bcrypt), never with MD5 or SHA-1.
+- Avoid DES, 3DES, RC4 and RSA-1024; prefer authenticated modes such as AES-GCM.
+- TLS 1.3 uses ephemeral keys, so past sessions stay safe (perfect forward secrecy).
 
 ## Quiz: cryptography
 
