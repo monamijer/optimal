@@ -1,5 +1,7 @@
 # Responding to security incidents
 
+> Objectives: follow the four phases of incident response and handle containment, communication and lessons learned.
+
 An **incident** is an event that threatens the confidentiality, integrity or availability of a system: ransomware, a stolen account, a data leak, a defaced website. You cannot prevent all of them. What distinguishes a minor event from a disaster is how fast and how well the organization reacts.
 
 ## Why prepare
@@ -8,7 +10,7 @@ During an incident, people are stressed, information is incomplete, and every ho
 
 ## The lifecycle
 
-A widely used model, from the NIST guidance, has four phases:
+A widely used model, from NIST SP 800-61 Rev. 2, has four phases (Rev. 3, published in April 2025, aligns incident response with the functions of the NIST Cybersecurity Framework 2.0):
 
 | Phase | Goal |
 |---|---|
@@ -54,7 +56,7 @@ Within days, hold a **lessons-learned review**, without blame: what happened, wh
 
 - Share facts on a **need-to-know** basis inside the team, through a channel that the attacker cannot read: if email is compromised, use another way.
 - Designate **one person** to speak to management, customers and the press, so that messages are consistent.
-- Check your **legal duties**: in many places, personal data breaches must be reported to the authority and to the people affected within a set time (72 hours in the European GDPR, for example).
+- Check your **legal duties**: in many places, personal data breaches must be reported to the authority within a set time (72 hours in the European GDPR, for example) and, when the risk is high, to the people affected without undue delay.
 
 ## Example: a phishing email leads to a stolen account
 

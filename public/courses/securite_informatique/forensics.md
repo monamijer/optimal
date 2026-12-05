@@ -1,5 +1,7 @@
 # Digital forensics
 
+> Objectives: collect and analyze digital evidence without altering it, following the order of volatility.
+
 Digital forensics is the discipline of collecting, preserving and analyzing digital evidence to understand what happened on a system: who did what, when, and how. The result must be reliable enough to support a technical decision, and sometimes a legal one.
 
 ## Principles
@@ -29,13 +31,13 @@ A **forensic image** is a bit-by-bit copy of a drive, including unused and delet
 
 ```bash
 # Bit-by-bit copy of a drive to an image file (use a write blocker on the source)
-sudo dd if=/dev/sdb of=evidence.img bs=4M conv=noerror,sync status=progress
+sudo dd if=/dev/sdb of=evidence.img bs=4M status=progress
 
 # Fingerprint of the original and of the copy: they must be identical
 sudo sha256sum /dev/sdb evidence.img
 ```
 
-`conv=noerror,sync` continues past unreadable sectors and pads them, so offsets stay correct. On a failing disk, a tool built for it such as `ddrescue` is more careful. Write the hash in your notes at once, and recompute it before each analysis.
+On a failing drive, add `conv=noerror,sync` **and use `bs=512`**: with `sync`, a partly read block is padded to the full block size, so with `bs=4M` the image grows and its hash no longer matches whenever the drive size is not a multiple of 4 MiB (checked on a 1 MiB test file). `ddrescue` is more careful still. Write the hash in your notes at once, and recompute it before each analysis.
 
 ## Analyzing an image
 
@@ -45,6 +47,8 @@ Never mount the original. Mount the image read-only, or use dedicated tools such
 # Mount a copy read-only, without running anything from it
 sudo mount -o ro,noexec,loop evidence.img /mnt/evidence
 ```
+
+On ext3/ext4, add the `noload` option so that the journal is not replayed (replaying writes to the image). For a whole-disk image with partitions, attach it first with `losetup -r -P`.
 
 Useful techniques:
 

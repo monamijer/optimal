@@ -1,5 +1,7 @@
 # Sécurité réseau et protocoles
 
+> Objectifs : relier attaques et défenses aux couches réseau, expliquer l'empoisonnement ARP et remplacer les protocoles non sécurisés par des protocoles sûrs.
+
 Comprendre les protocoles réseau est essentiel pour la sécurité. Chaque couche du modèle OSI a ses propres vulnérabilités et ses propres mécanismes de protection.
 
 ## Le modèle OSI et la sécurité
@@ -66,6 +68,8 @@ nmap -A -T4 192.168.1.0/24        # Scan complet du réseau local
 nmap --script vuln 192.168.1.1    # Scan de vulnérabilités NSE
 ```
 
+`-O` et `-sS` demandent les droits root.
+
 ### Tcpdump : capture de trafic
 
 ```bash
@@ -128,6 +132,13 @@ FTP est en clair ; SFTP (sur SSH) et FTPS (sur TLS) chiffrent le transfert.
 Il en existe deux : l'un passe par SSH, l'autre par TLS.
 ```
 
+
+## Points clés : la sécurité réseau
+
+- Chaque couche OSI a ses propres attaques et défenses.
+- ARP n'a pas d'authentification : utilisez l'inspection ARP dynamique, des entrées statiques ou TLS.
+- Remplacez Telnet, FTP et HTTP par SSH, SFTP/FTPS et HTTPS.
+- Ne scannez et ne capturez le trafic que sur des réseaux que vous avez le droit de tester.
 
 ## Quiz : la sécurité réseau
 
