@@ -44,7 +44,7 @@ Audit of the criteria in "Optimal 2.0" against the code on `main` (December 2026
 | 6.1 Markdown rendering, DOMPurify | ✅ | Marked + DOMPurify; no console errors on the pages visited. |
 | 6.2 Code blocks | 🟡 | Monospace, horizontal scroll, keyboard-focusable. **No copy button**, no syntax highlighting. |
 | 6.3 Math formulas | ❌ | No KaTeX. Only worth adding when a course needs formulas. |
-| 6.4 Course quality | 🟡 | C, Algorithms, Databases and SQL, Networking audited (see `docs/CONTENT-AUDIT.md`). Networking tool outputs and DNS/TLS were reviewed, not executed. Security not yet audited. |
+| 6.4 Course quality | 🟢 | All five courses audited (see `docs/CONTENT-AUDIT.md`). Code and queries were run where possible; tool outputs that need a network, ssh, LUKS or mount privileges were reviewed, not executed. No browser check of course pages. |
 
 ## 7. UI, UX and accessibility
 
@@ -65,7 +65,7 @@ Audit of the criteria in "Optimal 2.0" against the code on `main` (December 2026
 | 8.1 Performance | 🟡 | Lazy routes and cached chapters; no image or bundle audit this time. |
 | 8.2 Local storage | 🟡 | IndexedDB behind `LearningStore`, with an in-memory fallback. When the fallback is active, a notice says the data will be lost on close and links to the backup page (checked in Chromium with IndexedDB forced to fail, EN and FR, and at 375px; not checked in a real private window or in Firefox/Safari). Quota errors on write also switch to the fallback, which is not tested separately. |
 | 8.3 Backup and restore | ✅ | Versioned JSON, SHA-256 checksum, 5 MB and 5000-record limits, merge and replace modes, corrupted files refused with a message. Unit-tested. |
-| 8.4 Offline mode | 🟡 | Service worker (`@angular/service-worker`, production build only): app shell and all course files are cached on the first visit; images and the SQL engine are cached when first used. Checked in Chromium on a production build under `/optimal/`: reload and navigation while offline, and a new deploy replacing old files (applied on the second reload). Not checked: Firefox, Safari, the deployed site, install as an app (no web manifest yet). Search index and learner data were not tested offline separately. |
+| 8.4 Offline mode | 🟡 | Service worker (`@angular/service-worker`, production build only): app shell and all course files are cached on the first visit; images and the SQL engine are cached when first used. Checked in Chromium on a production build under `/optimal/`: reload and navigation while offline, and a new deploy replacing old files (applied on the second reload). A web manifest (`public/manifest.webmanifest`, icons in `public/icons/`) makes the app installable: Chromium reports no manifest or installability errors on a production build under `/optimal/`. A notice offers to reload when a new version is ready. Not checked: Firefox, Safari, the deployed site, an actual install on a phone or desktop. Search index and learner data were not tested offline separately. |
 | 8.5 GitHub Pages | 🟡 | Manual deploy works; the workflow copies `index.html` to `404.html` for deep links. Checked on the live site by the owner earlier; not re-checked now. The workflow only runs `icons:check` before building: unit tests and `catalog:check` are not enforced in CI (the build runs the catalog step). |
 | 8.6 Documentation | 🟡 | README rewritten and merged; this file is new. Screenshots should be refreshed to the deployed version. |
 

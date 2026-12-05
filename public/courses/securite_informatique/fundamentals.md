@@ -1,5 +1,7 @@
 # Computer security
 
+> Objectives: name the three pillars of the CIA triad, tell a vulnerability from a threat and a risk, and classify an incident by the pillar it breaks.
+
 Welcome to the complete computer security course. It covers theory and practice, from beginner to professional level.
 
 ## The CIA triad: the 3 core pillars
@@ -36,7 +38,7 @@ Verifying a user's identity. There are three authentication factors: something y
 
 ### Non-repudiation
 
-The impossibility of denying having performed an action. Mechanisms: signed logs, digital certificates. It is the legal basis of any digital transaction.
+The impossibility of denying having performed an action. Mechanisms: signed logs, digital certificates. It helps give a digital transaction legal value.
 
 ### Authorization
 
@@ -58,7 +60,7 @@ A potential danger that exploits a vulnerability. Sources: hackers, malware, hum
 
 ### Risk
 
-The combination of the likelihood and the impact of a threat. Formula: `Risk = Threat × Vulnerability × Impact`.
+The combination of the likelihood and the impact of a threat. Formula: `Risk = Threat × Vulnerability × Impact`. This is a simplified scoring model: real methods combine likelihood and impact.
 
 ### Exploit
 
@@ -114,6 +116,12 @@ Someone who should not see the data can read it: confidentiality.
 Who is allowed to read the data?
 ```
 
+
+## Key takeaways: security basics
+
+- The CIA triad: confidentiality, integrity, availability; authentication, authorization and non-repudiation complete it.
+- A vulnerability is a weakness, a threat exploits it, and risk combines likelihood and impact.
+- A zero-day has no patch yet: reduce the attack surface.
 
 ## Quiz: the basics
 

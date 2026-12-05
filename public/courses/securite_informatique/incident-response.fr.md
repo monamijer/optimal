@@ -1,5 +1,7 @@
 # Réagir aux incidents de sécurité
 
+> Objectifs : suivre les quatre phases de la réponse aux incidents et gérer confinement, communication et retour d'expérience.
+
 Un **incident** est un événement qui menace la confidentialité, l'intégrité ou la disponibilité d'un système : rançongiciel, compte volé, fuite de données, site web défiguré. On ne peut pas tous les empêcher. Ce qui distingue un événement mineur d'un désastre, c'est la rapidité et la qualité de la réaction de l'organisation.
 
 ## Pourquoi se préparer
@@ -8,7 +10,7 @@ Pendant un incident, les personnes sont stressées, l'information est incomplèt
 
 ## Le cycle de vie
 
-Un modèle largement utilisé, issu des recommandations du NIST, comporte quatre phases :
+Un modèle largement utilisé, issu du NIST SP 800-61 Rév. 2, comporte quatre phases (la Rév. 3, publiée en avril 2025, aligne la réponse aux incidents sur les fonctions du NIST Cybersecurity Framework 2.0) :
 
 | Phase | Objectif |
 |---|---|
@@ -54,7 +56,7 @@ Dans les jours qui suivent, tenez une **revue des enseignements**, sans recherch
 
 - Partagez les faits selon le principe du **besoin d'en connaître** au sein de l'équipe, par un canal que l'attaquant ne peut pas lire : si la messagerie est compromise, utilisez un autre moyen.
 - Désignez **une seule personne** pour s'adresser à la direction, aux clients et à la presse, afin que les messages restent cohérents.
-- Vérifiez vos **obligations légales** : dans de nombreux pays, les violations de données personnelles doivent être signalées à l'autorité et aux personnes concernées dans un délai fixé (72 heures dans le RGPD européen, par exemple).
+- Vérifiez vos **obligations légales** : dans de nombreux pays, les violations de données personnelles doivent être signalées à l'autorité dans un délai fixé (72 heures dans le RGPD européen, par exemple) et, quand le risque est élevé, aux personnes concernées sans retard injustifié.
 
 ## Exemple : un courriel d'hameçonnage mène à un compte volé
 
