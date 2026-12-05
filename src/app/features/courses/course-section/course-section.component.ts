@@ -12,6 +12,7 @@ import { I18nService } from '../../../core/i18n/i18n.service';
 import { DomSanitizer } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { courseLink } from '../../../core/services/course-link';
+import { SyntaxHighlightService } from '../../../core/services/syntax-highlight.service';
 
 @Component({
   selector: 'app-course-section',
@@ -29,9 +30,15 @@ export class CourseSectionComponent {
   private attempts = inject(QuizAttemptService);
   private exProgress = inject(ExerciseProgressService);
   private runner = inject(SqlRunnerService);
+  private highlighter = inject(SyntaxHighlightService);
   private host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   constructor() {
+    // Color the code blocks (also after the chapter is rendered again, e.g. after a language change)
+    effect(() => {
+      this.html();
+      setTimeout(() => void this.highlighter.highlight(this.host.nativeElement).catch(() => undefined));
+    });
     // Mark the exercises already solved (also after the chapter is rendered again, e.g. after a language change)
     effect(() => {
       this.html();
