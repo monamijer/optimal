@@ -47,3 +47,22 @@ describe('CourseListComponent filters', () => {
     expect(el.querySelector('.empty')?.textContent).toContain('pas encore commencé');
   });
 });
+
+describe('CourseListComponent when the catalogue fails', () => {
+  it('shows an error with a retry button instead of "no course matches"', async () => {
+    await TestBed.configureTestingModule({
+      imports: [CourseListComponent],
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting(), { provide: LEARNING_STORE, useValue: new MemoryLearningStore() }],
+    }).compileComponents();
+    const http = TestBed.inject(HttpTestingController);
+    const fixture = TestBed.createComponent(CourseListComponent);
+    http.expectOne('courses/catalog.json').error(new ProgressEvent('error'));
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const el: HTMLElement = fixture.nativeElement;
+    expect(el.querySelector('[role="alert"]')).not.toBeNull();
+    expect(el.querySelector('[role="alert"] button')?.textContent?.trim()).toBeTruthy();
+    expect(el.querySelector('app-course-card')).toBeNull();
+    expect(el.textContent).not.toContain('Aucun cours ne correspond');
+  });
+});

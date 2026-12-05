@@ -96,6 +96,10 @@
   transform-origin: left;
 }
 
+/* Load error */
+.load-error { padding: 2rem 0; max-width: 36rem; color: var(--ink-soft); }
+.load-error h1 { font-size: 1.5rem; color: var(--ink); }
+
 /* Loading skeleton */
 .skeleton-wrapper { animation: pulse 1.5s infinite ease-in-out; }
 .skeleton-title {
