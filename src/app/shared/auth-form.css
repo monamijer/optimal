@@ -22,8 +22,8 @@
 .field-input.field-error { border-color: var(--margin); }
 .field-msg { display: block; margin-top: 0.3rem; font-size: var(--fs-sm); color: var(--margin); }
 
-.auth-btn { width: 100%; height: 48px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 999px; background: var(--ink); color: var(--paper); font: 500 var(--fs-base) var(--font-ui); cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s; }
-.auth-btn:hover:not(:disabled) { background: var(--pen); color: #fff; }
+.auth-btn { width: 100%; height: 48px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 999px; background: var(--ink); color: var(--paper); font: 500 1rem var(--font-ui); cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s; }
+.auth-btn:hover:not(:disabled) { background: var(--pen); color: var(--on-pen); }
 .auth-btn:disabled { background: var(--bs-secondary-bg); color: var(--ink-soft); border-color: var(--line); cursor: not-allowed; }
 
 .auth-switch { margin: 1.4rem 0 0; text-align: center; color: var(--ink-soft); font-size: var(--fs-lg); }

@@ -44,4 +44,24 @@ describe('NotebookService', () => {
     await new Promise(r => setTimeout(r));
     expect((await create()).count()).toBe(0);
   });
+
+  it('keeps free notes, ignores empty ones, edits, deletes and survives a reload', async () => {
+    let service = await create();
+    expect(service.addNote('   ')).toBeNull();
+    const note = service.addNote('  Revoir les pointeurs  ', 'c_langage')!;
+    service.addNote('Idée générale');
+    expect(service.notes().map(n => n.text)).toEqual(['Revoir les pointeurs', 'Idée générale']);
+    service.updateNote(note.id, 'Revoir les pointeurs et malloc');
+    service.updateNote(note.id, '   ');
+    expect(service.notes()[0].text).toBe('Revoir les pointeurs et malloc');
+    expect(service.count()).toBe(0); // free notes are not highlights
+    await new Promise(r => setTimeout(r));
+    service = await create();
+    expect(service.notes().length).toBe(2);
+    expect(service.notes()[0].courseId).toBe('c_langage');
+    service.removeNote(service.notes()[1].id);
+    await new Promise(r => setTimeout(r));
+    service = await create();
+    expect(service.notes().map(n => n.text)).toEqual(['Revoir les pointeurs et malloc']);
+  });
 });

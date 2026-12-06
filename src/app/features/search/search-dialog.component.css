@@ -33,5 +33,5 @@ li.active { background: var(--marker-soft); border-left-color: var(--marker); }
 .title { font: 600 var(--fs-base) 'Source Serif 4', Georgia, serif; color: var(--ink); }
 .snip { font-size: var(--fs-md); color: var(--ink-soft); line-height: 1.45; }
 .snip.muted { font-style: italic; }
-mark { background: var(--marker); color: #14213d; padding: 0 .1em; border-radius: 2px; }
+mark { background: var(--marker); color: var(--on-marker); padding: 0 .1em; border-radius: 2px; }
 @media (max-width: 600px) { .search-dialog { margin-top: .75rem; } .panel { max-height: calc(100dvh - 1.5rem); } }

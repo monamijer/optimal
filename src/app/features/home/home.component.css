@@ -32,8 +32,8 @@ h1 {
   background: var(--ink); color: var(--paper); font: 500 var(--fs-base) var(--font-ui); text-decoration: none !important;
   transition: background 0.15s ease, gap 0.15s ease;
 }
-.go:hover { background: var(--pen); color: #fff; gap: 0.9rem; }
-.aside { font: 400 var(--fs-lg) var(--font-ui); color: var(--ink-soft); }
+.go:hover { background: var(--pen); color: var(--on-pen); gap: 0.9rem; }
+.aside { font: 400 0.95rem var(--font-ui); color: var(--ink-soft); }
 
 .library { padding-top: 1rem; }
 .library h2 { font: 400 clamp(2rem, 4vw, 2.7rem)/1.1 var(--font-display); letter-spacing: -0.03em; margin: 0 0 0.5rem; }

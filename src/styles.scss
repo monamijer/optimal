@@ -55,10 +55,12 @@
   --warn:       #7a5600;
   --bad:        #a8341f;
   --pen:        #2b3fe0;
+  --on-pen:     #ffffff;   /* text on a --pen background */
   --marker:     #ffe14d;
   --marker-soft:rgba(255, 225, 77, 0.55);
   --on-marker:  #15171c;
   --margin:     #c4382f;
+  --danger-on-ink: #ffb4ad;   /* red readable on the --ink popup background */
   --code-bg:    #14161c;
   --code-fg:    #e8e9ee;
   --rule:       rgba(21, 23, 28, 0.06);
@@ -108,9 +110,11 @@
   --warn:       #e0b04c;
   --bad:        #ff8a72;
   --pen:        #9daaff;
+  --on-pen:     #101218;
   --marker:     #ffe14d;
   --marker-soft:rgba(255, 225, 77, 0.28);
   --margin:     #ff8a80;
+  --danger-on-ink: #a8341f;
   --code-bg:    #0b0d11;
   --code-fg:    #e8e9ee;
   --rule:       rgba(236, 236, 231, 0.07);
@@ -279,7 +283,7 @@ pre code { background: none; padding: 0; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 /* Learner highlights drawn over course text (see features/notebook) */
-mark.hl { background: var(--marker-soft); color: inherit; padding: 0 .08em; border-radius: 2px; cursor: pointer; box-decoration-break: clone; }
+mark.hl { background: var(--marker-soft); color: var(--ink); padding: 0 .08em; border-radius: 2px; cursor: pointer; box-decoration-break: clone; }
 mark.hl.has-note { border-bottom: 2px solid var(--marker); }
 mark.hl:focus-visible { outline: 3px solid var(--pen); outline-offset: 1px; }
 

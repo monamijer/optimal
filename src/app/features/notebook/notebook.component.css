@@ -2,6 +2,16 @@
 .nb-head h1 { margin-bottom: .25rem; }
 .nb-head p { color: var(--ink-soft); }
 .empty { padding: 1.5rem; border: 1.5px dashed var(--bs-border-color); border-radius: 8px; }
+.nb-new { margin: 1.5rem 0; padding: 1rem; background: var(--sheet); border: 1px solid var(--bs-border-color); border-radius: 8px; }
+.nb-new h2 { font-size: 1.15rem; }
+.nb-new label { display: block; font: 600 .9rem var(--font-ui); margin-bottom: .25rem; }
+.nb-new-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin-top: .75rem; }
+.nb-new-row label { margin: 0; }
+.nb-new-row select { min-width: 0; max-width: 100%; padding: .45rem .5rem; border: 1px solid var(--bs-border-color); border-radius: 6px; background: var(--paper); color: var(--ink); font: 400 .92rem var(--font-ui); }
+.nb-new-row .btn-solid { margin: 0 0 0 auto; border: 0; cursor: pointer; }
+.nb-new-row .btn-solid:disabled { opacity: .5; cursor: not-allowed; }
+select:focus-visible { outline: 3px solid var(--marker); outline-offset: 2px; }
+.nb-about { margin: 0 0 .5rem; font-size: .9rem; }
 .nb-course { margin: 2rem 0; }
 .nb-course h2 { font-size: 1.25rem; display: flex; align-items: center; gap: .6rem; }
 .n { font: 600 var(--fs-xs) var(--font-ui); background: var(--marker-soft); padding: .05rem .5rem; border-radius: 999px; }

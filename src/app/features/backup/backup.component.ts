@@ -25,7 +25,7 @@ export class BackupComponent implements OnInit {
   highlights = this.notebook.count;
   quizzes = computed(() => Object.keys(this.quizReview.all()).length);
   exercises = computed(() => Object.keys(this.exProgress.all()).length);
-  hasData = computed(() => this.courses() > 0 || this.highlights() > 0 || this.quizzes() > 0 || this.exercises() > 0);
+  hasData = computed(() => this.courses() > 0 || this.highlights() > 0 || this.notebook.notes().length > 0 || this.quizzes() > 0 || this.exercises() > 0);
 
   pending = signal<{ backup: BackupFile; summary: BackupSummary } | null>(null);
   mode = signal<ImportMode>('merge');

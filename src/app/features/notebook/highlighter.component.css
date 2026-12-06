@@ -7,7 +7,7 @@ button {
   display: inline-flex; align-items: center; gap: .4rem; padding: .4rem .7rem; border: 0; border-radius: 5px;
   background: transparent; color: inherit; font: 600 var(--fs-md) var(--font-ui); cursor: pointer;
 }
-button:hover { background: rgba(255, 255, 255, .14); }
+button:hover { background: color-mix(in srgb, currentColor 16%, transparent); }
 button:focus-visible, textarea:focus-visible { outline: 3px solid var(--marker); outline-offset: 1px; }
 form { width: 100%; display: grid; gap: .4rem; }
 textarea {
@@ -17,5 +17,5 @@ textarea {
 .row { display: flex; gap: .25rem; flex-wrap: wrap; }
 .primary { background: var(--marker); color: var(--on-marker); }
 .primary:hover { background: #f7c35f; }
-.danger { color: #ffb4ad; }
-.row button { padding: .4rem .5rem; font-size: var(--fs-sm); }
+.danger { color: var(--danger-on-ink); }
+.row button { padding: .4rem .5rem; font-size: .84rem; }
