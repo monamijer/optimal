@@ -3,7 +3,44 @@
   <p>{{ 'nb.sub' | t }}</p>
 </header>
 
-@if (!notebook.count()) {
+<form class="nb-new" (submit)="$event.preventDefault(); addNote()">
+  <h2>{{ 'nb.newTitle' | t }}</h2>
+  <label for="nb-new-text">{{ 'nb.newLabel' | t }}</label>
+  <textarea id="nb-new-text" rows="3" [attr.maxlength]="noteMax" [value]="draft()" (input)="draft.set($any($event.target).value)"></textarea>
+  <div class="nb-new-row">
+    <label for="nb-new-course">{{ 'nb.aboutCourse' | t }}</label>
+    <select id="nb-new-course" [value]="draftCourse()" (change)="draftCourse.set($any($event.target).value)">
+      <option value="">{{ 'nb.noCourse' | t }}</option>
+      @for (c of courseList(); track c.id) {
+        <option [value]="c.id">{{ c.title }}</option>
+      }
+    </select>
+    <button type="submit" class="btn-solid" [disabled]="!draft().trim()">{{ 'nb.saveNote' | t }}</button>
+  </div>
+</form>
+
+@if (notes().length) {
+  <section class="nb-course" aria-labelledby="nb-free">
+    <h2 id="nb-free">{{ 'nb.freeTitle' | t }} <span class="n">{{ notes().length }}</span></h2>
+    <ul>
+      @for (n of notes(); track n.id) {
+        <li>
+          @if (n.course) {
+            <p class="nb-about"><a [routerLink]="['/courses', n.courseId]">{{ n.course }}</a></p>
+          }
+          <label class="visually-hidden" [for]="'free-' + n.id">{{ 'nb.freeEdit' | t }}</label>
+          <textarea [id]="'free-' + n.id" rows="3" [attr.maxlength]="noteMax" [value]="n.text" (blur)="saveFreeNote(n.id, $any($event.target).value)"></textarea>
+          <div class="actions">
+            <span></span>
+            <button type="button" (click)="notebook.removeNote(n.id)" [attr.aria-label]="('nb.removeNoteAria' | t: { q: n.text.slice(0, 40) })">{{ 'nb.remove' | t }}</button>
+          </div>
+        </li>
+      }
+    </ul>
+  </section>
+}
+
+@if (!notebook.count() && !notes().length) {
   <div class="empty">
     <p>{{ 'nb.empty1' | t }}</p>
     <p>{{ 'nb.empty2' | t }}</p>
