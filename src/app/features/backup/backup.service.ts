@@ -43,7 +43,7 @@ interface Meta { lastExportAt?: number; snoozedUntil?: number }
 export class BackupError extends Error {}
 
 /** Collections that are saved in a backup file; anything else in the store is ignored. */
-const BACKUP_COLLECTIONS = ['progress', 'highlights', 'quizzes', 'exercises', 'attempts', 'goals', 'flashcards'];
+const BACKUP_COLLECTIONS = ['progress', 'highlights', 'quizzes', 'exercises', 'attempts', 'goals', 'flashcards', 'notes'];
 
 /** Canonical JSON: collections and records in a fixed order, so the checksum is stable. */
 function canonical(data: Record<string, LearningRecord[]>): string {
@@ -71,9 +71,11 @@ function cleanRecord(collection: string, raw: unknown): LearningRecord | null {
     const percent = value['percent'];
     const visitedAt = str(value['visitedAt'], 40);
     const completed = value['completed'];
+    const lastChapter = value['lastChapter'] === undefined ? undefined : str(value['lastChapter'], 120);
+    if (lastChapter === null) return null;
     if (typeof percent !== 'number' || percent < 0 || percent > 100 || !visitedAt) return null;
     if (completed !== undefined && !(Array.isArray(completed) && completed.length <= 500 && completed.every(c => str(c, 120) !== null))) return null;
-    return { id, updatedAt, value: { percent, visitedAt, ...(completed ? { completed } : {}) } };
+    return { id, updatedAt, value: { percent, visitedAt, ...(completed ? { completed } : {}), ...(lastChapter ? { lastChapter } : {}) } };
   }
   if (collection === 'highlights') {
     const fields = ['courseId', 'chapterId', 'headingId'].map(k => str(value[k], 120));
@@ -82,6 +84,13 @@ function cleanRecord(collection: string, raw: unknown): LearningRecord | null {
     const createdAt = str(value['createdAt'], 40);
     if (fields.some(f => f === null) || !quote || note === null || !createdAt) return null;
     return { id, updatedAt, value: { id, courseId: fields[0], chapterId: fields[1], headingId: fields[2], quote, note, createdAt } };
+  }
+  if (collection === 'notes') {
+    const courseId = str(value['courseId'], 120);
+    const text = str(value['text'], 2000);
+    const createdAt = str(value['createdAt'], 40);
+    if (courseId === null || !text || !createdAt) return null;
+    return { id, updatedAt, value: { id, courseId, text, createdAt } };
   }
   if (collection === 'quizzes') {
     const courseId = str(value['courseId'], 120);
@@ -171,6 +180,7 @@ export class BackupService {
     effect(() => {
       this.progress.all();
       this.notebook.items();
+      this.notebook.notes();
       void this.refreshStatus();
     });
   }
