@@ -39,6 +39,13 @@ describe('BackupService', () => {
     expect(summary.quizzes).toBe(1);
   });
 
+  it('keeps the last chapter read through export and parse', async () => {
+    await store.put('progress', 'algorithms', { percent: 40, visitedAt: '2026-01-01T00:00:00.000Z', completed: ['intro'], lastChapter: 'sorting' });
+    await setup();
+    const { backup } = await service.parse(fileOf(await service.build()));
+    expect((backup.data['progress'][0].value as { lastChapter?: string }).lastChapter).toBe('sorting');
+  });
+
   it('rejects a quiz record with an impossible box', async () => {
     const backup = await service.build();
     (backup.data['quizzes'][0].value as { box: number }).box = 9;

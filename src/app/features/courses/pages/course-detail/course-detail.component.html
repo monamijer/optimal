@@ -18,6 +18,14 @@
         <div class="skeleton-line short"></div>
       </div>
     </div>
+  } @else if (loadError()) {
+    <div class="course-main">
+      <div class="load-error" role="alert">
+        <h1>{{ 'err.courseTitle' | t }}</h1>
+        <p>{{ 'err.body' | t }}</p>
+        <button type="button" class="btn btn-outline-primary" (click)="retry()">{{ 'err.retry' | t }}</button>
+      </div>
+    </div>
   } @else {
     <div class="course-main">
       @if (course(); as c) {

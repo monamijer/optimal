@@ -97,4 +97,18 @@ describe('ProgressService', () => {
     localStorage.setItem('optimal.progress', '{not json');
     expect((await create()).last()).toBeNull();
   });
+
+  it('remembers the last chapter across a reload, a new visit and a completion toggle', async () => {
+    let service = await create();
+    service.record('algorithms', 20);
+    service.setChapter('algorithms', 'sorting');
+    service.record('algorithms', 10);
+    service.toggleChapter('algorithms', 'complexity');
+    expect(service.get('algorithms')?.lastChapter).toBe('sorting');
+    expect(service.get('algorithms')?.completed).toEqual(['complexity']);
+    await new Promise(r => setTimeout(r));
+    service = await create();
+    expect(service.get('algorithms')?.lastChapter).toBe('sorting');
+    expect(service.get('algorithms')?.percent).toBe(20);
+  });
 });

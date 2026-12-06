@@ -25,6 +25,12 @@ export class CourseListComponent {
     { id: 'started', key: 'list.fStarted' },
   ] as const;
   filter = signal<'all' | 'free' | 'started'>('all');
+  /** True when the catalogue could not be fetched (offline, server error). */
+  loadFailed = this.courseService.loadFailed;
+
+  retry(): void {
+    window.location.reload();
+  }
 
   allCourses = this.courseService.courses;
   query = toSignal(this.route.queryParamMap.pipe(map(p => (p.get('q') ?? '').trim())), { initialValue: '' });
