@@ -73,6 +73,13 @@
   --font-read:    'Literata', Georgia, 'Times New Roman', serif;
   --font-ui:      'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-code:    'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  /* Small-text scale: UI labels, captions and secondary text. Headings keep their own sizes. */
+  --fs-2xs: 0.75rem;
+  --fs-xs:  0.8rem;
+  --fs-sm:  0.85rem;
+  --fs-md:  0.9rem;
+  --fs-lg:  0.95rem;
+  --fs-base: 1rem;
   --header-h:     60px;
   --sidebar-w:    300px;
 
@@ -196,7 +203,7 @@ pre code { background: none; padding: 0; }
 .doc-toc ul li a {
   text-decoration: none;
   color: var(--bs-body-color);
-  font-size: 0.9rem;
+  font-size: var(--fs-md);
   display: block;
   transition: all 0.2s ease;
 }
@@ -239,7 +246,7 @@ pre code { background: none; padding: 0; }
 .course-main li { margin-bottom: 0.4rem; }
 .course-main blockquote { margin: 0 0 1.5rem; padding: 0 0 0 1.1rem; border-left: 2px solid var(--pen); }
 .course-main blockquote p { color: var(--ink-soft); font-style: italic; }
-.course-main table { font: 400 0.95rem/1.5 var(--font-ui); width: 100%; max-width: 66ch; margin: 0 0 1.75rem; border-collapse: collapse; }
+.course-main table { font: 400 var(--fs-lg)/1.5 var(--font-ui); width: 100%; max-width: 66ch; margin: 0 0 1.75rem; border-collapse: collapse; }
 .course-main th { text-align: left; font-weight: 500; color: var(--ink-soft); border-bottom: 1px solid var(--ink); padding: 0.5rem 0.75rem 0.5rem 0; }
 .course-main td { border-bottom: 1px solid var(--line); padding: 0.55rem 0.75rem 0.55rem 0; vertical-align: top; }
 /* @keyframes fadeIn {
@@ -251,7 +258,7 @@ pre code { background: none; padding: 0; }
 .course-main pre {
   background: var(--code-bg); color: var(--code-fg);
   border: 0; border-radius: 10px;
-  padding: 1rem 1.15rem; font-size: 0.9rem; line-height: 1.6;
+  padding: 1rem 1.15rem; font-size: var(--fs-md); line-height: 1.6;
 }
 .course-main pre code { background: none; color: inherit; padding: 0; }
 
@@ -287,18 +294,18 @@ mark.hl:focus-visible { outline: 3px solid var(--pen); outline-offset: 1px; }
 form.quiz { margin: 2.25rem 0; padding: 1.5rem 1.6rem 1.6rem; background: var(--sheet); border: 1px solid var(--line); border-radius: 16px; max-width: 66ch; }
 form.quiz fieldset { border: 0; padding: 0; margin: 0 0 1rem; min-width: 0; }
 form.quiz legend { float: none; width: 100%; padding: 0; margin: 0 0 0.35rem; font: 500 1.3rem/1.35 var(--font-display); letter-spacing: -0.01em; }
-form.quiz .quiz-hint { margin: 0 0 0.9rem; font: 400 0.85rem var(--font-ui); color: var(--ink-soft); }
-form.quiz .quiz-option { display: flex; gap: 0.75rem; align-items: flex-start; padding: 0.7rem 0.9rem; margin: 0 0 0.45rem; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; font: 400 1.02rem/1.5 var(--font-ui); transition: border-color 0.15s, background 0.15s; }
+form.quiz .quiz-hint { margin: 0 0 0.9rem; font: 400 var(--fs-sm) var(--font-ui); color: var(--ink-soft); }
+form.quiz .quiz-option { display: flex; gap: 0.75rem; align-items: flex-start; padding: 0.7rem 0.9rem; margin: 0 0 0.45rem; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; font: 400 var(--fs-base)/1.5 var(--font-ui); transition: border-color 0.15s, background 0.15s; }
 form.quiz .quiz-option:hover { border-color: var(--ink-soft); }
 form.quiz .quiz-option:has(input:checked) { border-color: var(--pen); background: color-mix(in srgb, var(--pen) 7%, var(--sheet)); }
 form.quiz .quiz-option input { margin-top: 0.3rem; width: 1.1rem; height: 1.1rem; flex: none; accent-color: var(--pen); }
 form.quiz .quiz-option.is-correct { border-color: #12a594; background: color-mix(in srgb, #12a594 13%, var(--sheet)); }
 form.quiz .quiz-option.is-wrong { border-color: var(--margin); background: color-mix(in srgb, var(--margin) 11%, var(--sheet)); }
-form.quiz .quiz-mark { font: 500 0.85rem var(--font-ui); white-space: nowrap; margin-left: auto; }
-form.quiz button { min-height: 44px; padding: 0 1.4rem; border-radius: 999px; background: var(--ink); color: var(--paper); border: 0; font: 500 0.95rem var(--font-ui); cursor: pointer; }
+form.quiz .quiz-mark { font: 500 var(--fs-sm) var(--font-ui); white-space: nowrap; margin-left: auto; }
+form.quiz button { min-height: 44px; padding: 0 1.4rem; border-radius: 999px; background: var(--ink); color: var(--paper); border: 0; font: 500 var(--fs-lg) var(--font-ui); cursor: pointer; }
 form.quiz button:hover { background: var(--pen); color: #fff; }
 form.quiz button:focus-visible, form.quiz input:focus-visible { outline: 3px solid var(--pen); outline-offset: 3px; }
-form.quiz .quiz-feedback { margin-top: 1rem; font: 400 1rem/1.55 var(--font-ui); }
+form.quiz .quiz-feedback { margin-top: 1rem; font: 400 var(--fs-base)/1.55 var(--font-ui); }
 form.quiz .quiz-feedback.ok { font-weight: 500; }
 
 /* Secondary pages share the calm reading width and the same breathing room as the home page */
@@ -314,37 +321,37 @@ form.exercise.is-solved { border-color: var(--pen); }
 form.exercise .ex-badge { display: none; }
 form.exercise.is-solved .ex-badge {
   display: inline-block; margin: 0 0 0.6rem; padding: 0.1rem 0.6rem; border-radius: 999px;
-  background: color-mix(in srgb, var(--pen) 12%, transparent); color: var(--pen); font: 600 0.78rem var(--font-ui);
+  background: color-mix(in srgb, var(--pen) 12%, transparent); color: var(--pen); font: 600 var(--fs-xs) var(--font-ui);
 }
-.exercise .ex-prompt p { font: 400 1.05rem/1.6 var(--font-read); margin: 0 0 0.75rem; max-width: none; }
+.exercise .ex-prompt p { font: 400 var(--fs-base)/1.6 var(--font-read); margin: 0 0 0.75rem; max-width: none; }
 .exercise .ex-input {
   display: block; width: 100%; box-sizing: border-box; padding: 0.85rem 1rem; resize: vertical;
   background: var(--code-bg); color: #e8e9ee; border: 1px solid transparent; border-radius: 12px;
-  font: 400 0.92rem/1.55 var(--font-code); tab-size: 2;
+  font: 400 var(--fs-md)/1.55 var(--font-code); tab-size: 2;
 }
 .exercise .ex-input:focus-visible { outline: 3px solid var(--pen); outline-offset: 2px; }
 .exercise .ex-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
 .exercise .ex-actions button {
   padding: 0.5rem 1rem; border-radius: 999px; border: 1px solid var(--line); background: var(--sheet);
-  color: var(--ink); font: 500 0.9rem var(--font-ui); cursor: pointer;
+  color: var(--ink); font: 500 var(--fs-md) var(--font-ui); cursor: pointer;
 }
 .exercise .ex-actions button:hover:not(:disabled) { border-color: var(--ink); }
 .exercise .ex-actions button:disabled { opacity: 0.5; cursor: progress; }
 .exercise .ex-actions .ex-check { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .exercise .ex-actions button:focus-visible { outline: 3px solid var(--pen); outline-offset: 2px; }
 .exercise .ex-out { margin-top: 0.9rem; }
-.exercise .ex-out p { margin: 0 0 0.6rem; font: 500 0.95rem/1.5 var(--font-ui); max-width: none; }
+.exercise .ex-out p { margin: 0 0 0.6rem; font: 500 var(--fs-lg)/1.5 var(--font-ui); max-width: none; }
 .exercise .ex-good { color: #0b7a6b; }
 .exercise .ex-bad { color: var(--margin); }
 .exercise .ex-note { color: var(--ink-soft); font-weight: 400; }
 .exercise .ex-table-wrap { overflow-x: auto; max-width: 100%; border: 1px solid var(--line); border-radius: 12px; }
 .exercise .ex-table-wrap:focus-visible { outline: 3px solid var(--pen); outline-offset: 2px; }
-.exercise .ex-table { border-collapse: collapse; width: 100%; font: 400 0.88rem/1.4 var(--font-code); }
+.exercise .ex-table { border-collapse: collapse; width: 100%; font: 400 var(--fs-md)/1.4 var(--font-code); }
 .exercise .ex-table th, .exercise .ex-table td { padding: 0.4rem 0.75rem; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .exercise .ex-table th { font-weight: 600; color: var(--ink-soft); }
 .exercise .ex-table tr:last-child td { border-bottom: 0; }
 .exercise .ex-null { color: var(--ink-soft); font-style: italic; }
-.exercise .ex-out .ex-count { margin: 0; padding: 0.4rem 0.75rem; font: 400 0.8rem var(--font-ui); color: var(--ink-soft); border-top: 1px solid var(--line); }
+.exercise .ex-out .ex-count { margin: 0; padding: 0.4rem 0.75rem; font: 400 var(--fs-xs) var(--font-ui); color: var(--ink-soft); border-top: 1px solid var(--line); }
 
 /* Code blocks: a copy button sits on top of the block, as a tab attached to it */
 .course-main .code-block { margin: 0 0 1rem; }
@@ -352,7 +359,7 @@ form.exercise.is-solved .ex-badge {
 .course-main .code-copy {
   display: block; margin: 0 0 0 auto; padding: 0.25rem 0.8rem;
   border: 0; border-radius: 8px 8px 0 0; background: var(--code-bg); color: var(--code-fg);
-  font: 500 0.78rem/1.4 var(--font-ui); cursor: pointer; opacity: 0.85;
+  font: 500 var(--fs-xs)/1.4 var(--font-ui); cursor: pointer; opacity: 0.85;
 }
 .course-main .code-copy::before { content: attr(data-label); }
 .course-main .code-copy:hover, .course-main .code-copy:focus-visible { opacity: 1; }
