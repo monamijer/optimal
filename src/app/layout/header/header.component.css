@@ -20,7 +20,7 @@
 
 .top-links { display: flex; gap: 0.25rem; }
 .top-links a {
-  color: var(--ink-soft); font: 500 0.95rem var(--font-ui);
+  color: var(--ink-soft); font: 500 var(--fs-lg) var(--font-ui);
   padding: 0.4rem 0.7rem; border-radius: 8px; text-decoration: none;
 }
 .top-links a:hover { color: var(--ink); background: var(--bs-secondary-bg); }
@@ -33,26 +33,26 @@
 .icon-btn:hover, .lang-btn:hover { background: var(--bs-secondary-bg); }
 .lang-btn {
   height: 40px; min-width: 40px; padding: 0 0.5rem; flex: none; background: transparent; color: var(--ink-soft);
-  border: 0; border-radius: 999px; cursor: pointer; font: 500 0.82rem var(--font-ui); letter-spacing: 0.04em;
+  border: 0; border-radius: 999px; cursor: pointer; font: 500 var(--fs-xs) var(--font-ui); letter-spacing: 0.04em;
 }
 
 .search {
   display: inline-flex; align-items: center; gap: 0.55rem; height: 38px; padding: 0 0.6rem 0 0.8rem;
   background: var(--bs-secondary-bg); border: 0; border-radius: 999px;
-  color: var(--ink-soft); font: 400 0.92rem var(--font-ui); cursor: pointer;
+  color: var(--ink-soft); font: 400 var(--fs-md) var(--font-ui); cursor: pointer;
 }
 .search:hover { color: var(--ink); }
-.search-key { font: 500 0.75rem var(--font-ui); border-radius: 6px; padding: 0.05rem 0.4rem; background: var(--paper); color: var(--ink-soft); }
+.search-key { font: 500 var(--fs-2xs) var(--font-ui); border-radius: 6px; padding: 0.05rem 0.4rem; background: var(--paper); color: var(--ink-soft); }
 
 .account-link {
-  white-space: nowrap; font: 500 0.92rem var(--font-ui); color: var(--paper);
+  white-space: nowrap; font: 500 var(--fs-md) var(--font-ui); color: var(--paper);
   background: var(--ink); padding: 0.5rem 1rem; border-radius: 999px; text-decoration: none !important; margin-left: 0.25rem;
 }
 .account-link:hover { background: var(--pen); color: var(--on-pen); }
 
 .user-pill {
   display: inline-flex; align-items: center; gap: 0.4rem; max-width: 170px;
-  font-size: 0.9rem; font-weight: 500; background: var(--bs-secondary-bg); border-radius: 999px; padding: 0.35rem 0.8rem;
+  font-size: var(--fs-md); font-weight: 500; background: var(--bs-secondary-bg); border-radius: 999px; padding: 0.35rem 0.8rem;
 }
 .user-pill span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
@@ -62,7 +62,7 @@
   .search { width: 40px; height: 40px; padding: 0; justify-content: center; background: transparent; }
   .brand { margin-right: 0; font-size: 1.4rem; }
   .site-header-inner { gap: 0.15rem; }
-  .account-link { margin-left: 0; padding: 0.45rem 0.8rem; font-size: 0.88rem; }
+  .account-link { margin-left: 0; padding: 0.45rem 0.8rem; font-size: var(--fs-md); }
 }
 
 /* Very narrow phones: the French "Se connecter" label must still fit next to the three icon buttons. */
@@ -70,7 +70,7 @@
   .brand { font-size: 1.2rem; }
   .icon-btn, .search { width: 36px; height: 36px; }
   .lang-btn { min-width: 36px; padding: 0 0.25rem; }
-  .account-link { padding: 0.4rem 0.65rem; font-size: 0.82rem; }
+  .account-link { padding: 0.4rem 0.65rem; font-size: var(--fs-xs); }
 }
 @media (max-width: 339px) {
   .site-header-inner { padding: 0 0.4rem; }
@@ -80,5 +80,5 @@
 
 .top-links .due {
   display: inline-block; min-width: 1.25rem; margin-left: 0.35rem; padding: 0 0.35rem; border-radius: 999px;
-  background: var(--pen); color: var(--paper); font: 600 0.72rem/1.25rem var(--font-ui); text-align: center;
+  background: var(--pen); color: var(--paper); font: 600 var(--fs-2xs)/1.25rem var(--font-ui); text-align: center;
 }

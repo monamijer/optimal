@@ -1,27 +1,27 @@
 :host { display: block; max-width: 760px; margin: 0 auto; padding: clamp(2rem, 6vh, 4rem) 0 1rem; }
 .db-head h1 { font: 400 clamp(2.4rem, 5vw, 3.4rem)/1.05 var(--font-display); letter-spacing: -0.03em; margin: 0 0 0.75rem; }
 .db-head p { font: 400 1.15rem/1.6 var(--font-read); color: var(--ink-soft); margin: 0 0 1.5rem; max-width: 56ch; }
-.db-state { font: 400 1rem var(--font-ui); color: var(--ink-soft); }
+.db-state { font: 400 var(--fs-base) var(--font-ui); color: var(--ink-soft); }
 .db-stats { display: flex; flex-wrap: wrap; gap: 1.5rem 2.5rem; margin: 0 0 0.5rem; }
-.db-stats dt { font: 500 0.85rem var(--font-ui); color: var(--ink-soft); }
+.db-stats dt { font: 500 var(--fs-sm) var(--font-ui); color: var(--ink-soft); }
 .db-stats dd { margin: 0.1rem 0 0; font: 400 2.2rem/1 var(--font-display); }
-.db-stats small { display: block; margin-top: 0.3rem; font: 400 0.8rem var(--font-ui); color: var(--ink-soft); }
-.db-help { margin: 0 0 1rem; font: 400 0.85rem/1.5 var(--font-ui); color: var(--ink-soft); }
-.db-btn { display: inline-block; margin: 0 0 1rem; padding: 0.6rem 1.2rem; border-radius: 999px; background: var(--ink); color: var(--paper); font: 500 0.95rem var(--font-ui); text-decoration: none; }
+.db-stats small { display: block; margin-top: 0.3rem; font: 400 var(--fs-xs) var(--font-ui); color: var(--ink-soft); }
+.db-help { margin: 0 0 1rem; font: 400 var(--fs-sm)/1.5 var(--font-ui); color: var(--ink-soft); }
+.db-btn { display: inline-block; margin: 0 0 1rem; padding: 0.6rem 1.2rem; border-radius: 999px; background: var(--ink); color: var(--paper); font: 500 var(--fs-lg) var(--font-ui); text-decoration: none; }
 .db-empty { padding: 1.5rem 0; font: 400 1.15rem/1.6 var(--font-read); max-width: 56ch; }
 .db-empty p { margin: 0 0 0.75rem; }
 .db-empty p:first-child { font-size: 1.4rem; color: var(--ink); }
 .db-empty p:nth-child(2) { color: var(--ink-soft); }
 .db-block { padding: 1.5rem 0; border-top: 1px solid var(--line); }
 .db-block h2 { margin: 0 0 0.75rem; font: 400 1.5rem/1.2 var(--font-display); }
-.db-more { display: inline-block; margin-top: 0.75rem; font: 500 0.9rem var(--font-ui); color: var(--pen); }
-.db-none { margin: 0; font: 400 0.95rem var(--font-ui); color: var(--ink-soft); }
+.db-more { display: inline-block; margin-top: 0.75rem; font: 500 var(--fs-md) var(--font-ui); color: var(--pen); }
+.db-none { margin: 0; font: 400 var(--fs-lg) var(--font-ui); color: var(--ink-soft); }
 .db-courses { list-style: none; margin: 0; padding: 0; }
 .db-courses li { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 1rem; align-items: center; padding: 0.7rem 0; border-bottom: 1px solid var(--line); }
-.db-courses a { grid-column: 1 / -1; font: 500 1.05rem var(--font-ui); color: var(--ink); text-decoration: none; }
+.db-courses a { grid-column: 1 / -1; font: 500 var(--fs-base) var(--font-ui); color: var(--ink); text-decoration: none; }
 .db-courses a:hover { color: var(--pen); text-decoration: underline; }
 .db-courses .bi { color: var(--ok); }
-.db-meta { grid-column: 1 / -1; font: 400 0.85rem var(--font-ui); color: var(--ink-soft); }
+.db-meta { grid-column: 1 / -1; font: 400 var(--fs-sm) var(--font-ui); color: var(--ink-soft); }
 .db-bar { height: 8px; border-radius: 999px; background: var(--line); overflow: hidden; }
 .db-bar span { display: block; height: 100%; background: var(--pen); }
-.db-pct { font: 500 0.85rem var(--font-ui); color: var(--ink-soft); min-width: 3.2rem; text-align: right; }
+.db-pct { font: 500 var(--fs-sm) var(--font-ui); color: var(--ink-soft); min-width: 3.2rem; text-align: right; }

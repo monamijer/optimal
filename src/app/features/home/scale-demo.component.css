@@ -12,14 +12,14 @@ input[type=range]::-moz-range-track { height: 2px; background: var(--ink); borde
 input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -12px; border-radius: 50%; background: var(--pen); border: 4px solid var(--paper); box-shadow: 0 0 0 1px var(--pen); }
 input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--pen); border: 4px solid var(--paper); box-shadow: 0 0 0 1px var(--pen); }
 input[type=range]:focus-visible { outline: 3px solid var(--pen); outline-offset: 6px; border-radius: 6px; }
-.ticks { display: flex; justify-content: space-between; margin-top: 0.15rem; font: 400 0.8rem var(--font-ui); color: var(--ink-soft); }
+.ticks { display: flex; justify-content: space-between; margin-top: 0.15rem; font: 400 var(--fs-xs) var(--font-ui); color: var(--ink-soft); }
 .hand { font-family: var(--hand); font-size: 1.75rem; line-height: 1.1; color: var(--pen); margin: 0; }
 .try { position: absolute; right: 0; top: -2.6rem; transform: rotate(-3deg); }
 
 /* The two lanes */
 .race { display: grid; gap: 2.2rem; max-width: 100%; }
 .lane { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: baseline; row-gap: 0.55rem; }
-.what { margin: 0; font: 500 1rem var(--font-ui); color: var(--ink-soft); }
+.what { margin: 0; font: 500 var(--fs-base) var(--font-ui); color: var(--ink-soft); }
 .count { margin: 0; font: 500 clamp(1.9rem, 4.2vw, 2.9rem)/1 var(--font-display); color: var(--ink); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
 .count span { letter-spacing: -0.02em; }
 .count { color: var(--ink-soft); }
