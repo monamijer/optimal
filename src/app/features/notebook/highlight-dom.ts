@@ -39,7 +39,8 @@ export function wrapQuote(root: HTMLElement, quote: string, id: string, note: st
     mark.setAttribute(ATTR, id);
     mark.tabIndex = 0;
     mark.setAttribute('role', 'button');
-    mark.setAttribute('aria-label', note ? `Surlignage avec note : ${note}` : 'Surlignage. Modifier ou supprimer');
+    // The accessible name starts with the visible text (WCAG 2.5.3) and stays language-neutral.
+    mark.setAttribute('aria-label', note ? `${target.data} — ${note}` : target.data);
     if (note) mark.classList.add('has-note');
     target.parentNode?.insertBefore(mark, target);
     mark.appendChild(target);
