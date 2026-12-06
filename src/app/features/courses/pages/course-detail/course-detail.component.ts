@@ -77,7 +77,9 @@ export class CourseDetailComponent implements AfterViewInit, OnDestroy {
   /** When the chapter after the selected one opens, or null when it is open (or there is none). */
   nextLocked = computed(() => this.currentChapterIndex() + 1 >= this.lockedFrom() && this.currentChapterIndex() + 1 < this.sections().length);
 
-  isLoading = computed(() => this.sections().length === 0);
+  /** True when a course finished loading but none of its chapters could be fetched. */
+  loadError = signal(false);
+  isLoading = computed(() => this.sections().length === 0 && !this.loadError());
 
   /** Only the selected chapter is rendered; all chapters remain cached in memory. */
   currentSection = computed(() => this.sections()[this.currentChapterIndex()] ?? null);
@@ -155,12 +157,14 @@ export class CourseDetailComponent implements AfterViewInit, OnDestroy {
         this.outlineService.clear();
         this.progress.record(id, 0);
         this.sections.set([]);
+        this.loadError.set(false);
         this.currentChapterIndex.set(0);
         this.scrollSpy.reset();
         return from(this.courseService.loadCourse(id));
       })
     ).subscribe(sections => {
       this.sections.set(sections);
+      this.loadError.set(sections.length === 0);
 
       if (this.courseId) {
         this.outlineService.set({
@@ -170,13 +174,18 @@ export class CourseDetailComponent implements AfterViewInit, OnDestroy {
       }
 
       // Stored quiz answers decide which chapters are open, so wait for them before following a link.
-      void this.attempts.ready.then(() => setTimeout(() => {
-        this.observeCurrentChapter();
+      void Promise.all([this.attempts.ready, this.progress.ready]).then(() => setTimeout(() => {
         // A search result or shared URL may point to a heading in another chapter.
         const target = this.route.snapshot.fragment;
+        if (!target) this.resumeChapter();
+        this.observeCurrentChapter();
         if (target) this.scrollTo(target);
       }));
     });
+  }
+
+  retry(): void {
+    window.location.reload();
   }
 
   ngAfterViewInit(): void {
@@ -220,6 +229,7 @@ export class CourseDetailComponent implements AfterViewInit, OnDestroy {
     this.gateNotice.set(null);
 
     this.currentChapterIndex.set(index);
+    if (this.courseId) this.progress.setChapter(this.courseId, chapterId);
     this.scrollSpy.reset();
 
     setTimeout(() => {
@@ -242,6 +252,7 @@ export class CourseDetailComponent implements AfterViewInit, OnDestroy {
     if (targetIndex !== this.currentChapterIndex()) {
       this.gateNotice.set(null);
       this.currentChapterIndex.set(targetIndex);
+      if (this.courseId) this.progress.setChapter(this.courseId, this.sections()[targetIndex].id);
       this.scrollSpy.reset();
       setTimeout(() => {
         this.observeCurrentChapter();
@@ -251,6 +262,13 @@ export class CourseDetailComponent implements AfterViewInit, OnDestroy {
     }
 
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /** Reopens the chapter the learner was reading, when it still exists and its quiz gate is open. */
+  private resumeChapter(): void {
+    const saved = this.courseId ? this.progress.get(this.courseId)?.lastChapter : undefined;
+    const index = saved ? this.sections().findIndex(section => section.id === saved) : -1;
+    if (index > 0 && index < this.lockedFrom()) this.currentChapterIndex.set(index);
   }
 
   /** True (and a notice is shown) when the quiz gate keeps this chapter closed. */
