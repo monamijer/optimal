@@ -3,7 +3,7 @@
 .resume {
   display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0.35rem 0.6rem; margin-top: 1.4rem;
   padding: 0.45rem 0.9rem; border-radius: 999px; background: var(--bs-secondary-bg);
-  color: var(--ink); font: 400 0.92rem var(--font-ui); text-decoration: none !important;
+  color: var(--ink); font: 400 var(--fs-md) var(--font-ui); text-decoration: none !important;
 }
 .resume span { color: var(--ink-soft); }
 .resume .pct { font-variant-numeric: tabular-nums; }
@@ -29,16 +29,16 @@ h1 {
 .after { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin: 3.25rem 0 0; }
 .go {
   display: inline-flex; align-items: center; gap: 0.6rem; height: 52px; padding: 0 1.6rem; border-radius: 999px;
-  background: var(--ink); color: var(--paper); font: 500 1.02rem var(--font-ui); text-decoration: none !important;
+  background: var(--ink); color: var(--paper); font: 500 var(--fs-base) var(--font-ui); text-decoration: none !important;
   transition: background 0.15s ease, gap 0.15s ease;
 }
-.go:hover { background: var(--pen); color: #fff; gap: 0.9rem; }
+.go:hover { background: var(--pen); color: var(--on-pen); gap: 0.9rem; }
 .aside { font: 400 0.95rem var(--font-ui); color: var(--ink-soft); }
 
 .library { padding-top: 1rem; }
 .library h2 { font: 400 clamp(2rem, 4vw, 2.7rem)/1.1 var(--font-display); letter-spacing: -0.03em; margin: 0 0 0.5rem; }
-.library .count { margin: 0 0 1.75rem; color: var(--ink-soft); font: 400 1rem var(--font-ui); }
+.library .count { margin: 0 0 1.75rem; color: var(--ink-soft); font: 400 var(--fs-base) var(--font-ui); }
 .rows { border-top: 1px solid var(--line); }
 
-.privacy { margin: 3.5rem 0 0; font: 400 0.95rem/1.6 var(--font-ui); color: var(--ink-soft); max-width: 40rem; }
+.privacy { margin: 3.5rem 0 0; font: 400 var(--fs-lg)/1.6 var(--font-ui); color: var(--ink-soft); max-width: 40rem; }
 .privacy a { display: inline-block; }
