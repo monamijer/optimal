@@ -19,6 +19,7 @@
 .access.free { color: var(--pen); font-weight: 500; }
 .access i { font-size: 0.75rem; }
 .read { display: inline-flex; align-items: center; gap: 0.5rem; }
+.read.is-done { color: var(--ok); font-weight: 600; }
 .bar { width: 56px; height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; }
 .bar span { display: block; height: 100%; background: var(--pen); }
 .go { color: var(--ink-soft); transition: transform 0.2s ease, color 0.2s ease; }

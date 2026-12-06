@@ -5,13 +5,26 @@
     <span class="desc">{{ course().description }}</span>
   </span>
   <span class="meta">
-    @if (progress.get(course().id); as p) {
-      <span class="read" [attr.aria-label]="('card.read' | t: { n: p.percent })">
-        <span class="bar" aria-hidden="true"><span [style.width.%]="p.percent"></span></span>
-        {{ p.percent }} %
-      </span>
-    } @else {
-      <span>{{ 'card.chapters' | t: { count: course().chapters?.length ?? 0 } }}</span>
+    @switch (state().kind) {
+      @case ('done') {
+        <span class="read is-done"><i class="bi bi-check-circle-fill" aria-hidden="true"></i> {{ 'card.completed' | t }}</span>
+      }
+      @case ('progress') {
+        @if (state().done > 0) {
+          <span class="read" [attr.aria-label]="('card.doneOf' | t: { done: state().done, total: state().total })">
+            <span class="bar" aria-hidden="true"><span [style.width.%]="state().doneWidth"></span></span>
+            <span aria-hidden="true">{{ 'card.doneOf' | t: { done: state().done, total: state().total } }}</span>
+          </span>
+        } @else {
+          <span class="read" [attr.aria-label]="('card.read' | t: { n: state().percent })">
+            <span class="bar" aria-hidden="true"><span [style.width.%]="state().percent"></span></span>
+            <span aria-hidden="true">{{ state().percent }} %</span>
+          </span>
+        }
+      }
+      @default {
+        <span>{{ 'card.chapters' | t: { count: course().chapters?.length ?? 0 } }}</span>
+      }
     }
     <span class="access" [class.free]="course().accessLevel === 'free'">
       @if (course().accessLevel === 'premium' && !auth.isLoggedIn()) {

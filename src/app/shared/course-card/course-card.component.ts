@@ -18,4 +18,13 @@ export class CourseCardComponent {
   progress = inject(ProgressService);
   accent = computed(() => this.courseService.accentOf(this.course().id));
   private courseService = inject(CourseService);
+
+  /** Where the learner stands: nothing read yet, partly read, or every chapter marked done. */
+  state = computed(() => {
+    const total = this.course().chapters?.length ?? 0;
+    const done = this.progress.completedCount(this.course().id);
+    const percent = this.progress.get(this.course().id)?.percent ?? 0;
+    const kind = total > 0 && done >= total ? 'done' : done > 0 || percent > 0 ? 'progress' : 'new';
+    return { kind, done, total, percent, doneWidth: total ? Math.round((done / total) * 100) : 0 } as const;
+  });
 }
