@@ -77,7 +77,9 @@ export class CourseDetailComponent implements AfterViewInit, OnDestroy {
   /** When the chapter after the selected one opens, or null when it is open (or there is none). */
   nextLocked = computed(() => this.currentChapterIndex() + 1 >= this.lockedFrom() && this.currentChapterIndex() + 1 < this.sections().length);
 
-  isLoading = computed(() => this.sections().length === 0);
+  /** True when a course finished loading but none of its chapters could be fetched. */
+  loadError = signal(false);
+  isLoading = computed(() => this.sections().length === 0 && !this.loadError());
 
   /** Only the selected chapter is rendered; all chapters remain cached in memory. */
   currentSection = computed(() => this.sections()[this.currentChapterIndex()] ?? null);
@@ -155,12 +157,14 @@ export class CourseDetailComponent implements AfterViewInit, OnDestroy {
         this.outlineService.clear();
         this.progress.record(id, 0);
         this.sections.set([]);
+        this.loadError.set(false);
         this.currentChapterIndex.set(0);
         this.scrollSpy.reset();
         return from(this.courseService.loadCourse(id));
       })
     ).subscribe(sections => {
       this.sections.set(sections);
+      this.loadError.set(sections.length === 0);
 
       if (this.courseId) {
         this.outlineService.set({
@@ -178,6 +182,10 @@ export class CourseDetailComponent implements AfterViewInit, OnDestroy {
         if (target) this.scrollTo(target);
       }));
     });
+  }
+
+  retry(): void {
+    window.location.reload();
   }
 
   ngAfterViewInit(): void {
