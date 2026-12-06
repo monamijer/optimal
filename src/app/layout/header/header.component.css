@@ -48,7 +48,7 @@
   white-space: nowrap; font: 500 0.92rem var(--font-ui); color: var(--paper);
   background: var(--ink); padding: 0.5rem 1rem; border-radius: 999px; text-decoration: none !important; margin-left: 0.25rem;
 }
-.account-link:hover { background: var(--pen); color: #fff; }
+.account-link:hover { background: var(--pen); color: var(--on-pen); }
 
 .user-pill {
   display: inline-flex; align-items: center; gap: 0.4rem; max-width: 170px;

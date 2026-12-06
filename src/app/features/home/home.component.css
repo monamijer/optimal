@@ -32,7 +32,7 @@ h1 {
   background: var(--ink); color: var(--paper); font: 500 1.02rem var(--font-ui); text-decoration: none !important;
   transition: background 0.15s ease, gap 0.15s ease;
 }
-.go:hover { background: var(--pen); color: #fff; gap: 0.9rem; }
+.go:hover { background: var(--pen); color: var(--on-pen); gap: 0.9rem; }
 .aside { font: 400 0.95rem var(--font-ui); color: var(--ink-soft); }
 
 .library { padding-top: 1rem; }

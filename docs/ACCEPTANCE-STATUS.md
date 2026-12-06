@@ -50,7 +50,7 @@ Audit of the criteria in "Optimal 2.0" against the code on `main` (December 2026
 
 | Item | Status | Notes |
 |---|---|---|
-| 7.1 Visual identity (variables, type scale) | 🟡 | CSS variables exist; a few hard-coded colors remain in 6 component stylesheets. |
+| 7.1 Visual identity (variables, type scale) | 🟡 | Colors, fonts and layout sizes are CSS variables. Hard-coded text and state colors were replaced by tokens (`--on-pen`, `--danger-on-ink`, `--ok`, `--bad`, `--on-marker`); this also fixed white text on the light dark-mode blue (2.18:1) on four hover and done states, now 8.58:1 (measured in Chromium, light 7.27:1). Still hard-coded on purpose: dark overlay backdrops and shadows, a faint gray panel tint and one hover yellow in the highlight popup. The type scale has not been audited. |
 | 7.2 Reading interface | 🟡 | Fixed reading column, progress bar, table of contents. Not measured against each line. |
 | 7.3 Responsive | ✅ once #60 is merged (#52 fixed phones) | 10 pages x 5 widths x EN/FR measured: two real overflow bugs found (phones in French, tablets) and fixed in pull requests. Light theme only measured reliably. |
 | 7.4 Accessibility | 🟡 | axe-core (WCAG 2.0/2.1/2.2 A and AA, best practices) on 12 routes x EN/FR x light/dark x desktop/mobile: 0 violations after the fixes in the accessibility PR. Keyboard checked in Chromium: skip link, drawer, search dialog, Escape. Not verified: screen readers, Firefox, Safari, real devices; axe only covers automatable rules. |
