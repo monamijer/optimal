@@ -33,7 +33,7 @@ Audit of the criteria in "Optimal 2.0" against the code on `main` (December 2026
 | Item | Status | Notes |
 |---|---|---|
 | 5.1 Global search | 🟡 | Own index, accents and case ignored, results show course and chapter. Offline use is not possible yet (no service worker). Not browser-tested this time. |
-| 5.2 Notebook | 🟡 | Highlights with notes; edit and delete exist. Free-standing notes (not tied to a highlight), tying to a course or chapter and "kept when content is removed" were not verified. |
+| 5.2 Notebook | ✅ | Highlights with notes (edit, delete) and free-standing notes written on the notebook page, optionally about a course, with edit and delete. Both are stored apart from the course content (IndexedDB `highlights` and `notes`), included in the backup and restore, and shown with the course id if a course disappears from the catalogue, so nothing is lost when content changes. Checked in Chromium (light desktop, dark phone width): add, reload, edit, delete, HTML typed in a note stays text, no horizontal overflow, axe 0 violations. A note is tied to a course, not to a chapter. |
 | 5.3 Highlighting and annotations | 🟡 | Implemented (`highlight-dom`, unit-tested). Reopening the chapter from a highlight and survival of the rendered HTML after reload: not verified in the browser. |
 | 5.4 Table of contents | ✅ | Current chapter highlighted, headings of the open chapter, done and locked marks; heading id collisions are reported by the catalog check. Keyboard and mobile drawer not tested separately. |
 
