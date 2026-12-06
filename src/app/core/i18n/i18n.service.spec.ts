@@ -35,4 +35,12 @@ describe('I18nService', () => {
   it('cycles to the next language', () => {
     expect(i18n.nextLang()).toBe('en');
   });
+
+  it('uses the singular for one completed chapter on the dashboard', () => {
+    expect(i18n.t('dash.overall.of', { count: 1, done: 1, total: 46 })).toBe('1 chapitre terminé sur 46');
+    expect(i18n.t('dash.chapters', { count: 1, done: 1, total: 9 })).toBe('1 chapitre sur 9');
+    expect(i18n.t('dash.chapters', { count: 3, done: 3, total: 9 })).toBe('3 chapitres sur 9');
+    i18n.setLang('en');
+    expect(i18n.t('dash.overall.of', { count: 1, done: 1, total: 46 })).toBe('1 of 46 chapters done');
+  });
 });
