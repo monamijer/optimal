@@ -5,14 +5,14 @@
 .tabs { display: flex; gap: 1.5rem; margin-bottom: 1rem; border-bottom: 1px solid var(--line); }
 .tab {
   background: none; border: 0; padding: 0.6rem 0; margin-bottom: -1px; cursor: pointer;
-  font: 500 0.98rem var(--font-ui); color: var(--ink-soft); border-bottom: 2px solid transparent;
+  font: 500 var(--fs-base) var(--font-ui); color: var(--ink-soft); border-bottom: 2px solid transparent;
 }
 .tab:hover { color: var(--ink); }
 .tab.on { color: var(--ink); border-bottom-color: var(--pen); }
 
 .group { margin-top: 2.75rem; }
-.group h2 { font: 500 0.95rem var(--font-ui); letter-spacing: 0; color: var(--ink-soft); margin: 0 0 0.25rem; }
+.group h2 { font: 500 var(--fs-lg) var(--font-ui); letter-spacing: 0; color: var(--ink-soft); margin: 0 0 0.25rem; }
 .rows { border-top: 1px solid var(--line); }
 
 .empty { padding: 2rem 0; color: var(--ink-soft); max-width: 36rem; }
-.empty-link { background: none; border: 0; padding: 0; color: var(--pen); font: 500 1rem var(--font-ui); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.empty-link { background: none; border: 0; padding: 0; color: var(--pen); font: 500 var(--fs-base) var(--font-ui); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }

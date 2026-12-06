@@ -16,6 +16,13 @@
   </div>
   <p class="visually-hidden" role="status">{{ 'list.shown' | t: { n: courses().length } }}</p>
 
+  @if (loadFailed()) {
+    <div class="empty" role="alert">
+      <p><strong>{{ 'err.listTitle' | t }}</strong></p>
+      <p>{{ 'err.body' | t }}</p>
+      <button type="button" class="empty-link" (click)="retry()">{{ 'err.retry' | t }}</button>
+    </div>
+  } @else {
   @for (group of groups(); track group.name) {
     <section class="group" [attr.aria-label]="group.name | t">
       <h2>{{ group.name | t }}</h2>
@@ -35,5 +42,6 @@
         <a routerLink="/courses" class="empty-link" (click)="filter.set('all')">{{ 'list.showAll' | t }}</a>
       }
     </div>
+  }
   }
 </div>

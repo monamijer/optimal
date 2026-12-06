@@ -1,7 +1,7 @@
 import { TPipe } from '../../core/i18n/t.pipe';
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { NotebookService } from './notebook.service';
+import { NotebookService, NOTE_MAX } from './notebook.service';
 import { CourseService } from '../courses/services/course.service';
 
 @Component({
@@ -14,6 +14,13 @@ import { CourseService } from '../courses/services/course.service';
 export class NotebookComponent {
   notebook = inject(NotebookService);
   private courses = inject(CourseService);
+  readonly noteMax = NOTE_MAX;
+  courseList = this.courses.courses;
+  draft = signal('');
+  draftCourse = signal('');
+
+  /** Free notes with the title of the course they are about, if any. */
+  notes = computed(() => this.notebook.notes().map(n => ({ ...n, course: n.courseId ? (this.courses.getCourseById(n.courseId)?.title ?? n.courseId) : '' })));
 
   groups = computed(() => {
     const map = new Map<string, ReturnType<NotebookService['forCourse']>>();
@@ -24,6 +31,14 @@ export class NotebookComponent {
       items,
     }));
   });
+
+  addNote(): void {
+    if (this.notebook.addNote(this.draft(), this.draftCourse())) this.draft.set('');
+  }
+
+  saveFreeNote(id: string, value: string): void {
+    this.notebook.updateNote(id, value);
+  }
 
   saveNote(id: string, value: string): void {
     this.notebook.update(id, { note: value.trim() });

@@ -33,7 +33,7 @@
   overflow-y: auto;
 }
 .toc-title {
-  font: 500 0.85rem var(--font-ui);
+  font: 500 var(--fs-sm) var(--font-ui);
   color: var(--ink-soft);
   margin: 0 0 0.6rem;
 }
@@ -43,7 +43,7 @@
   display: block;
   padding: 0.3rem 0 0.3rem 0.85rem;
   margin-left: -1px;
-  font: 400 0.86rem/1.4 var(--font-ui);
+  font: 400 var(--fs-sm)/1.4 var(--font-ui);
   color: var(--ink-soft);
   text-decoration: none;
   border-left: 1px solid var(--line);
@@ -67,7 +67,7 @@
   align-items: center;
   gap: 0.5rem;
   margin: 0 0 0.9rem;
-  font: 500 0.9rem var(--font-ui);
+  font: 500 var(--fs-md) var(--font-ui);
   color: var(--ink-soft);
 }
 .course-cat .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--a, var(--pen)); }
@@ -84,7 +84,7 @@
 }
 .course-meta {
   margin: 0;
-  font: 400 0.9rem var(--font-ui);
+  font: 400 var(--fs-md) var(--font-ui);
   color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
 }
@@ -95,6 +95,10 @@
   transform: rotate(-1.5deg);
   transform-origin: left;
 }
+
+/* Load error */
+.load-error { padding: 2rem 0; max-width: 36rem; color: var(--ink-soft); }
+.load-error h1 { font-size: 1.5rem; color: var(--ink); }
 
 /* Loading skeleton */
 .skeleton-wrapper { animation: pulse 1.5s infinite ease-in-out; }
@@ -142,12 +146,12 @@
   background: transparent;
   color: var(--ink);
   border-radius: 999px;
-  font: 500 .95rem var(--font-ui);
+  font: 500 var(--fs-lg) var(--font-ui);
   cursor: pointer;
   transition: background .15s, color .15s;
 }
 .done-btn:hover { background: var(--bs-secondary-bg); }
-.done-btn.is-done { background: var(--pen); border-color: var(--pen); color: #fff; }
+.done-btn.is-done { background: var(--pen); border-color: var(--pen); color: var(--on-pen); }
 .done-btn:focus-visible, .chapter-links button:focus-visible {
   outline: 3px solid var(--pen);
   outline-offset: 3px;
@@ -179,7 +183,7 @@
 .chapter-links .next { margin-left: auto; text-align: right; }
 .chapter-links .dir {
   display: block;
-  font: 400 .8rem var(--font-ui);
+  font: 400 var(--fs-xs) var(--font-ui);
   color: var(--ink-soft);
   margin-bottom: .25rem;
   letter-spacing: 0;
@@ -194,6 +198,6 @@
 }
 
 .gate { margin: 1.5rem 0 0; padding: .7rem .9rem; border-left: 3px solid var(--rule); background: rgba(0,0,0,.03); font-size: .92rem; }
-.gate-ok { border-left-color: #2f7d4f; }
-.gate-bad { border-left-color: #b3402a; }
+.gate-ok { border-left-color: var(--ok); }
+.gate-bad { border-left-color: var(--bad); }
 .chapter-links button:disabled { opacity: .55; cursor: not-allowed; }

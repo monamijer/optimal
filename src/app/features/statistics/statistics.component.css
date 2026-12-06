@@ -2,18 +2,18 @@
 .st-head h1 { margin: 0 0 .4rem; }
 .st-head p, .st-help, .st-state { color: var(--ink-soft); max-width: 60ch; }
 .st-empty { padding: 1.2rem; border: 2px dashed var(--line); border-radius: 8px; }
-.st-btn, .st-more { display: inline-flex; align-items: center; min-height: 44px; font: 700 .95rem var(--font-ui); }
+.st-btn, .st-more { display: inline-flex; align-items: center; min-height: 44px; font: 700 var(--fs-lg) var(--font-ui); }
 .st-btn { padding: 0 1rem; background: var(--ink); color: var(--paper); border-radius: 6px; text-decoration: none; }
 .st-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .75rem; margin: 1.2rem 0 .5rem; }
 .st-tiles > div { padding: .8rem 1rem; border: 2px solid var(--line); border-radius: 8px; }
-.st-tiles dt { font: 600 .85rem var(--font-ui); color: var(--ink-soft); }
+.st-tiles dt { font: 600 var(--fs-sm) var(--font-ui); color: var(--ink-soft); }
 .st-tiles dd { margin: .2rem 0 0; font: 700 1.9rem var(--font-ui); color: var(--ink); }
-.st-tiles small { display: block; font: 500 .8rem var(--font-ui); color: var(--ink-soft); }
+.st-tiles small { display: block; font: 500 var(--fs-xs) var(--font-ui); color: var(--ink-soft); }
 .st-block { margin-top: 1.8rem; }
 .st-block h2 { font-size: 1.15rem; margin: 0 0 .6rem; }
 .st-levels { margin: 0 0 .4rem; padding-left: 1.1rem; }
 .st-levels li { margin: .2rem 0; }
-.st-days { width: 100%; border-collapse: collapse; font: 500 .9rem var(--font-ui); }
+.st-days { width: 100%; border-collapse: collapse; font: 500 var(--fs-md) var(--font-ui); }
 .st-days th, .st-days td { padding: .3rem .4rem; border-bottom: 1px solid var(--line); text-align: left; font-weight: 500; }
 .st-days thead th { font-weight: 700; }
 .st-days .num { text-align: right; width: 3.5rem; font-variant-numeric: tabular-nums; }
@@ -24,7 +24,7 @@
 /* Right and wrong differ by color AND pattern, and the numbers are in the table. */
 .right { background: var(--ok, #1f6b3d); }
 .wrong { background: repeating-linear-gradient(45deg, var(--bad, #a8341f) 0 3px, transparent 3px 6px); outline: 1px solid var(--bad, #a8341f); outline-offset: -1px; }
-.st-legend { margin: .6rem 0 0; font: 500 .85rem var(--font-ui); color: var(--ink-soft); display: flex; align-items: center; gap: .4rem; }
+.st-legend { margin: .6rem 0 0; font: 500 var(--fs-sm) var(--font-ui); color: var(--ink-soft); display: flex; align-items: center; gap: .4rem; }
 .sw { display: inline-block; width: 1.1rem; height: .8rem; }
 .sw.wrong { margin-left: .8rem; }
 @media (max-width: 479px) { .st-days .bar-col { width: 35%; } }

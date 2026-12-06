@@ -21,6 +21,15 @@ describe('highlight-dom', () => {
     expect(root.textContent).toBe(before);
   });
 
+  it('names each mark with its visible text, plus the note when there is one', () => {
+    wrapQuote(root, 'Un tableau stocke', 'h1', 'à revoir');
+    const labels = Array.from(root.querySelectorAll('mark[data-hl="h1"]')).map(m => m.getAttribute('aria-label'));
+    expect(labels).toEqual(['Un  — à revoir', 'tableau — à revoir', ' stocke — à revoir']);
+    clearHighlights(root);
+    wrapQuote(root, 'Fin.', 'h2', '');
+    expect(root.querySelector('mark[data-hl="h2"]')?.getAttribute('aria-label')).toBe('Fin.');
+  });
+
   it('returns false when the passage no longer exists', () => {
     expect(wrapQuote(root, 'introuvable', 'x', '')).toBeFalse();
   });
