@@ -15,7 +15,7 @@
   <dl class="db-stats">
     <div>
       <dt>{{ 'dash.overall' | t }}</dt>
-      <dd>{{ overall().percent }}&#8239;%<small>{{ 'dash.overall.of' | t: { done: overall().done, total: overall().total } }}</small></dd>
+      <dd>{{ overall().percent }}&#8239;%<small>{{ 'dash.overall.of' | t: { count: overall().done, done: overall().done, total: overall().total } }}</small></dd>
     </div>
     <div><dt>{{ 'weak.due' | t }}</dt><dd>{{ due() }}</dd></div>
     <div><dt>{{ 'dash.rework' | t }}</dt><dd>{{ toRework() }}</dd></div>
@@ -42,7 +42,7 @@
       @for (c of inProgress(); track c.courseId) {
         <li>
           <a [routerLink]="['/courses', c.courseId]">{{ c.title }}</a>
-          <span class="db-meta">{{ 'dash.chapters' | t: { done: c.done, total: c.total } }} · {{ 'dash.passed' | t: { passed: c.passed } }}@if (c.visitedAt) { · {{ 'dash.lastVisit' | t: { date: date(c.visitedAt) } }} }</span>
+          <span class="db-meta">{{ 'dash.chapters' | t: { count: c.done, done: c.done, total: c.total } }} · {{ 'dash.passed' | t: { passed: c.passed } }}@if (c.visitedAt) { · {{ 'dash.lastVisit' | t: { date: date(c.visitedAt) } }} }</span>
           <span class="db-bar" role="progressbar" [attr.aria-valuenow]="c.percent" aria-valuemin="0" aria-valuemax="100" [attr.aria-label]="c.title"><span [style.width.%]="c.percent"></span></span>
           <span class="db-pct">{{ c.percent }}&#8239;%</span>
         </li>
@@ -59,7 +59,7 @@
       @for (c of completed(); track c.courseId) {
         <li>
           <a [routerLink]="['/courses', c.courseId]"><i class="bi bi-check-circle-fill" aria-hidden="true"></i> {{ c.title }}</a>
-          <span class="db-meta">{{ 'dash.chapters' | t: { done: c.done, total: c.total } }}</span>
+          <span class="db-meta">{{ 'dash.chapters' | t: { count: c.done, done: c.done, total: c.total } }}</span>
         </li>
       }
     </ul>
