@@ -5,6 +5,7 @@ export interface CourseProgress {
   percent: number;      // 0-100, best reading progress reached
   visitedAt: string;    // ISO date of the last visit
   completed?: string[]; // ids of chapters the learner marked as done
+  lastChapter?: string; // id of the chapter the learner opened last, to resume there
 }
 
 type ProgressMap = Record<string, CourseProgress>;
@@ -47,6 +48,17 @@ export class ProgressService {
     });
   }
 
+  /** Remembers the chapter the learner is reading, so the course reopens there. */
+  setChapter(courseId: string, chapterId: string): void {
+    const previous = this.state()[courseId];
+    this.save(courseId, {
+      ...previous,
+      percent: previous?.percent ?? 0,
+      lastChapter: chapterId,
+      visitedAt: new Date().toISOString(),
+    });
+  }
+
   isCompleted(courseId: string, chapterId: string): boolean {
     return this.state()[courseId]?.completed?.includes(chapterId) ?? false;
   }
@@ -61,6 +73,7 @@ export class ProgressService {
     const done = previous?.completed ?? [];
     const completed = done.includes(chapterId) ? done.filter(id => id !== chapterId) : [...done, chapterId];
     this.save(courseId, {
+      ...previous,
       percent: previous?.percent ?? 0,
       visitedAt: new Date().toISOString(),
       completed,
@@ -89,7 +102,7 @@ export class ProgressService {
       for (const [id, now] of Object.entries(current)) {
         const saved = merged[id];
         merged[id] = saved
-          ? { percent: Math.max(saved.percent, now.percent), visitedAt: now.visitedAt, completed: now.completed ?? saved.completed }
+          ? { percent: Math.max(saved.percent, now.percent), visitedAt: now.visitedAt, completed: now.completed ?? saved.completed, lastChapter: now.lastChapter ?? saved.lastChapter }
           : now;
       }
       return merged;

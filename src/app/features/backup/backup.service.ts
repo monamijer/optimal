@@ -71,9 +71,11 @@ function cleanRecord(collection: string, raw: unknown): LearningRecord | null {
     const percent = value['percent'];
     const visitedAt = str(value['visitedAt'], 40);
     const completed = value['completed'];
+    const lastChapter = value['lastChapter'] === undefined ? undefined : str(value['lastChapter'], 120);
+    if (lastChapter === null) return null;
     if (typeof percent !== 'number' || percent < 0 || percent > 100 || !visitedAt) return null;
     if (completed !== undefined && !(Array.isArray(completed) && completed.length <= 500 && completed.every(c => str(c, 120) !== null))) return null;
-    return { id, updatedAt, value: { percent, visitedAt, ...(completed ? { completed } : {}) } };
+    return { id, updatedAt, value: { percent, visitedAt, ...(completed ? { completed } : {}), ...(lastChapter ? { lastChapter } : {}) } };
   }
   if (collection === 'highlights') {
     const fields = ['courseId', 'chapterId', 'headingId'].map(k => str(value[k], 120));

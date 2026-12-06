@@ -11,11 +11,11 @@ Audit of the criteria in "Optimal 2.0" against the code on `main` (December 2026
 | Item | Status | Notes |
 |---|---|---|
 | 3.1 One chapter at a time, Previous/Next, direct access from the table of contents, no new request for loaded chapters | ✅ | Checked in the browser (Next button through all chapters of the C course). Keyboard use not tested separately. |
-| 3.1 Chapter number and total shown | 🟡 | The chapter count is shown on the course page; a "chapter X of N" label while reading was not verified. |
+| 3.1 Chapter number and total shown | ✅ | The reading page shows "Chapter X of N" ("Chapitre X sur N") above each chapter, and the course header shows the chapter count and reading time. Checked in Chromium in EN and FR. |
 | 3.2 Progress: completed chapters, percentage, last visit | 🟡 | `ProgressService` stores completed chapters, percent and last visit; the course card shows the percentage. Distinct "not started / in progress / done" states are not shown as such. |
 | 3.3 Student dashboard | ❌ | The home page has a "resume" block only. No page with started/finished courses, global progress and reviews due. |
 | 3.4 Learning goals | 🟡 | One goal type: questions answered per day (none, 5, 10 or 20), set on the dashboard, with today's progress and the number of days reached over the last 7. No streaks on purpose. Saved in the browser and included in backups (export, restore, validation; unit-tested). Checked in Chromium: set, change, remove, keyboard, reload, reached state, EN and FR, no overflow at 320/375/768px, axe clean on the section. Not covered: goals per course or deadline, reminders, Firefox/Safari, screen readers. "Today" is computed when the page loads, so a tab left open past midnight shows yesterday until reloaded. |
-| 3.5 Smart resume | 🟡 | Last course and chapter are stored and the home page offers to resume. Fallback when a chapter no longer exists: not verified. |
+| 3.5 Smart resume | ✅ | The home page offers to resume the last course, and the course now reopens at the chapter the learner was reading (`lastChapter` saved with the progress, kept across reloads, completion toggles and backups). Checked in Chromium: after passing a quiz and opening chapter 2, a reload and a return from the home page both land on "Chapter 2 of 9". A saved chapter that no longer exists, or that the quiz gate keeps closed, falls back to chapter 1 (by code, not browser-tested). A link with a `#fragment` takes priority. |
 
 ## 4. Assessment and adaptive learning
 
