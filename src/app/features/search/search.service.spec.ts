@@ -60,3 +60,33 @@ describe('SearchService', () => {
     expect(service.search('cryptographie')[0].snippet.length).toBeGreaterThan(0);
   });
 });
+
+describe('SearchService when chapters fail to load', () => {
+  it('flags an incomplete index and tries again the next time it opens', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting(), { provide: AuthService, useValue: { isLoggedIn: () => false } }],
+    });
+    const http = TestBed.inject(HttpTestingController);
+    const service = TestBed.inject(SearchService);
+    const catalog = { courses: [{ id: 'free', title: 'Cours libre', description: 'd', accessLevel: 'free', chapters: ['a.md', 'b.md'] }] };
+
+    let built = service.ensureIndex();
+    http.expectOne('courses/catalog.json').flush(catalog);
+    await new Promise(r => setTimeout(r));
+    http.expectOne('courses/free/a.md').flush('# Tableaux\n\nUn tableau stocke des éléments contigus.');
+    await new Promise(r => setTimeout(r));
+    http.expectOne('courses/free/b.md').error(new ProgressEvent('error'));
+    await built;
+    expect(service.incomplete()).toBeTrue();
+    expect(service.search('tableau').length).toBe(1); // what was loaded stays searchable
+
+    built = service.ensureIndex(); // a new attempt, not the cached partial index
+    await new Promise(r => setTimeout(r));
+    http.expectOne('courses/free/a.md').flush('# Tableaux\n\nUn tableau stocke des éléments contigus.');
+    await new Promise(r => setTimeout(r));
+    http.expectOne('courses/free/b.md').flush('# Listes\n\nUne liste chaînée relie des noeuds.');
+    await built;
+    expect(service.incomplete()).toBeFalse();
+    expect(service.search('liste').length).toBe(1);
+  });
+});
