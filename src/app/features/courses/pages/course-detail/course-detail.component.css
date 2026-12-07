@@ -190,8 +190,16 @@
 }
 .course-done { padding: 1rem 1.25rem; background: var(--bs-secondary-bg); border-radius: 12px; }
 
+/* Phones and tablets have no side table of contents: offer it as a disclosure above the chapter. */
+.toc-inline { display: none; margin: 0 0 1.25rem; border: 1px solid var(--bs-border-color); border-radius: 8px; background: var(--sheet); }
+.toc-inline summary { padding: .6rem .9rem; font: 600 var(--fs-md) var(--font-ui); color: var(--ink); cursor: pointer; }
+.toc-inline ul { list-style: none; margin: 0; padding: 0 .9rem .6rem; }
+.toc-inline li { margin: 0; }
+.toc-inline button { display: block; width: 100%; padding: .45rem 0; border: 0; background: none; text-align: left; font: 400 var(--fs-md)/1.4 var(--font-ui); color: var(--pen); cursor: pointer; }
+.toc-inline button:focus-visible, .toc-inline summary:focus-visible { outline: 3px solid var(--marker); outline-offset: 2px; }
 @media (max-width: 1024px) {
   .course-toc { display: none; }
+  .toc-inline { display: block; }
 }
 @media (max-width: 768px) {
   .course-page { padding: 0.5rem 0 1rem; }

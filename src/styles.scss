@@ -245,7 +245,9 @@ pre code { background: none; padding: 0; }
   line-height: 1.7;
   color: var(--bs-body-color);
   margin-bottom: 1.15rem;
-  max-width: 66ch;
+  /* `ch` is the width of a "0", wider than the average letter in Literata: 66ch gave 79-85 characters
+     per line; 56ch gives about 70, inside the 45-75 comfort range. */
+  max-width: 56ch;
 }
 .course-main li { margin-bottom: 0.4rem; }
 .course-main blockquote { margin: 0 0 1.5rem; padding: 0 0 0 1.1rem; border-left: 2px solid var(--pen); }

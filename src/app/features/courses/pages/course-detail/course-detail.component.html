@@ -53,6 +53,19 @@
           <p class="gate gate-bad" role="status"><i class="bi bi-lock-fill" aria-hidden="true"></i> {{ notice | t }}</p>
         }
 
+        @if (tocHeadings().length) {
+          <details #inlineToc class="toc-inline">
+            <summary>{{ 'course.toc' | t }}</summary>
+            <ul>
+              @for (heading of tocHeadings(); track heading.id) {
+                <li [style.padding-left.px]="heading.level === 3 ? 14 : 0">
+                  <button type="button" (click)="inlineToc.open = false; scrollTo(heading.id)">{{ heading.text }}</button>
+                </li>
+              }
+            </ul>
+          </details>
+        }
+
         <app-course-section [section]="section" [courseId]="course()?.id" [scored]="true" />
 
         @if (gate(); as g) {
