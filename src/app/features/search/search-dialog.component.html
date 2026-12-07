@@ -18,8 +18,11 @@
       } @else if (!query().trim()) {
         <p class="hint">{{ 'search.hint' | t: { slash: '/', ctrl: 'Ctrl+K' } }}</p>
       } @else if (!results().length) {
-        <p class="hint" role="status">{{ 'search.none' | t: { q: query() } }}</p>
+        <p class="hint" role="status">{{ (search.incomplete() ? 'search.incomplete' : 'search.none') | t: { q: query() } }}</p>
       } @else {
+        @if (search.incomplete()) {
+          <p class="hint" role="status">{{ 'search.incomplete' | t }}</p>
+        }
         <p class="visually-hidden" role="status">{{ 'search.count' | t: { n: results().length } }}</p>
         <ul id="search-results" role="listbox" [attr.aria-label]="'search.results' | t">
           @for (r of results(); track r.key; let i = $index) {

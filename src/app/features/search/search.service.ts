@@ -49,6 +49,8 @@ export class SearchService {
 
   readonly isOpen = signal(false);
   readonly indexing = signal(false);
+  /** True when some chapters could not be fetched, so the results may be incomplete. */
+  readonly incomplete = signal(false);
   private entries: Entry[] = [];
   private building: Promise<void> | null = null;
   private builtLang = '';
@@ -65,7 +67,10 @@ export class SearchService {
   ensureIndex(): Promise<void> {
     const lang = this.i18n.lang();
     if (this.builtLang !== lang) { this.building = null; this.builtLang = lang; }
-    this.building ??= this.build();
+    this.building ??= this.build().then(() => {
+      // A partial index must not stick for the whole session: try again the next time the search opens.
+      if (this.incomplete()) this.building = null;
+    });
     return this.building;
   }
 
@@ -142,17 +147,19 @@ export class SearchService {
       const { marked } = await import('marked');
       const lex = (md: string) => marked.lexer(md);
       const entries: Entry[] = [];
+      let failed = 0;
       await Promise.all(this.courses.courses().map(async course => {
         for (const file of course.chapters ?? []) {
           try {
             const md = await firstValueFrom(this.http.get(this.courses.chapterPath(course, file), { responseType: 'text' }));
             entries.push(...this.split(course.id, course.title, course.accessLevel === 'premium', file.replace('.md', ''), md, lex));
           } catch {
-            /* a missing chapter must not break the search */
+            failed++; // a missing chapter must not break the search
           }
         }
       }));
       this.entries = entries;
+      this.incomplete.set(failed > 0);
     } finally {
       this.indexing.set(false);
     }
