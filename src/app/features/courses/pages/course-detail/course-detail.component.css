@@ -195,8 +195,8 @@
 .toc-inline summary { padding: .6rem .9rem; font: 600 var(--fs-md) var(--font-ui); color: var(--ink); cursor: pointer; }
 .toc-inline ul { list-style: none; margin: 0; padding: 0 .9rem .6rem; }
 .toc-inline li { margin: 0; }
-.toc-inline button { display: block; width: 100%; padding: .45rem 0; border: 0; background: none; text-align: left; font: 400 var(--fs-md)/1.4 var(--font-ui); color: var(--pen); cursor: pointer; }
-.toc-inline button:focus-visible, .toc-inline summary:focus-visible { outline: 3px solid var(--marker); outline-offset: 2px; }
+.toc-inline a { display: block; width: 100%; padding: .45rem 0; border: 0; background: none; text-align: left; text-decoration: none; font: 400 var(--fs-md)/1.4 var(--font-ui); color: var(--pen); cursor: pointer; }
+.toc-inline a:focus-visible, .toc-inline summary:focus-visible { outline: 3px solid var(--marker); outline-offset: 2px; }
 @media (max-width: 1024px) {
   .course-toc { display: none; }
   .toc-inline { display: block; }
