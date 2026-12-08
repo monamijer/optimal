@@ -17,6 +17,7 @@ import { CourseOutlineService } from '../../../../core/services/course-outline.s
 import { ProgressService } from '../../../../core/services/progress.service';
 import { Course } from '../../models/course.model';
 import { QuizAttemptService, firstLockedChapter, chapterStatus, PASS_RATIO } from '../../../../core/services/quiz-attempt.service';
+import { scrollBehavior } from '../../../../core/services/motion';
 
 @Component({
   selector: 'app-course-detail',
@@ -238,7 +239,7 @@ export class CourseDetailComponent implements AfterViewInit, OnDestroy {
     setTimeout(() => {
       this.observeCurrentChapter();
       document.getElementById(chapterId)?.scrollIntoView({
-        behavior: 'smooth',
+        behavior: scrollBehavior(),
         block: 'start'
       });
     });
@@ -272,12 +273,12 @@ export class CourseDetailComponent implements AfterViewInit, OnDestroy {
       this.scrollSpy.reset();
       setTimeout(() => {
         this.observeCurrentChapter();
-        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.getElementById(id)?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
       });
       return;
     }
 
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById(id)?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
   }
 
   /** Reopens the chapter the learner was reading, when it still exists and its quiz gate is open. */

@@ -10,6 +10,7 @@ import { NotebookService } from '../../features/notebook/notebook.service';
 import { CourseService } from '../../features/courses/services/course.service';
 import { Course } from '../../features/courses/models/course.model';
 import { AuthService } from '../../services/auth.service';
+import { scrollBehavior } from '../../core/services/motion';
 
 interface CourseGroup { name: string; courses: Course[]; }
 
@@ -70,7 +71,7 @@ export class SidebarComponent {
   }
 
   goTo(id: string): void {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById(id)?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
     this.layout.closeSidebar();
   }
 
