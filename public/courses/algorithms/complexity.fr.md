@@ -92,3 +92,9 @@ Pourquoi cite-t-on généralement le pire cas d'un algorithme ?
 - [ ] Il ignore la taille de l'entrée
 > Le pire cas donne une borne supérieure valable pour toute entrée de cette taille.
 ```
+
+```flashcard
+Que décrit la notation grand O ?
+---
+La façon dont le coût d'un algorithme croît avec la taille de son entrée, sans tenir compte des facteurs constants.
+```

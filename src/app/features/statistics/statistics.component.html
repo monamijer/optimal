@@ -29,6 +29,26 @@
     <a routerLink="/weak-spots" class="st-more">{{ 'dash.seeAll' | t }}</a>
   </section>
 
+  <section class="st-block" aria-labelledby="st-co-h">
+    <h2 id="st-co-h">{{ 'stats.courses' | t }}</h2>
+    <ul class="st-courses">
+      @for (c of courses(); track c.courseId) {
+        <li>
+          <h3>
+            @if (c.known) { <a [routerLink]="['/courses', c.courseId]">{{ c.title }}</a> } @else { {{ c.title }} }
+          </h3>
+          <dl>
+            <div><dt>{{ 'stats.answered' | t }}</dt><dd>{{ c.answered }}</dd></div>
+            <div><dt>{{ 'stats.c.accuracy' | t }}</dt><dd>{{ c.accuracy }}&#8239;%</dd></div>
+            <div><dt>{{ 'stats.c.mastered' | t }}</dt><dd>{{ c.chapters.mastered }}</dd></div>
+            <div><dt>{{ 'stats.c.reinforce' | t }}</dt><dd>{{ c.chapters.reinforce }}</dd></div>
+            <div><dt>{{ 'stats.c.not' | t }}</dt><dd>{{ c.chapters.notMastered }}</dd></div>
+          </dl>
+        </li>
+      }
+    </ul>
+  </section>
+
   <section class="st-block" aria-labelledby="st-days-h">
     <h2 id="st-days-h">{{ 'stats.days' | t }}</h2>
     <table class="st-days">

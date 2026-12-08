@@ -4,6 +4,7 @@ import { I18nService } from '../i18n/i18n.service';
 import { marked } from "marked";
 import DOMPurify from "dompurify"
 import { renderQuiz } from "./quiz-markdown";
+import { renderFlashcard } from "./flashcard-markdown";
 import { ParsedExercise, parseExercise, renderExercise } from './exercise-markdown';
 
 @Injectable({
@@ -34,6 +35,7 @@ export class MarkdownService {
     const defaultCode = renderer.code.bind(renderer);
     renderer.code = (code) =>
       (code.lang === 'quiz' ? renderQuiz(code.text, k => this.i18n.t(k), this.quizIndex++) : null) ??
+      (code.lang === 'flashcard' ? renderFlashcard(code.text, k => this.i18n.t(k)) : null) ??
       (code.lang === 'exercise' ? renderExercise(code.text, k => this.i18n.t(k), this.exerciseIndex++) : null) ??
       // Long lines scroll sideways: the block must be reachable with the keyboard. A copy button sits above each block.
       this.codeBlock(defaultCode(code).replace(/^<pre/, '<pre tabindex="0"'));
@@ -55,6 +57,12 @@ export class MarkdownService {
     extractQuizzes(content: string): string[] {
       return marked.lexer(content)
         .filter((t: any) => t.type === 'code' && t.lang === 'quiz')
+        .map((t: any) => t.text as string);
+    }
+    /** Sources of the flashcard blocks of a chapter, in order (their position is their identity). */
+    extractFlashcards(content: string): string[] {
+      return marked.lexer(content)
+        .filter((t: any) => t.type === 'code' && t.lang === 'flashcard')
         .map((t: any) => t.text as string);
     }
     /** The exercises of a chapter, in order (the same order as the forms rendered by `parse`). */

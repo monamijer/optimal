@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { GoalService } from '../../core/services/goal.service';
 import { QuizAttemptService } from '../../core/services/quiz-attempt.service';
 import { DAILY_GOAL_CHOICES, dailyGoalProgress } from '../../core/services/goal';
+import { DayClock } from '../../core/services/day-clock.service';
 import { learningStats } from '../../core/services/learning-stats';
 import { TPipe } from '../../core/i18n/t.pipe';
 
@@ -48,12 +49,13 @@ import { TPipe } from '../../core/i18n/t.pipe';
 export class DailyGoalComponent {
   protected goals = inject(GoalService);
   private attempts = inject(QuizAttemptService);
+  private clock = inject(DayClock);
   protected readonly choices = DAILY_GOAL_CHOICES;
   protected readonly Math = Math;
 
   protected readonly progress = computed(() => {
     const target = this.goals.daily();
-    return target === null ? null : dailyGoalProgress(learningStats(this.attempts.all(), Date.now()).days, target);
+    return target === null ? null : dailyGoalProgress(learningStats(this.attempts.all(), this.clock.now()).days, target);
   });
 
   pick(n: number | null): void {
