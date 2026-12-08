@@ -24,4 +24,23 @@ describe('CourseDetailComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('builds a real, shareable URL for a heading', () => {
+    expect(fixture.componentInstance.tocHref('intro')).toContain('#intro');
+    expect(fixture.componentInstance.tocHref('intro')).not.toContain('javascript');
+  });
+
+  it('leaves modified clicks to the browser and scrolls on plain clicks', () => {
+    const cmp = fixture.componentInstance;
+    const spy = spyOn(cmp, 'scrollTo');
+    const modified = new MouseEvent('click', { button: 0, ctrlKey: true, cancelable: true });
+    cmp.onTocClick(modified, 'intro');
+    expect(modified.defaultPrevented).toBeFalse();
+    expect(spy).not.toHaveBeenCalled();
+
+    const plain = new MouseEvent('click', { button: 0, cancelable: true });
+    cmp.onTocClick(plain, 'intro');
+    expect(plain.defaultPrevented).toBeTrue();
+    expect(spy).toHaveBeenCalledWith('intro');
+  });
 });
