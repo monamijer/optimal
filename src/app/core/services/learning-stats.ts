@@ -69,3 +69,48 @@ export function learningStats(attempts: Record<string, ChapterAttempts>, now: nu
     days: [...buckets.values()],
   };
 }
+
+export interface CourseStat {
+  courseId: string;
+  /** Questions answered at least once in this course. */
+  answered: number;
+  /** Every official answer given in this course, all rounds included. */
+  given: number;
+  /** Share of right answers among `given`, whole percent (null when nothing was answered). */
+  accuracy: number | null;
+  /** Chapters of this course by mastery level; chapters with no answer are left out. */
+  chapters: { mastered: number; reinforce: number; notMastered: number };
+}
+
+/** The same numbers as `learningStats`, split by course (official answers only), most answered first. */
+export function courseStats(attempts: Record<string, ChapterAttempts>): CourseStat[] {
+  const byCourse = new Map<string, CourseStat & { right: number }>();
+  const entry = (courseId: string) => {
+    let e = byCourse.get(courseId);
+    if (!e) {
+      e = { courseId, answered: 0, given: 0, right: 0, accuracy: null, chapters: { mastered: 0, reinforce: 0, notMastered: 0 } };
+      byCourse.set(courseId, e);
+    }
+    return e;
+  };
+  for (const a of Object.values(attempts)) {
+    const e = entry(a.courseId);
+    for (const round of a.rounds) {
+      for (const ans of Object.values(round.answers)) {
+        e.given++;
+        if (ans.right) e.right++;
+      }
+    }
+  }
+  for (const m of chapterMastery(attempts)) {
+    const e = entry(m.courseId);
+    e.answered += m.total;
+    if (m.level === 'mastered') e.chapters.mastered++;
+    else if (m.level === 'reinforce') e.chapters.reinforce++;
+    else if (m.level === 'not-mastered') e.chapters.notMastered++;
+  }
+  return [...byCourse.values()]
+    .filter(e => e.given > 0)
+    .map(({ right, ...e }) => ({ ...e, accuracy: Math.round((right / e.given) * 100) }))
+    .sort((x, y) => y.given - x.given || x.courseId.localeCompare(y.courseId));
+}

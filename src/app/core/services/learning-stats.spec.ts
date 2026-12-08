@@ -1,4 +1,4 @@
-import { learningStats, dayKey } from './learning-stats';
+import { courseStats, learningStats, dayKey } from './learning-stats';
 import type { ChapterAttempts } from './quiz-attempt.service';
 
 const NOW = new Date(2026, 11, 2, 12).getTime();
@@ -55,5 +55,44 @@ describe('learningStats', () => {
     const s = learningStats({ 'c:one': a }, NOW);
     expect(s.given).toBe(1);
     expect(s.days.reduce((n, d) => n + d.right, 0)).toBe(0);
+  });
+});
+
+describe('courseStats', () => {
+  const inCourse = (courseId: string, id: string, rounds: Record<number, [boolean, number]>[]): ChapterAttempts => ({ ...chapter(id, rounds), courseId });
+
+  it('is empty when nothing was answered', () => {
+    expect(courseStats({})).toEqual([]);
+  });
+
+  it('splits answers, accuracy and chapter levels by course', () => {
+    const data: Record<string, ChapterAttempts> = {
+      'a:one': inCourse('a', 'one', [{ 0: [true, 1], 1: [true, 1] }]),
+      'a:two': inCourse('a', 'two', [{ 0: [false, 1], 1: [false, 1] }]),
+      'b:one': inCourse('b', 'one', [{ 0: [false, 2] }, { 0: [true, 1] }]),
+    };
+    const [a, b] = courseStats(data);
+    expect(a).toEqual({ courseId: 'a', answered: 4, given: 4, accuracy: 50, chapters: { mastered: 1, reinforce: 0, notMastered: 1 } });
+    // b: two answers to the same question, the latest is right (mastered), accuracy counts both answers
+    expect(b).toEqual({ courseId: 'b', answered: 1, given: 2, accuracy: 50, chapters: { mastered: 1, reinforce: 0, notMastered: 0 } });
+  });
+
+  it('adds up to the global statistics', () => {
+    const data: Record<string, ChapterAttempts> = {
+      'a:one': inCourse('a', 'one', [{ 0: [true, 1], 1: [false, 1] }]),
+      'b:one': inCourse('b', 'one', [{ 0: [true, 2] }]),
+    };
+    const total = learningStats(data, NOW);
+    const parts = courseStats(data);
+    expect(parts.reduce((n, c) => n + c.answered, 0)).toBe(total.answered);
+    expect(parts.reduce((n, c) => n + c.given, 0)).toBe(total.given);
+  });
+
+  it('puts the most answered course first', () => {
+    const data: Record<string, ChapterAttempts> = {
+      'a:one': inCourse('a', 'one', [{ 0: [true, 1] }]),
+      'b:one': inCourse('b', 'one', [{ 0: [true, 1], 1: [true, 1], 2: [true, 1] }]),
+    };
+    expect(courseStats(data).map(c => c.courseId)).toEqual(['b', 'a']);
   });
 });
