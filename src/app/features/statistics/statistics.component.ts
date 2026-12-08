@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } 
 import { RouterLink } from '@angular/router';
 import { QuizAttemptService } from '../../core/services/quiz-attempt.service';
 import { CourseService } from '../courses/services/course.service';
+import { DayClock } from '../../core/services/day-clock.service';
 import { courseStats, learningStats } from '../../core/services/learning-stats';
 import { MASTERY_THRESHOLDS } from '../../core/services/mastery';
 import { I18nService } from '../../core/i18n/i18n.service';
@@ -17,12 +18,13 @@ import { TPipe } from '../../core/i18n/t.pipe';
 })
 export class StatisticsComponent implements OnInit {
   private attempts = inject(QuizAttemptService);
+  private clock = inject(DayClock);
   private i18n = inject(I18nService);
   private catalog = inject(CourseService);
 
   readonly loading = signal(true);
   readonly thresholds = MASTERY_THRESHOLDS;
-  readonly stats = computed(() => learningStats(this.attempts.all(), Date.now()));
+  readonly stats = computed(() => learningStats(this.attempts.all(), this.clock.now()));
   /** Per-course numbers, with the course title (the id when the course is no longer in the catalogue). */
   readonly courses = computed(() =>
     courseStats(this.attempts.all()).map(c => ({ ...c, title: this.catalog.getCourseById(c.courseId)?.title ?? c.courseId, known: !!this.catalog.getCourseById(c.courseId) })));
