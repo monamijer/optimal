@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { QuizAttemptService } from '../../core/services/quiz-attempt.service';
+import { DayClock } from '../../core/services/day-clock.service';
 import { learningStats } from '../../core/services/learning-stats';
 import { MASTERY_THRESHOLDS } from '../../core/services/mastery';
 import { I18nService } from '../../core/i18n/i18n.service';
@@ -16,11 +17,12 @@ import { TPipe } from '../../core/i18n/t.pipe';
 })
 export class StatisticsComponent implements OnInit {
   private attempts = inject(QuizAttemptService);
+  private clock = inject(DayClock);
   private i18n = inject(I18nService);
 
   readonly loading = signal(true);
   readonly thresholds = MASTERY_THRESHOLDS;
-  readonly stats = computed(() => learningStats(this.attempts.all(), Date.now()));
+  readonly stats = computed(() => learningStats(this.attempts.all(), this.clock.now()));
   /** Tallest day, so bar lengths are comparable between days. */
   readonly peak = computed(() => Math.max(1, ...this.stats().days.map(d => d.right + d.wrong)));
 
