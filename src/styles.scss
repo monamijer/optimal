@@ -310,6 +310,15 @@ form.quiz .quiz-option.is-wrong { border-color: var(--margin); background: color
 form.quiz .quiz-mark { font: 500 var(--fs-sm) var(--font-ui); white-space: nowrap; margin-left: auto; }
 form.quiz button { min-height: 44px; padding: 0 1.4rem; border-radius: 999px; background: var(--ink); color: var(--paper); border: 0; font: 500 var(--fs-lg) var(--font-ui); cursor: pointer; }
 form.quiz button:hover { background: var(--pen); color: #fff; }
+
+/* Flashcard block written in a chapter: question first, answer on request */
+.course-main .flashcard { margin: 1.75rem 0; padding: 1.1rem 1.3rem; max-width: 66ch; background: var(--sheet); border: 1px solid var(--line); border-left: 4px solid var(--pen); border-radius: 12px; }
+.course-main .flashcard .fc-front > :last-child, .course-main .flashcard .fc-back > :last-child { margin-bottom: 0; }
+.course-main .flashcard .fc-front { font: 500 var(--fs-base)/1.5 var(--font-ui); }
+.course-main .flashcard details { margin-top: 0.8rem; }
+.course-main .flashcard summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--pen); font: 500 var(--fs-md) var(--font-ui); }
+.course-main .flashcard summary:focus-visible { outline: 3px solid var(--marker); outline-offset: 2px; }
+.course-main .flashcard .fc-back { padding-top: 0.4rem; }
 form.quiz button:focus-visible, form.quiz input:focus-visible { outline: 3px solid var(--pen); outline-offset: 3px; }
 form.quiz .quiz-feedback { margin-top: 1rem; font: 400 var(--fs-base)/1.55 var(--font-ui); }
 form.quiz .quiz-feedback.ok { font-weight: 500; }
