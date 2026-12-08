@@ -59,7 +59,7 @@
             <ul>
               @for (heading of tocHeadings(); track heading.id) {
                 <li [style.padding-left.px]="heading.level === 3 ? 14 : 0">
-                  <button type="button" (click)="inlineToc.open = false; scrollTo(heading.id)">{{ heading.text }}</button>
+                  <a [href]="tocHref(heading.id)" (click)="inlineToc.open = false; onTocClick($event, heading.id)">{{ heading.text }}</a>
                 </li>
               }
             </ul>
@@ -118,7 +118,7 @@
             [class.active]="scrollSpy.activeId() === heading.id"
             [style.padding-left.px]="heading.level === 3 ? 14 : 0"
           >
-            <a href="javascript:void(0)" (click)="scrollTo(heading.id)">{{ heading.text }}</a>
+            <a [href]="tocHref(heading.id)" (click)="onTocClick($event, heading.id)">{{ heading.text }}</a>
           </li>
         }
       </ul>
