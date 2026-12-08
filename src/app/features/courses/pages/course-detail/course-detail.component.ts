@@ -1,5 +1,6 @@
 import { Component, inject, signal, AfterViewInit, DestroyRef, computed, OnDestroy, effect } from '@angular/core';
-import { ActivatedRoute, ParamMap, RouterModule } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router, RouterModule } from '@angular/router';
+import { Location } from '@angular/common';
 import { HighlighterComponent } from '../../../notebook/highlighter.component';
 import { CourseService } from '../../services/course.service';
 import { MarkdownService } from '../../../../core/services/markdown.service';
@@ -26,6 +27,8 @@ import { scrollBehavior } from '../../../../core/services/motion';
 })
 export class CourseDetailComponent implements AfterViewInit, OnDestroy {
   private route = inject(ActivatedRoute);
+  private router = inject(Router);
+  private location = inject(Location);
   private courseService = inject(CourseService);
   private destroyRef = inject(DestroyRef);
   private markdown = inject(MarkdownService);
@@ -243,6 +246,19 @@ export class CourseDetailComponent implements AfterViewInit, OnDestroy {
   }
 
   /** Opens the chapter containing a heading, then scrolls to that heading. */
+  /** Real, shareable URL of a heading (includes the app base href). */
+  tocHref(id: string): string {
+    const tree = this.router.createUrlTree([], { relativeTo: this.route, fragment: id });
+    return this.location.prepareExternalUrl(this.router.serializeUrl(tree));
+  }
+
+  /** Keeps modified clicks (new tab, copy link) native; plain clicks scroll in place. */
+  onTocClick(event: MouseEvent, id: string): void {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    this.scrollTo(id);
+  }
+
   scrollTo(id: string): void {
     const targetIndex = this.sections().findIndex(section =>
       section.id === id || this.markdown.getHeadings(section.content).some(heading => heading.id === id)
