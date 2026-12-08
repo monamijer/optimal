@@ -2,6 +2,7 @@ import { DOCUMENT } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TPipe } from '../../core/i18n/t.pipe';
+import { scrollBehavior } from '../../core/services/motion';
 
 @Component({
   selector: 'app-footer',
@@ -17,7 +18,7 @@ export class FooterComponent {
   toTop(): void {
     this.document.defaultView?.scrollTo({
       top: 0,
-      behavior: 'smooth'
+      behavior: scrollBehavior()
     });
   }
 }

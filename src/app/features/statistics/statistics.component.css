@@ -28,3 +28,10 @@
 .sw { display: inline-block; width: 1.1rem; height: .8rem; }
 .sw.wrong { margin-left: .8rem; }
 @media (max-width: 479px) { .st-days .bar-col { width: 35%; } }
+
+.st-courses { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+.st-courses li { padding: .8rem 1rem; border: 2px solid var(--line); border-radius: 8px; }
+.st-courses h3 { margin: 0 0 .5rem; font: 700 var(--fs-base) var(--font-ui); }
+.st-courses dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: .5rem .9rem; margin: 0; }
+.st-courses dt { font: 600 var(--fs-sm) var(--font-ui); color: var(--ink-soft); }
+.st-courses dd { margin: 0; font: 700 1.15rem var(--font-ui); font-variant-numeric: tabular-nums; }
