@@ -98,6 +98,23 @@ What is the time complexity of binary search?
 - Invalid quizzes, including those without a correct answer or with fewer than two options, are displayed as code blocks.
 - Quiz results are not currently persisted. Result persistence is planned as part of the spaced-repetition feature.
 
+## Flashcards
+
+A chapter can carry its own flashcards, besides the cards made from its quiz questions:
+
+````markdown
+```flashcard
+What does Big O notation describe?
+---
+How the cost of an algorithm grows with the size of its input.
+```
+````
+
+- The line `---` separates the front from the back; both sides accept Markdown and must not be empty.
+- In the chapter the card shows the question with a collapsed answer ("Show answer").
+- In the flashcard decks the card appears once the learner has taken the quiz of the chapter or marked it as done.
+- A block without the separator or with an empty side is displayed as a code block.
+
 ## Content and Security Considerations
 
 - Markdown HTML is sanitized using DOMPurify. Scripts and event handlers are removed. Do not attempt to bypass this protection.

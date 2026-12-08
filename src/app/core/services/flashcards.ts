@@ -1,3 +1,4 @@
+import { parseFlashcard } from './flashcard-markdown';
 import { parseQuiz } from './quiz-markdown';
 
 /** Self-rating after seeing the answer: 0 missed it, 1 almost, 2 knew it. */
@@ -26,6 +27,9 @@ export interface CardRating {
   times: number;
 }
 
+/** Cards written as flashcard blocks use indexes from here up, so they never collide with quiz questions of the same chapter. */
+export const FLASHCARD_BLOCK_OFFSET = 1000;
+
 export const cardId = (courseId: string, chapterId: string, index: number) => `${courseId}:${chapterId}:${index}`;
 
 /**
@@ -39,6 +43,14 @@ export function cardFromQuiz(source: string, courseId: string, chapterId: string
   if (!answers.length) return null;
   const back = answers.join('\n') + (quiz.explanation ? `\n\n> ${quiz.explanation}` : '');
   return { id: cardId(courseId, chapterId, index), courseId, chapterId, index, front: quiz.question, back };
+}
+
+/** Turns a flashcard block into a card. Returns null when the block is not valid (a card without an answer is never offered). */
+export function cardFromFlashcard(source: string, courseId: string, chapterId: string, position: number): Card | null {
+  const card = parseFlashcard(source);
+  if (!card) return null;
+  const index = FLASHCARD_BLOCK_OFFSET + position;
+  return { id: cardId(courseId, chapterId, index), courseId, chapterId, index, front: card.front, back: card.back };
 }
 
 /**

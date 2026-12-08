@@ -92,3 +92,9 @@ Why do we usually quote the worst case of an algorithm?
 - [ ] It ignores the size of the input
 > The worst case gives an upper bound that holds for every input of that size.
 ```
+
+```flashcard
+What does Big O notation describe?
+---
+How the cost of an algorithm grows with the size of its input, ignoring constant factors.
+```
