@@ -179,3 +179,15 @@ In PostgreSQL you often filter and join on `orders.customer_id`, which is a fore
 - [x] Create an index on it yourself
 > PostgreSQL does not index foreign keys automatically. UNIQUE would be wrong here, since a customer has many orders.
 ```
+
+```flashcard
+What does an index change for a lookup?
+---
+An index is a sorted structure: it turns a full scan, O(n), into a search, O(log n).
+```
+
+```flashcard
+Which queries can use a composite index on `(a, b)`, and what is the price of an index?
+---
+Only those that filter on the leftmost prefix: `a`, or `a` and `b`. Equality columns come first, the range column last. Every index slows down writes.
+```

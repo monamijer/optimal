@@ -113,3 +113,15 @@ Quel mécanisme de TCP empêche un émetteur rapide de submerger un récepteur l
 - [ ] La poignée de main en trois temps
 > Le récepteur annonce ce qu'il peut accepter ; le contrôle de congestion réagit aux pertes du réseau, pas à la capacité du récepteur.
 ```
+
+```flashcard
+Qu'est-ce qui identifie une connexion TCP ?
+---
+Le quadruplet (IP source, port source, IP destination, port destination).
+```
+
+```flashcard
+Quand choisir TCP, et quand UDP ?
+---
+TCP quand l'exactitude compte : il est fiable et ordonné (poignée de main, acquittements, contrôle de flux et de congestion). UDP quand la rapidité compte : il est sans connexion et non fiable, mais rapide.
+```

@@ -114,3 +114,15 @@ You must search for a value only once in an unsorted array of 1,000,000 elements
 - [ ] Copy the array first
 > Linear search costs O(n); sorting costs O(n log n), which is more than a single scan.
 ```
+
+```flashcard
+When can you use binary search, and what does it cost?
+---
+When the data is sorted and stored in an array. It costs O(log n): each comparison discards half of the remaining elements.
+```
+
+```flashcard
+When does sorting first, in order to search faster, pay off?
+---
+Only if you search several times: the cost of sorting is paid once and shared by all the searches.
+```

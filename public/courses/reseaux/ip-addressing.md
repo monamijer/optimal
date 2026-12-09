@@ -140,3 +140,15 @@ A laptop shows the address 169.254.12.7. What most likely happened?
 - [ ] It is the loopback address of the laptop
 > 169.254.0.0/16 is assigned automatically when DHCP fails; the loopback address is 127.0.0.1.
 ```
+
+```flashcard
+How many usable host addresses does a `/n` IPv4 subnet have?
+---
+2^(32−n) − 2: the network and broadcast addresses are excluded. For a `/26`: 2⁶ − 2 = 62.
+```
+
+```flashcard
+Which ranges are private IPv4 addresses, and how do those hosts reach the Internet?
+---
+10/8, 172.16/12 and 192.168/16. NAT lets many hosts share one public address.
+```

@@ -139,3 +139,15 @@ Both an array and a linked list can be traversed in O(n). Why is the array often
 - [ ] It never needs to be freed
 > Contiguous memory is read efficiently by the cache, while scattered nodes cause more slow memory accesses.
 ```
+
+```flashcard
+What does a node of a singly linked list hold, and what must you keep to reach the list?
+---
+A value and a pointer to the next node. You keep the head.
+```
+
+```flashcard
+Why is searching a linked list O(n) while inserting at the head is O(1)?
+---
+Nodes are not contiguous: to find a value you follow the pointers from the head one by one. Inserting at the head only changes a few pointers.
+```

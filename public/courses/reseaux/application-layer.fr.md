@@ -128,3 +128,15 @@ HTTP est sans état. Comment un site web se souvient-il que vous êtes connecté
 - [ ] Le DNS stocke la session de chaque utilisateur
 > Chaque requête est indépendante, donc le serveur demande au navigateur de renvoyer un cookie qui identifie la session.
 ```
+
+```flashcard
+Pourquoi certains utilisateurs atteignent-ils encore l'ancien serveur pendant quelques heures après un changement DNS ?
+---
+Les résolveurs gardent les réponses DNS en cache jusqu'à l'expiration de leur TTL.
+```
+
+```flashcard
+Qu'ajoute HTTPS à HTTP ?
+---
+TLS : le chiffrement, l'intégrité et l'authentification du serveur grâce aux certificats.
+```

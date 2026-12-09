@@ -179,3 +179,15 @@ Dans PostgreSQL, vous filtrez et joignez souvent sur `orders.customer_id`, une c
 - [x] Créer vous-même un index dessus
 > PostgreSQL n'indexe pas automatiquement les clés étrangères. UNIQUE serait faux ici, car un client a plusieurs commandes.
 ```
+
+```flashcard
+Qu'est-ce qu'un index change pour une recherche ?
+---
+Un index est une structure triée : il transforme un parcours complet, en O(n), en une recherche en O(log n).
+```
+
+```flashcard
+Quelles requêtes peuvent utiliser un index composite sur `(a, b)`, et quel est le prix d'un index ?
+---
+Seulement celles qui filtrent sur le préfixe le plus à gauche : `a`, ou `a` et `b`. Les colonnes d'égalité d'abord, la colonne de plage en dernier. Chaque index ralentit les écritures.
+```

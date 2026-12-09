@@ -140,3 +140,15 @@ Un ordinateur portable affiche l'adresse 169.254.12.7. Que s'est-il très probab
 - [ ] C'est l'adresse de bouclage de l'ordinateur
 > 169.254.0.0/16 est attribuée automatiquement quand le DHCP échoue ; l'adresse de bouclage est 127.0.0.1.
 ```
+
+```flashcard
+Combien d'adresses d'hôtes utilisables un sous-réseau IPv4 `/n` contient-il ?
+---
+2^(32−n) − 2 : l'adresse de réseau et l'adresse de diffusion sont exclues. Pour un `/26` : 2⁶ − 2 = 62.
+```
+
+```flashcard
+Quelles plages sont des adresses IPv4 privées, et comment ces hôtes atteignent-ils Internet ?
+---
+10/8, 172.16/12 et 192.168/16. Le NAT permet à de nombreux hôtes de partager une seule adresse publique.
+```

@@ -258,3 +258,15 @@ Quelle est la principale différence entre un IDS et un IPS ?
 - [ ] Un IPS n'utilise que des signatures et un IDS que le comportement
 > Les deux peuvent utiliser une détection par signatures ou comportementale. L'IPS est placé dans le flux et peut agir sur ce qu'il détecte.
 ```
+
+```flashcard
+Qu'est-ce que la défense en profondeur ?
+---
+Plusieurs couches de protection, dont aucune n'est supposée parfaite.
+```
+
+```flashcard
+Que fait un pare-feu en « refus par défaut » ?
+---
+Il rejette tout paquet qu'aucune règle n'accepte explicitement : on n'ouvre que les ports nécessaires.
+```

@@ -126,3 +126,15 @@ Why does a dynamic array double its capacity instead of growing by one cell at a
 - [ ] To keep the array sorted
 > Doubling makes expensive copies rare, so the average cost of an append stays constant.
 ```
+
+```flashcard
+Why is reading `a[i]` O(1) while inserting in the middle of an array is O(n)?
+---
+The index gives the address directly (start + i × element size). Inserting in the middle shifts every later element by one place.
+```
+
+```flashcard
+How does a dynamic array keep appends cheap?
+---
+It doubles its capacity when it is full. The copy happens rarely, so each append costs O(1) on average (amortized).
+```

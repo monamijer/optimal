@@ -225,3 +225,15 @@ Dans un INNER JOIN entre `customers` et `orders`, que devient Farid, qui n'a auc
 - [ ] Il apparaît avec un nombre de commandes égal à 0
 > Une jointure interne ne garde que les paires de lignes qui correspondent. Sans commande, il n'y a pas de paire pour Farid.
 ```
+
+```flashcard
+Comment liste-t-on les lignes d'une table qui n'ont aucune correspondance dans une autre ?
+---
+On utilise un `LEFT JOIN` et on garde les lignes où la clé de la table de droite `IS NULL`.
+```
+
+```flashcard
+Après un `LEFT JOIN`, pourquoi compter `count(o.id)` plutôt que `count(*)` ?
+---
+`count(*)` compte aussi les lignes sans correspondance (remplies de NULL) et donnerait 1 au lieu de 0. `count(o.id)` ignore les NULL.
+```

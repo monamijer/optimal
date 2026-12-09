@@ -142,3 +142,15 @@ Quelle colonne est la meilleure clé primaire de la table `customers` ?
 - [ ] Faux
 > Une comparaison avec NULL donne inconnu. Pour tester une valeur manquante, on utilise `IS NULL`.
 ```
+
+```flashcard
+Quelle est la différence entre une clé primaire et une clé étrangère ?
+---
+Une clé primaire identifie une ligne de sa propre table. Une clé étrangère pointe vers une ligne d'une autre table, et la base de données le fait respecter.
+```
+
+```flashcard
+Comment teste-t-on une valeur manquante en SQL ?
+---
+`NULL` signifie « inconnu » : on utilise `IS NULL` (ou `IS NOT NULL`). Une comparaison avec `= NULL` n'est jamais vraie.
+```

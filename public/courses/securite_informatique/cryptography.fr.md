@@ -216,3 +216,15 @@ Qu'apporte le mode AES-GCM qu'un mode de chiffrement simple n'apporte pas ?
 - [ ] Une protection contre les ordinateurs quantiques
 > GCM ajoute une étiquette d'authentification : toute modification du texte chiffré est détectée au déchiffrement.
 ```
+
+```flashcard
+Comment faut-il stocker les mots de passe ?
+---
+Sous forme de condensats lents et salés (Argon2id, bcrypt), jamais avec MD5 ou SHA-1, et jamais chiffrés de façon réversible.
+```
+
+```flashcard
+Pourquoi TLS combine-t-il chiffrement symétrique et asymétrique ?
+---
+Le chiffrement asymétrique résout l'échange de clés ; le chiffrement symétrique (comme AES) est rapide, il protège donc les données elles-mêmes.
+```

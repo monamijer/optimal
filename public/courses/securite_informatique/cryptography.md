@@ -215,3 +215,15 @@ What does the AES-GCM mode provide that a plain encryption mode does not?
 - [ ] Protection against quantum computers
 > GCM adds an authentication tag, so any tampering with the ciphertext is detected when decrypting.
 ```
+
+```flashcard
+How should passwords be stored?
+---
+As slow, salted hashes (Argon2id, bcrypt), never with MD5 or SHA-1, and never encrypted in a way that can be reversed.
+```
+
+```flashcard
+Why does TLS combine symmetric and asymmetric encryption?
+---
+Asymmetric encryption solves the key exchange; symmetric encryption (such as AES) is fast, so it protects the data itself.
+```

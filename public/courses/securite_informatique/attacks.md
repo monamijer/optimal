@@ -223,3 +223,15 @@ Which cookie attribute prevents JavaScript from reading a session cookie, limiti
 - [ ] `Path=/`
 > `HttpOnly` hides the cookie from scripts, so an injected script cannot send it to an attacker. `Secure` only restricts it to HTTPS.
 ```
+
+```flashcard
+What is the most effective defense against SQL injection?
+---
+Prepared statements with bound parameters: they keep data and code apart.
+```
+
+```flashcard
+Which measures protect against cross-site scripting (XSS)?
+---
+Treat user input as text, never as HTML; add a Content Security Policy; set cookies as `HttpOnly`.
+```

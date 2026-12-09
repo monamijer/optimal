@@ -225,3 +225,15 @@ In an INNER JOIN between `customers` and `orders`, what happens to Farid, who ha
 - [ ] He appears with an orders count of 0
 > An inner join keeps only the pairs of rows that match. Without an order, there is no pair for Farid.
 ```
+
+```flashcard
+How do you list the rows of one table that have no match in another?
+---
+Use a `LEFT JOIN` and keep the rows where the right table's key `IS NULL`.
+```
+
+```flashcard
+After a `LEFT JOIN`, why count `count(o.id)` rather than `count(*)`?
+---
+`count(*)` also counts the rows without a match (they hold NULLs), so it would give 1 instead of 0. `count(o.id)` ignores NULLs.
+```

@@ -114,3 +114,15 @@ Vous devez chercher une valeur une seule fois dans un tableau non trié de 1 00
 - [ ] Copier d'abord le tableau
 > La recherche linéaire coûte O(n) ; le tri coûte O(n log n), soit plus qu'un seul parcours.
 ```
+
+```flashcard
+Quand peut-on utiliser la recherche dichotomique, et combien coûte-t-elle ?
+---
+Quand les données sont triées et stockées dans un tableau. Elle coûte O(log n) : chaque comparaison écarte la moitié des éléments restants.
+```
+
+```flashcard
+Quand trier d'abord, pour chercher plus vite, est-il rentable ?
+---
+Seulement si l'on cherche plusieurs fois : le coût du tri est payé une fois et partagé entre toutes les recherches.
+```

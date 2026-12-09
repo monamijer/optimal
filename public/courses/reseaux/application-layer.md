@@ -128,3 +128,15 @@ HTTP is stateless. How does a website remember that you are logged in?
 - [ ] DNS stores the session of each user
 > Each request is independent, so the server asks the browser to send back a cookie that identifies the session.
 ```
+
+```flashcard
+Why can some users still reach the old server for a few hours after a DNS change?
+---
+Resolvers cache DNS answers until their TTL expires.
+```
+
+```flashcard
+What does HTTPS add to HTTP?
+---
+TLS: encryption, integrity and server authentication through certificates.
+```
