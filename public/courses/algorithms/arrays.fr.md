@@ -126,3 +126,15 @@ Pourquoi un tableau dynamique double-t-il sa capacité au lieu de grandir d'une 
 - [ ] Pour garder le tableau trié
 > Doubler rend les copies coûteuses rares, donc le coût moyen d'un ajout reste constant.
 ```
+
+```flashcard
+Pourquoi lire `a[i]` est-il en O(1) alors qu'insérer au milieu d'un tableau est en O(n) ?
+---
+L'indice donne directement l'adresse (début + i × taille d'un élément). Insérer au milieu oblige à décaler tous les éléments suivants d'une place.
+```
+
+```flashcard
+Quelle est la plage d'indices valide d'un tableau de `n` éléments, et que se passe-t-il en dehors ?
+---
+De `0` à `n-1`. En dehors, le comportement est indéfini, et le C ne le vérifie pas à votre place.
+```

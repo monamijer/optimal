@@ -5,6 +5,7 @@ import { marked } from "marked";
 import DOMPurify from "dompurify"
 import { renderQuiz } from "./quiz-markdown";
 import { renderFlashcard } from "./flashcard-markdown";
+import { renderExplain } from "./explain-markdown";
 import { ParsedExercise, parseExercise, renderExercise } from './exercise-markdown';
 
 @Injectable({
@@ -15,6 +16,7 @@ export class MarkdownService {
   /** Position of the next quiz block while a chapter is being rendered. */
   private quizIndex = 0;
   private exerciseIndex = 0;
+  private explainIndex = 0;
 
   constructor(){
     marked.setOptions({
@@ -36,6 +38,7 @@ export class MarkdownService {
     renderer.code = (code) =>
       (code.lang === 'quiz' ? renderQuiz(code.text, k => this.i18n.t(k), this.quizIndex++) : null) ??
       (code.lang === 'flashcard' ? renderFlashcard(code.text, k => this.i18n.t(k)) : null) ??
+      (code.lang === 'explain' ? renderExplain(code.text, k => this.i18n.t(k), this.explainIndex++) : null) ??
       (code.lang === 'exercise' ? renderExercise(code.text, k => this.i18n.t(k), this.exerciseIndex++) : null) ??
       // Long lines scroll sideways: the block must be reachable with the keyboard. A copy button sits above each block.
       this.codeBlock(defaultCode(code).replace(/^<pre/, '<pre tabindex="0"'));
@@ -48,6 +51,7 @@ export class MarkdownService {
     parse(content: string, quizBase = 0, exerciseBase = 0): string{
       this.quizIndex = quizBase;
       this.exerciseIndex = exerciseBase;
+      this.explainIndex = 0;
       const raw = marked.parse(content) as string;
       return DOMPurify.sanitize(raw, {
         ADD_ATTR: ['id']

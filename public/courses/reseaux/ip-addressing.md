@@ -140,3 +140,15 @@ A laptop shows the address 169.254.12.7. What most likely happened?
 - [ ] It is the loopback address of the laptop
 > 169.254.0.0/16 is assigned automatically when DHCP fails; the loopback address is 127.0.0.1.
 ```
+
+```flashcard
+What does the prefix `/n` of an IPv4 address tell you?
+---
+The number of bits that identify the network. The remaining 32 − n bits identify the host.
+```
+
+```flashcard
+What do DHCP and the default gateway each do?
+---
+DHCP configures hosts automatically. The default gateway is the way out of the subnet.
+```

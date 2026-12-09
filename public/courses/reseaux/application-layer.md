@@ -128,3 +128,15 @@ HTTP is stateless. How does a website remember that you are logged in?
 - [ ] DNS stores the session of each user
 > Each request is independent, so the server asks the browser to send back a cookie that identifies the session.
 ```
+
+```flashcard
+In HTTP, what do the methods tell, and what do the status codes tell?
+---
+Methods say what to do (for example `GET`, `POST`). Status codes say what happened (for example 200, 404).
+```
+
+```flashcard
+What does HTTPS add to HTTP?
+---
+TLS: encryption, integrity and server authentication through certificates.
+```

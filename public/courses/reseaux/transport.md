@@ -113,3 +113,15 @@ Which TCP mechanism stops a fast sender from overwhelming a slow receiver?
 - [ ] The three-way handshake
 > The receiver announces how much it can accept; congestion control reacts to losses in the network, not to the receiver's capacity.
 ```
+
+```flashcard
+What does a port identify?
+---
+A program (a service) on a host. Together with the IP addresses it gives the connection.
+```
+
+```flashcard
+When do you choose TCP, and when UDP?
+---
+TCP when correctness matters: it is reliable and ordered (handshake, acknowledgments, flow and congestion control). UDP when timeliness matters: it is connectionless and unreliable, but fast.
+```

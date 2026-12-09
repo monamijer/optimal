@@ -258,3 +258,15 @@ What is the main difference between an IDS and an IPS?
 - [ ] An IPS only uses signatures and an IDS only uses behavior
 > Both can use signature-based or behavior-based detection. The IPS sits in the path and can act on what it detects.
 ```
+
+```flashcard
+What is defense in depth?
+---
+Several layers of protection, none of them assumed to be perfect.
+```
+
+```flashcard
+Which two things should you review regularly on a system?
+---
+The logs and the listening ports.
+```

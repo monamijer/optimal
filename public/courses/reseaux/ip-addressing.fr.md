@@ -140,3 +140,15 @@ Un ordinateur portable affiche l'adresse 169.254.12.7. Que s'est-il très probab
 - [ ] C'est l'adresse de bouclage de l'ordinateur
 > 169.254.0.0/16 est attribuée automatiquement quand le DHCP échoue ; l'adresse de bouclage est 127.0.0.1.
 ```
+
+```flashcard
+Que vous indique le préfixe `/n` d'une adresse IPv4 ?
+---
+Le nombre de bits qui identifient le réseau. Les 32 − n bits restants identifient l'hôte.
+```
+
+```flashcard
+À quoi servent respectivement DHCP et la passerelle par défaut ?
+---
+DHCP configure automatiquement les hôtes. La passerelle par défaut est la sortie du sous-réseau.
+```
