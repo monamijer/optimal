@@ -2,6 +2,15 @@
 
 Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow [Semantic Versioning](https://semver.org/); 0.x means the platform is not feature-complete yet.
 
+## [0.3.0] - 2026-12-09
+
+### Learning
+- "Explain in your own words" blocks: write an explanation first, then compare it with a model answer and judge it yourself. Saved in your browser and included in backups; it does not affect quizzes, statistics or chapter access.
+- Flashcards for 18 more chapters across all five courses (English and French), written from each chapter's key takeaways.
+
+### Quality
+- End-to-end tests in a real browser (pages, accessibility with axe, quiz, highlights, backup round trip), run in CI as a separate `e2e` job.
+
 ## [0.2.0] - 2026-12-08
 
 ### Learning
