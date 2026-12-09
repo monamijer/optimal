@@ -130,9 +130,9 @@ HTTP est sans état. Comment un site web se souvient-il que vous êtes connecté
 ```
 
 ```flashcard
-Pourquoi certains utilisateurs atteignent-ils encore l'ancien serveur pendant quelques heures après un changement DNS ?
+En HTTP, que disent les méthodes, et que disent les codes d'état ?
 ---
-Les résolveurs gardent les réponses DNS en cache jusqu'à l'expiration de leur TTL.
+Les méthodes disent quoi faire (par exemple `GET`, `POST`). Les codes d'état disent ce qui s'est passé (par exemple 200, 404).
 ```
 
 ```flashcard

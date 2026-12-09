@@ -115,9 +115,9 @@ Quel mécanisme de TCP empêche un émetteur rapide de submerger un récepteur l
 ```
 
 ```flashcard
-Qu'est-ce qui identifie une connexion TCP ?
+Qu'identifie un port ?
 ---
-Le quadruplet (IP source, port source, IP destination, port destination).
+Un programme (un service) sur un hôte. Avec les adresses IP, il définit la connexion.
 ```
 
 ```flashcard

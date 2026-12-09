@@ -227,13 +227,13 @@ Dans un INNER JOIN entre `customers` et `orders`, que devient Farid, qui n'a auc
 ```
 
 ```flashcard
-Comment liste-t-on les lignes d'une table qui n'ont aucune correspondance dans une autre ?
+Que fait `JOIN ... ON`, et qu'ajoute `LEFT JOIN` ?
 ---
-On utilise un `LEFT JOIN` et on garde les lignes où la clé de la table de droite `IS NULL`.
+`JOIN ... ON` combine les lignes de deux tables qui correspondent sur une clé. `LEFT JOIN` garde aussi les lignes de la table de gauche sans correspondance.
 ```
 
 ```flashcard
-Après un `LEFT JOIN`, pourquoi compter `count(o.id)` plutôt que `count(*)` ?
+Après une jointure, que faut-il vérifier avant d'agréger ?
 ---
-`count(*)` compte aussi les lignes sans correspondance (remplies de NULL) et donnerait 1 au lieu de 0. `count(o.id)` ignore les NULL.
+Une jointure multiplie les lignes : vérifiez ce que représente une ligne du résultat, sinon les comptes et les sommes seront trop élevés.
 ```

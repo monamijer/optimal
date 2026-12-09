@@ -150,7 +150,7 @@ Une clé primaire identifie une ligne de sa propre table. Une clé étrangère p
 ```
 
 ```flashcard
-Comment teste-t-on une valeur manquante en SQL ?
+L'ordre des lignes d'une table a-t-il un sens ?
 ---
-`NULL` signifie « inconnu » : on utilise `IS NULL` (ou `IS NOT NULL`). Une comparaison avec `= NULL` n'est jamais vraie.
+Non : une table est un ensemble non ordonné de lignes. Utilisez `ORDER BY` quand l'ordre compte.
 ```

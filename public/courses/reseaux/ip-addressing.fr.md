@@ -142,13 +142,13 @@ Un ordinateur portable affiche l'adresse 169.254.12.7. Que s'est-il très probab
 ```
 
 ```flashcard
-Combien d'adresses d'hôtes utilisables un sous-réseau IPv4 `/n` contient-il ?
+Que vous indique le préfixe `/n` d'une adresse IPv4 ?
 ---
-2^(32−n) − 2 : l'adresse de réseau et l'adresse de diffusion sont exclues. Pour un `/26` : 2⁶ − 2 = 62.
+Le nombre de bits qui identifient le réseau. Les 32 − n bits restants identifient l'hôte.
 ```
 
 ```flashcard
-Quelles plages sont des adresses IPv4 privées, et comment ces hôtes atteignent-ils Internet ?
+À quoi servent respectivement DHCP et la passerelle par défaut ?
 ---
-10/8, 172.16/12 et 192.168/16. Le NAT permet à de nombreux hôtes de partager une seule adresse publique.
+DHCP configure automatiquement les hôtes. La passerelle par défaut est la sortie du sous-réseau.
 ```

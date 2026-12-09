@@ -134,7 +134,7 @@ The index gives the address directly (start + i × element size). Inserting in t
 ```
 
 ```flashcard
-How does a dynamic array keep appends cheap?
+What is the valid index range of an array of `n` elements, and what happens outside it?
 ---
-It doubles its capacity when it is full. The copy happens rarely, so each append costs O(1) on average (amortized).
+From `0` to `n-1`. Outside that range the behavior is undefined, and C does not check it for you.
 ```

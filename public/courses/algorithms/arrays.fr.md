@@ -134,7 +134,7 @@ L'indice donne directement l'adresse (début + i × taille d'un élément). Ins�
 ```
 
 ```flashcard
-Comment un tableau dynamique garde-t-il des ajouts peu coûteux ?
+Quelle est la plage d'indices valide d'un tableau de `n` éléments, et que se passe-t-il en dehors ?
 ---
-Il double sa capacité quand il est plein. La copie est rare, donc chaque ajout coûte O(1) en moyenne (coût amorti).
+De `0` à `n-1`. En dehors, le comportement est indéfini, et le C ne le vérifie pas à votre place.
 ```

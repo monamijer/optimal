@@ -266,7 +266,7 @@ Several layers of protection, none of them assumed to be perfect.
 ```
 
 ```flashcard
-What does a default-deny firewall do?
+Which two things should you review regularly on a system?
 ---
-It drops every packet unless a rule explicitly accepts it, so you open only the ports you need.
+The logs and the listening ports.
 ```

@@ -225,9 +225,9 @@ Quel attribut de cookie empêche JavaScript de lire un cookie de session, limita
 ```
 
 ```flashcard
-Quelle est la défense la plus efficace contre l'injection SQL ?
+Quelles deux habitudes réduisent les attaques qui visent les personnes ?
 ---
-Les requêtes préparées avec des paramètres liés : elles séparent les données du code.
+Vérifier les identités, et activer l'authentification multifacteur (MFA).
 ```
 
 ```flashcard

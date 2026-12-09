@@ -187,7 +187,7 @@ An index is a sorted structure: it turns a full scan, O(n), into a search, O(log
 ```
 
 ```flashcard
-Which queries can use a composite index on `(a, b)`, and what is the price of an index?
+How do you find out whether the database uses an index for a query?
 ---
-Only those that filter on the leftmost prefix: `a`, or `a` and `b`. Equality columns come first, the range column last. Every index slows down writes.
+Read the plan with `EXPLAIN` (`EXPLAIN ANALYZE` in PostgreSQL) instead of guessing.
 ```

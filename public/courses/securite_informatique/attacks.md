@@ -225,9 +225,9 @@ Which cookie attribute prevents JavaScript from reading a session cookie, limiti
 ```
 
 ```flashcard
-What is the most effective defense against SQL injection?
+Which two habits reduce attacks that target people?
 ---
-Prepared statements with bound parameters: they keep data and code apart.
+Verify identities, and enable multi-factor authentication (MFA).
 ```
 
 ```flashcard

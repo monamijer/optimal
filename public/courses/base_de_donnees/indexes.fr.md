@@ -187,7 +187,7 @@ Un index est une structure triée : il transforme un parcours complet, en O(n), 
 ```
 
 ```flashcard
-Quelles requêtes peuvent utiliser un index composite sur `(a, b)`, et quel est le prix d'un index ?
+Comment savoir si la base de données utilise un index pour une requête ?
 ---
-Seulement celles qui filtrent sur le préfixe le plus à gauche : `a`, ou `a` et `b`. Les colonnes d'égalité d'abord, la colonne de plage en dernier. Chaque index ralentit les écritures.
+Lisez le plan avec `EXPLAIN` (`EXPLAIN ANALYZE` dans PostgreSQL) au lieu de deviner.
 ```

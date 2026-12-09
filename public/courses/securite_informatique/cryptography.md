@@ -217,9 +217,9 @@ What does the AES-GCM mode provide that a plain encryption mode does not?
 ```
 
 ```flashcard
-How should passwords be stored?
+Which algorithms should you avoid, and which kind of mode should you prefer?
 ---
-As slow, salted hashes (Argon2id, bcrypt), never with MD5 or SHA-1, and never encrypted in a way that can be reversed.
+Avoid DES, 3DES, RC4 and RSA-1024. Prefer authenticated modes such as AES-GCM.
 ```
 
 ```flashcard

@@ -142,13 +142,13 @@ A laptop shows the address 169.254.12.7. What most likely happened?
 ```
 
 ```flashcard
-How many usable host addresses does a `/n` IPv4 subnet have?
+What does the prefix `/n` of an IPv4 address tell you?
 ---
-2^(32−n) − 2: the network and broadcast addresses are excluded. For a `/26`: 2⁶ − 2 = 62.
+The number of bits that identify the network. The remaining 32 − n bits identify the host.
 ```
 
 ```flashcard
-Which ranges are private IPv4 addresses, and how do those hosts reach the Internet?
+What do DHCP and the default gateway each do?
 ---
-10/8, 172.16/12 and 192.168/16. NAT lets many hosts share one public address.
+DHCP configures hosts automatically. The default gateway is the way out of the subnet.
 ```

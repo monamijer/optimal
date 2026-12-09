@@ -150,7 +150,7 @@ A primary key identifies a row of its own table. A foreign key points to a row o
 ```
 
 ```flashcard
-How do you test for a missing value in SQL?
+Does the order of the rows of a table mean anything?
 ---
-`NULL` means unknown, so use `IS NULL` (or `IS NOT NULL`). A comparison with `= NULL` is never true.
+No: a table is an unordered set of rows. Use `ORDER BY` when the order matters.
 ```

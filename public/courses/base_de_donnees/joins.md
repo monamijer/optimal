@@ -227,13 +227,13 @@ In an INNER JOIN between `customers` and `orders`, what happens to Farid, who ha
 ```
 
 ```flashcard
-How do you list the rows of one table that have no match in another?
+What does `JOIN ... ON` do, and what does `LEFT JOIN` add?
 ---
-Use a `LEFT JOIN` and keep the rows where the right table's key `IS NULL`.
+`JOIN ... ON` combines the rows of two tables that match on a key. `LEFT JOIN` also keeps the rows of the left table that have no match.
 ```
 
 ```flashcard
-After a `LEFT JOIN`, why count `count(o.id)` rather than `count(*)`?
+After a join, what should you check before you aggregate?
 ---
-`count(*)` also counts the rows without a match (they hold NULLs), so it would give 1 instead of 0. `count(o.id)` ignores NULLs.
+A join multiplies rows: check what one result row means, otherwise counts and sums come out too high.
 ```

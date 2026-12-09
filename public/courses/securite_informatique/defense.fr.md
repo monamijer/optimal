@@ -266,7 +266,7 @@ Plusieurs couches de protection, dont aucune n'est supposée parfaite.
 ```
 
 ```flashcard
-Que fait un pare-feu en « refus par défaut » ?
+Quelles deux choses faut-il examiner régulièrement sur un système ?
 ---
-Il rejette tout paquet qu'aucune règle n'accepte explicitement : on n'ouvre que les ports nécessaires.
+Les journaux et les ports en écoute.
 ```

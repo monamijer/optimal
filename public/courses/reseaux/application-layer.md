@@ -130,9 +130,9 @@ HTTP is stateless. How does a website remember that you are logged in?
 ```
 
 ```flashcard
-Why can some users still reach the old server for a few hours after a DNS change?
+In HTTP, what do the methods tell, and what do the status codes tell?
 ---
-Resolvers cache DNS answers until their TTL expires.
+Methods say what to do (for example `GET`, `POST`). Status codes say what happened (for example 200, 404).
 ```
 
 ```flashcard

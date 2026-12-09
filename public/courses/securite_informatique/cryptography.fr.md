@@ -218,9 +218,9 @@ Qu'apporte le mode AES-GCM qu'un mode de chiffrement simple n'apporte pas ?
 ```
 
 ```flashcard
-Comment faut-il stocker les mots de passe ?
+Quels algorithmes faut-il éviter, et quel type de mode faut-il préférer ?
 ---
-Sous forme de condensats lents et salés (Argon2id, bcrypt), jamais avec MD5 ou SHA-1, et jamais chiffrés de façon réversible.
+Évitez DES, 3DES, RC4 et RSA-1024. Préférez les modes authentifiés comme AES-GCM.
 ```
 
 ```flashcard

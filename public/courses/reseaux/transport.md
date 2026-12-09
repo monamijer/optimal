@@ -115,9 +115,9 @@ Which TCP mechanism stops a fast sender from overwhelming a slow receiver?
 ```
 
 ```flashcard
-What identifies a TCP connection?
+What does a port identify?
 ---
-The tuple (source IP, source port, destination IP, destination port).
+A program (a service) on a host. Together with the IP addresses it gives the connection.
 ```
 
 ```flashcard
