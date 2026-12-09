@@ -115,6 +115,24 @@ How the cost of an algorithm grows with the size of its input.
 - In the flashcard decks the card appears once the learner has taken the quiz of the chapter or marked it as done.
 - A block without the separator or with an empty side is displayed as a code block.
 
+## Explain in your own words
+
+A chapter can ask the learner to explain an idea before seeing the answer:
+
+````markdown
+```explain
+In your own words: why is a binary search faster than a linear search?
+---
+Each step halves the remaining range, so ten times more data adds only a few steps.
+```
+````
+
+- The line `---` separates the prompt from the model answer; both sides accept Markdown and must not be empty.
+- The model answer stays hidden until the learner has written something and pressed "Save and compare".
+- The learner then judges their own explanation (key ideas missing / partly / covers the key ideas). This is a self-assessment: it changes no quiz result, statistic or chapter gate.
+- The text is stored in the learner's browser (collection `explanations`), apart from the course, and is included in backups.
+- A block without the separator or with an empty side is displayed as a code block.
+
 ## Content and Security Considerations
 
 - Markdown HTML is sanitized using DOMPurify. Scripts and event handlers are removed. Do not attempt to bypass this protection.

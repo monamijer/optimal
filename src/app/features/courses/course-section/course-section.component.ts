@@ -3,6 +3,8 @@ import { CourseSection } from '../models/courseSection.model';
 import { MarkdownService } from '../../../core/services/markdown.service';
 import type { ParsedExercise } from '../../../core/services/exercise-markdown';
 import { ExerciseProgressService } from '../../../core/services/exercise-progress.service';
+import { ExplanationService } from '../../../core/services/explanation.service';
+import type { ExplainLevel } from '../../../core/services/explain-markdown';
 import { SqlRunnerService } from '../../../core/services/sql-runner.service';
 import { SqlTable, compareResults, isOrdered } from '../../../core/services/sql-compare';
 import { isAcceptedAnswer } from '../../../core/services/exercise-markdown';
@@ -29,6 +31,7 @@ export class CourseSectionComponent {
   private review = inject(QuizReviewService);
   private attempts = inject(QuizAttemptService);
   private exProgress = inject(ExerciseProgressService);
+  private explanations = inject(ExplanationService);
   private runner = inject(SqlRunnerService);
   private highlighter = inject(SyntaxHighlightService);
   private host = inject<ElementRef<HTMLElement>>(ElementRef);
@@ -44,6 +47,12 @@ export class CourseSectionComponent {
       this.html();
       this.exProgress.all();
       setTimeout(() => this.markSolved());
+    });
+    // Put back the learner's own explanations (also after the chapter is rendered again, e.g. after a language change)
+    effect(() => {
+      this.html();
+      this.i18n.lang();
+      void this.explanations.ready.then(() => setTimeout(() => this.restoreExplanations()));
     });
     // Official quiz answers stay on screen after a reload and cannot be changed (chapter pages only).
     effect(() => {
@@ -65,6 +74,48 @@ export class CourseSectionComponent {
       if (answer) this.paintQuiz(form, answer.picked, true);
       else if (form.dataset['locked']) this.resetQuiz(form, false);
     });
+  }
+
+  /** Fills the explanation forms with what the learner already wrote; the model answer stays visible once an explanation exists. */
+  private restoreExplanations(): void {
+    const courseId = this.courseId();
+    if (!courseId) return;
+    const chapterId = this.chapterId() ?? this.section().id;
+    this.host.nativeElement.querySelectorAll<HTMLFormElement>('form.explain').forEach(form => {
+      const saved = this.explanations.get(courseId, chapterId, Number(form.dataset['xi'] ?? 0));
+      if (!saved?.text) return;
+      const input = form.querySelector<HTMLTextAreaElement>('.xp-input');
+      if (input && input.value === '') input.value = saved.text;
+      this.showExplainAfter(form, saved.level);
+    });
+  }
+
+  private showExplainAfter(form: HTMLFormElement, level?: ExplainLevel): void {
+    form.querySelector<HTMLElement>('.xp-after')?.removeAttribute('hidden');
+    form.querySelectorAll<HTMLButtonElement>('.xp-rate').forEach(b =>
+      b.setAttribute('aria-pressed', String(level !== undefined && Number(b.dataset['level']) === level)));
+  }
+
+  /** "Explain in your own words": the model answer appears only after the learner wrote something. */
+  private onExplain(button: HTMLButtonElement, form: HTMLFormElement): void {
+    const courseId = this.courseId();
+    const chapterId = this.chapterId() ?? this.section().id;
+    const index = Number(form.dataset['xi'] ?? 0);
+    const status = form.querySelector<HTMLElement>('.xp-status');
+    if (button.classList.contains('xp-rate')) {
+      const level = Number(button.dataset['level']) as ExplainLevel;
+      if (courseId) this.explanations.rate(courseId, chapterId, index, level);
+      this.showExplainAfter(form, level);
+      return;
+    }
+    const text = form.querySelector<HTMLTextAreaElement>('.xp-input')?.value ?? '';
+    if (!text.trim()) {
+      if (status) status.textContent = this.i18n.t('xp.empty');
+      return;
+    }
+    if (courseId) this.explanations.save(courseId, chapterId, index, text);
+    if (status) status.textContent = this.i18n.t(courseId ? 'xp.saved' : 'xp.shown');
+    this.showExplainAfter(form, courseId ? this.explanations.get(courseId, chapterId, index)?.level : undefined);
   }
 
   private markSolved(): void {
@@ -98,6 +149,12 @@ export class CourseSectionComponent {
     const copyButton = target.closest<HTMLButtonElement>('.code-copy');
     if (copyButton) {
       void this.copyCode(copyButton);
+      return;
+    }
+    const xpButton = target.closest<HTMLButtonElement>('.xp-save, .xp-rate');
+    const xpForm = xpButton?.closest<HTMLFormElement>('form.explain');
+    if (xpButton && xpForm) {
+      this.onExplain(xpButton, xpForm);
       return;
     }
     const exButton = target.closest<HTMLButtonElement>('.ex-check, .ex-run, .ex-hint-btn, .ex-reset, .ex-solution-btn');

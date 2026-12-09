@@ -46,6 +46,20 @@ describe('BackupService', () => {
     expect((backup.data['progress'][0].value as { lastChapter?: string }).lastChapter).toBe('sorting');
   });
 
+  it('keeps explanations (text and self-assessment) through export and parse, and drops invalid ones', async () => {
+    await store.put('explanations', 'algorithms:complexity:0', { courseId: 'algorithms', chapterId: 'complexity', index: 0, text: 'In my words', level: 1, savedAt: '2026-01-03T00:00:00.000Z', extra: 'dropped' });
+    await setup();
+    const { backup } = await service.parse(fileOf(await service.build()));
+    const value = backup.data['explanations'][0].value as Record<string, unknown>;
+    expect(value['text']).toBe('In my words');
+    expect(value['level']).toBe(1);
+    expect(value['extra']).toBeUndefined();
+
+    (backup.data['explanations'][0].value as { level: number }).level = 7;
+    backup.checksum = '';
+    await expectAsync(service.parse(fileOf(backup))).toBeRejectedWithError(BackupError, /bk\.err\.entry/);
+  });
+
   it('rejects a quiz record with an impossible box', async () => {
     const backup = await service.build();
     (backup.data['quizzes'][0].value as { box: number }).box = 9;
