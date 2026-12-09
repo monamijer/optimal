@@ -321,6 +321,26 @@ form.quiz button:hover { background: var(--pen); color: #fff; }
 .course-main .flashcard summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--pen); font: 500 var(--fs-md) var(--font-ui); }
 .course-main .flashcard summary:focus-visible { outline: 3px solid var(--marker); outline-offset: 2px; }
 .course-main .flashcard .fc-back { padding-top: 0.4rem; }
+
+/* "Explain in your own words" block: write first, then compare with the model answer */
+.course-main form.explain { margin: 2rem 0; padding: 1.1rem 1.3rem 1.3rem; max-width: 66ch; background: var(--sheet); border: 1px solid var(--line); border-left: 4px solid var(--pen); border-radius: 12px; }
+.course-main form.explain .xp-prompt > :last-child { margin-bottom: 0.75rem; }
+.course-main form.explain .xp-prompt { font: 500 var(--fs-base)/1.5 var(--font-ui); }
+.course-main form.explain label { display: block; margin: 0 0 0.3rem; font: 600 var(--fs-sm) var(--font-ui); color: var(--ink-soft); }
+.course-main form.explain .xp-input { display: block; width: 100%; box-sizing: border-box; padding: 0.7rem 0.85rem; resize: vertical; background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; font: 400 var(--fs-base)/1.55 var(--font-read); }
+.course-main form.explain .xp-input:focus-visible { outline: 3px solid var(--pen); outline-offset: 2px; }
+.course-main form.explain .xp-actions { margin-top: 0.7rem; }
+.course-main form.explain button { min-height: 44px; padding: 0.45rem 1rem; border-radius: 999px; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); font: 500 var(--fs-md) var(--font-ui); cursor: pointer; }
+.course-main form.explain button:hover { border-color: var(--ink); }
+.course-main form.explain button:focus-visible { outline: 3px solid var(--pen); outline-offset: 2px; }
+.course-main form.explain .xp-status:not(:empty) { margin-top: 0.5rem; font: 500 var(--fs-sm) var(--font-ui); color: var(--ink-soft); }
+.course-main form.explain .xp-after { margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--line); }
+.course-main form.explain .xp-model-title { margin: 0 0 0.4rem; max-width: none; font: 700 var(--fs-md) var(--font-ui); }
+.course-main form.explain .xp-model > :last-child { margin-bottom: 0; }
+.course-main form.explain .xp-rating { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 1rem; }
+.course-main form.explain .xp-rating p { flex-basis: 100%; margin: 0; font: 600 var(--fs-sm) var(--font-ui); color: var(--ink-soft); max-width: none; }
+.course-main form.explain .xp-rate[aria-pressed='true'] { background: var(--pen); color: var(--on-pen); border-color: var(--pen); }
+.course-main form.explain .xp-note { margin: 0.6rem 0 0; font: 400 var(--fs-sm) var(--font-ui); color: var(--ink-soft); max-width: none; }
 form.quiz button:focus-visible, form.quiz input:focus-visible { outline: 3px solid var(--pen); outline-offset: 3px; }
 form.quiz .quiz-feedback { margin-top: 1rem; font: 400 var(--fs-base)/1.55 var(--font-ui); }
 form.quiz .quiz-feedback.ok { font-weight: 500; }

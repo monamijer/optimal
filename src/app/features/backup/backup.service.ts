@@ -5,6 +5,8 @@ import { isValidDailyGoal } from '../../core/services/goal';
 import { effect, inject, Injectable, signal } from '@angular/core';
 import { LEARNING_STORE, LearningRecord } from '../../core/storage/learning-store';
 import { ExerciseProgressService } from '../../core/services/exercise-progress.service';
+import { ExplanationService } from '../../core/services/explanation.service';
+import { EXPLAIN_MAX } from '../../core/services/explain-markdown';
 import { QuizReviewService } from '../../core/services/quiz-review.service';
 import { QuizAttemptService } from '../../core/services/quiz-attempt.service';
 import { ProgressService } from '../../core/services/progress.service';
@@ -43,7 +45,7 @@ interface Meta { lastExportAt?: number; snoozedUntil?: number }
 export class BackupError extends Error {}
 
 /** Collections that are saved in a backup file; anything else in the store is ignored. */
-const BACKUP_COLLECTIONS = ['progress', 'highlights', 'quizzes', 'exercises', 'attempts', 'goals', 'flashcards', 'notes'];
+const BACKUP_COLLECTIONS = ['progress', 'highlights', 'quizzes', 'exercises', 'attempts', 'goals', 'flashcards', 'notes', 'explanations'];
 
 /** Canonical JSON: collections and records in a fixed order, so the checksum is stable. */
 function canonical(data: Record<string, LearningRecord[]>): string {
@@ -91,6 +93,17 @@ function cleanRecord(collection: string, raw: unknown): LearningRecord | null {
     const createdAt = str(value['createdAt'], 40);
     if (courseId === null || !text || !createdAt) return null;
     return { id, updatedAt, value: { id, courseId, text, createdAt } };
+  }
+  if (collection === 'explanations') {
+    const courseId = str(value['courseId'], 120);
+    const chapterId = str(value['chapterId'], 120);
+    const text = str(value['text'], EXPLAIN_MAX);
+    const savedAt = str(value['savedAt'], 40);
+    const { index, level } = value as Record<string, unknown>;
+    const indexOk = typeof index === 'number' && Number.isInteger(index) && index >= 0 && index < 100000;
+    const levelOk = level === undefined || level === 0 || level === 1 || level === 2;
+    if (!courseId || !chapterId || !text || !savedAt || !indexOk || !levelOk) return null;
+    return { id, updatedAt, value: { courseId, chapterId, index, text, savedAt, ...(level !== undefined ? { level } : {}) } };
   }
   if (collection === 'quizzes') {
     const courseId = str(value['courseId'], 120);
@@ -163,6 +176,7 @@ export class BackupService {
   private progress = inject(ProgressService);
   private quizReview = inject(QuizReviewService);
   private exercises = inject(ExerciseProgressService);
+  private explanations = inject(ExplanationService);
   private attempts = inject(QuizAttemptService);
   private flashcards = inject(FlashcardService);
   private goals = inject(GoalService);
@@ -181,12 +195,13 @@ export class BackupService {
       this.progress.all();
       this.notebook.items();
       this.notebook.notes();
+      this.explanations.all();
       void this.refreshStatus();
     });
   }
 
   async build(): Promise<BackupFile> {
-    await Promise.all([this.progress.ready, this.notebook.ready, this.quizReview.ready, this.exercises.ready, this.attempts.ready]);
+    await Promise.all([this.progress.ready, this.notebook.ready, this.quizReview.ready, this.exercises.ready, this.attempts.ready, this.explanations.ready]);
     const data = await this.store.dump();
     for (const name of Object.keys(data)) if (!BACKUP_COLLECTIONS.includes(name)) delete data[name];
     return { format: BACKUP_FORMAT, schemaVersion: SCHEMA_VERSION, exportedAt: new Date().toISOString(), data, checksum: await sha256(canonical(data)) };
@@ -251,7 +266,7 @@ export class BackupService {
 
   /** Merge keeps the most recent version of each entry; replace erases the current data first. */
   async restore(backup: BackupFile, mode: ImportMode): Promise<void> {
-    await Promise.all([this.progress.ready, this.notebook.ready, this.quizReview.ready, this.exercises.ready, this.attempts.ready]);
+    await Promise.all([this.progress.ready, this.notebook.ready, this.quizReview.ready, this.exercises.ready, this.attempts.ready, this.explanations.ready]);
     if (mode === 'replace') await this.store.clear();
     for (const [collection, records] of Object.entries(backup.data)) {
       for (const record of records) {
@@ -262,7 +277,7 @@ export class BackupService {
         await this.store.put(collection, record.id, record.value, record.updatedAt);
       }
     }
-    await Promise.all([this.progress.reload(), this.notebook.reload(), this.quizReview.reload(), this.exercises.reload(), this.attempts.reload(), this.goals.reload(), this.flashcards.reload()]);
+    await Promise.all([this.progress.reload(), this.notebook.reload(), this.quizReview.reload(), this.exercises.reload(), this.attempts.reload(), this.explanations.reload(), this.goals.reload(), this.flashcards.reload()]);
     // What was just restored is, by definition, saved elsewhere
     this.writeMeta({ ...this.readMeta(), lastExportAt: Date.now() });
     this.lastExportAt.set(Date.now());
@@ -293,7 +308,7 @@ export class BackupService {
   }
 
   async refreshStatus(): Promise<void> {
-    await Promise.all([this.progress.ready, this.notebook.ready, this.quizReview.ready, this.exercises.ready, this.attempts.ready]);
+    await Promise.all([this.progress.ready, this.notebook.ready, this.quizReview.ready, this.exercises.ready, this.attempts.ready, this.explanations.ready]);
     const data = await this.store.dump();
     const records = Object.values(data).flat();
     const meta = this.readMeta();

@@ -4,6 +4,7 @@ import { NotebookService } from '../notebook/notebook.service';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { TPipe } from '../../core/i18n/t.pipe';
 import { ExerciseProgressService } from '../../core/services/exercise-progress.service';
+import { ExplanationService } from '../../core/services/explanation.service';
 import { QuizReviewService } from '../../core/services/quiz-review.service';
 import { BackupError, BackupFile, BackupService, BackupSummary, ImportMode } from './backup.service';
 
@@ -20,12 +21,13 @@ export class BackupComponent implements OnInit {
   private notebook = inject(NotebookService);
   private quizReview = inject(QuizReviewService);
   private exProgress = inject(ExerciseProgressService);
+  private explanations = inject(ExplanationService);
 
   courses = computed(() => Object.keys(this.progress.all()).length);
   highlights = this.notebook.count;
   quizzes = computed(() => Object.keys(this.quizReview.all()).length);
   exercises = computed(() => Object.keys(this.exProgress.all()).length);
-  hasData = computed(() => this.courses() > 0 || this.highlights() > 0 || this.notebook.notes().length > 0 || this.quizzes() > 0 || this.exercises() > 0);
+  hasData = computed(() => this.courses() > 0 || this.highlights() > 0 || this.notebook.notes().length > 0 || this.quizzes() > 0 || this.exercises() > 0 || Object.keys(this.explanations.all()).length > 0);
 
   pending = signal<{ backup: BackupFile; summary: BackupSummary } | null>(null);
   mode = signal<ImportMode>('merge');
