@@ -333,3 +333,15 @@ Pourquoi `qsort` prend-il un pointeur de fonction ?
 - [ ] Parce que le C n'a pas de boucles
 > qsort ne sait rien de vos données ; votre fonction dit quel élément passe en premier.
 ```
+
+```flashcard
+Que font `&` et `*` avec les pointeurs ?
+---
+`&` prend l'adresse d'une variable. `*` suit un pointeur jusqu'à la valeur pointée.
+```
+
+```flashcard
+Que signifie `a[i]`, et de combien `a + 1` avance-t-il ?
+---
+`a[i]` est `*(a + i)`. Ajouter à un pointeur avance d'éléments entiers, pas d'octets.
+```

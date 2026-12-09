@@ -458,3 +458,15 @@ What is the purpose of the tag in a "tagged union"?
 - [ ] It aligns the fields
 > The members share memory, so the program must remember which one it stored.
 ```
+
+```flashcard
+When do you use `.` and when `->` to reach a field?
+---
+`.` reaches a field of a structure; `->` reaches it through a pointer to the structure: `p->x` is `(*p).x`.
+```
+
+```flashcard
+Why use `sizeof` rather than adding up the sizes of the fields?
+---
+The compiler adds padding to align fields, so a structure can be larger than the sum of its fields.
+```

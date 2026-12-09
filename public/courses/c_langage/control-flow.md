@@ -287,3 +287,15 @@ Why does binary search use `low + (high - low) / 2` instead of `(low + high) / 2
 - [ ] The compiler requires it
 > The sum of two large indexes may exceed the range of int; the subtraction form cannot.
 ```
+
+```flashcard
+What happens if you forget the `break` at the end of a `case`?
+---
+Execution falls through into the next `case`. Do it only on purpose, and comment it.
+```
+
+```flashcard
+What is the difference between `while` and `do`-`while`?
+---
+`while` tests before each pass, so it may run zero times. `do`-`while` tests after, so it runs at least once.
+```

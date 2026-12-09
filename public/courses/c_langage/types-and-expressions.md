@@ -266,3 +266,15 @@ In `chmod 755 file`, what does the digit 5 (second one) mean?
 - [ ] Read only, for everyone
 > 5 is binary 101: read (4) plus execute (1). The three digits are owner, group and others.
 ```
+
+```flashcard
+Why use the `<stdint.h>` types such as `uint8_t` or `uint32_t`?
+---
+When the exact size matters: they have a fixed width, while the size of `int` or `long` depends on the platform.
+```
+
+```flashcard
+What does `if (x = 3)` do?
+---
+It assigns 3 to `x`, then tests the result: 3 is non-zero, so the condition is always true. You probably meant `==`.
+```

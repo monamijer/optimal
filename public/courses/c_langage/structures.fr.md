@@ -459,3 +459,15 @@ Dans une table de hachage avec chaînage, que fait la fonction de hachage ?
 - [ ] À aligner les champs
 > Les membres partagent la mémoire : le programme doit donc retenir lequel il a rangé.
 ```
+
+```flashcard
+Quand utilise-t-on `.` et quand `->` pour atteindre un champ ?
+---
+`.` atteint un champ d'une structure ; `->` l'atteint à travers un pointeur vers la structure : `p->x` équivaut à `(*p).x`.
+```
+
+```flashcard
+Pourquoi utiliser `sizeof` plutôt que d'additionner la taille des champs ?
+---
+Le compilateur ajoute du remplissage pour aligner les champs : une structure peut être plus grande que la somme de ses champs.
+```

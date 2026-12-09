@@ -316,3 +316,15 @@ A program prints a line with printf, then crashes, and the line never appears wh
 - [ ] stderr swallowed it
 > Output to a file is flushed only when the buffer is full, at exit, or with fflush.
 ```
+
+```flashcard
+What is the safe way to read a line of input?
+---
+Read it with `fgets`, which takes a size limit, then convert it with `sscanf`. `gets` was removed from the language because it cannot limit the size.
+```
+
+```flashcard
+What is the difference between `stdout` and `stderr` buffering?
+---
+`stdout` is buffered, `stderr` is not: error messages appear immediately, while normal output may appear later.
+```

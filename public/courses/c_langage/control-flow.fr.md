@@ -287,3 +287,15 @@ Pourquoi la recherche dichotomique utilise-t-elle `low + (high - low) / 2` plut�
 - [ ] Le compilateur l'exige
 > La somme de deux grands indices peut dépasser l'intervalle d'un int ; la forme avec soustraction ne le peut pas.
 ```
+
+```flashcard
+Que se passe-t-il si l'on oublie le `break` à la fin d'un `case` ?
+---
+L'exécution continue dans le `case` suivant. À ne faire qu'exprès, et en le commentant.
+```
+
+```flashcard
+Quelle est la différence entre `while` et `do`-`while` ?
+---
+`while` teste avant chaque tour : il peut s'exécuter zéro fois. `do`-`while` teste après : il s'exécute au moins une fois.
+```

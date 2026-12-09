@@ -340,3 +340,15 @@ Pourquoi `#define SQUARE(x) x * x` est-il dangereux ?
 - [ ] Il ne peut pas être utilisé avec des entiers
 > Mettez entre parenthèses chaque paramètre et l'expression entière.
 ```
+
+```flashcard
+À quoi servent un prototype dans un en-tête et une garde d'inclusion ?
+---
+Le prototype permet aux autres fichiers d'appeler la fonction. La garde d'inclusion empêche l'en-tête d'être inclus deux fois dans un même fichier.
+```
+
+```flashcard
+Quelle est la valeur initiale d'une variable à stockage statique, et d'une variable locale ordinaire ?
+---
+Le stockage statique démarre à zéro. Une variable locale ordinaire contient n'importe quoi tant qu'on ne lui affecte rien.
+```

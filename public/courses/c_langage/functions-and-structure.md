@@ -340,3 +340,15 @@ Why is `#define SQUARE(x) x * x` dangerous?
 - [ ] It cannot be used with integers
 > Parenthesize each parameter and the whole expression.
 ```
+
+```flashcard
+What do a prototype in a header and an include guard do?
+---
+The prototype lets other files call the function. The include guard keeps the header from being included twice in the same file.
+```
+
+```flashcard
+What is the initial value of a variable with static storage, and of an ordinary local variable?
+---
+Static storage starts at zero. An ordinary local variable starts with garbage until you assign it.
+```

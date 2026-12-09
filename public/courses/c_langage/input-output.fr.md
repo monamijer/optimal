@@ -317,3 +317,15 @@ Un programme affiche une ligne avec printf puis plante, et la ligne n'apparaît 
 - [ ] stderr l'a avalée
 > La sortie vers un fichier n'est vidée que quand le tampon est plein, à la fin, ou avec fflush.
 ```
+
+```flashcard
+Quelle est la façon sûre de lire une ligne ?
+---
+La lire avec `fgets`, qui prend une taille maximale, puis la convertir avec `sscanf`. `gets` a été retiré du langage parce qu'il ne peut pas limiter la taille.
+```
+
+```flashcard
+Quelle est la différence de mise en tampon entre `stdout` et `stderr` ?
+---
+`stdout` est mis en tampon, `stderr` ne l'est pas : les messages d'erreur apparaissent tout de suite, alors que la sortie normale peut apparaître plus tard.
+```
