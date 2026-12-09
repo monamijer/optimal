@@ -31,3 +31,25 @@ jobs:
       - run: npm run test:scripts
       - run: npx ng test --watch=false --browsers=ChromeHeadlessNoSandbox
       - run: npx ng build --configuration production --base-href /optimal/
+
+  # End-to-end tests (real browser, production build). A separate job so the required `checks` job stays fast;
+  # add `e2e` to the required checks of the ruleset once it has proved stable.
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build:e2e
+      - run: npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: e2e-traces
+          path: test-results/
+          retention-days: 7
