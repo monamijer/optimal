@@ -287,3 +287,15 @@ Pourquoi la recherche dichotomique utilise-t-elle `low + (high - low) / 2` plut�
 - [ ] Le compilateur l'exige
 > La somme de deux grands indices peut dépasser l'intervalle d'un int ; la forme avec soustraction ne le peut pas.
 ```
+
+```flashcard
+Quel est l'unique usage de `goto` que ce cours accepte ?
+---
+Un unique chemin de nettoyage après une erreur.
+```
+
+```flashcard
+Que devient le coût de boucles imbriquées ?
+---
+Il se multiplie : deux boucles imbriquées sur `n` éléments font environ n × n étapes.
+```

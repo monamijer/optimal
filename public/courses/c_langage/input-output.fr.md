@@ -317,3 +317,15 @@ Un programme affiche une ligne avec printf puis plante, et la ligne n'apparaît 
 - [ ] stderr l'a avalée
 > La sortie vers un fichier n'est vidée que quand le tampon est plein, à la fin, ou avec fflush.
 ```
+
+```flashcard
+Avec quoi un programme démarre-t-il, et que peut en faire le shell ?
+---
+Il démarre avec `stdin`, `stdout` et `stderr`. Le shell peut les relier à des fichiers et à d'autres programmes.
+```
+
+```flashcard
+Comment signaler l'échec d'un `fopen` ?
+---
+Testez le résultat de chaque `fopen` et signalez l'échec avec `perror` sur `stderr`.
+```

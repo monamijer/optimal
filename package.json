@@ -21,7 +21,9 @@
     "build-ssr": "ng build && ng run optimal:server",
     "serve:ssr:optimal": "node dist/optimal/server/server.mjs",
     "course:new": "node scripts/course-tools.mjs new",
-    "course:chapter": "node scripts/course-tools.mjs chapter"
+    "course:chapter": "node scripts/course-tools.mjs chapter",
+    "build:e2e": "ng build --configuration production --base-href /optimal/",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "@angular/common": "^19.2.0",
@@ -55,6 +57,8 @@
     "@angular/cli": "^19.2.9",
     "@angular/compiler-cli": "^19.2.0",
     "@angular/ssr": "^19.2.20",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
     "@types/express": "^4.17.17",
     "@types/jasmine": "~5.1.0",
     "@types/node": "^18.18.0",

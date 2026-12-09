@@ -459,3 +459,15 @@ Dans une table de hachage avec chaînage, que fait la fonction de hachage ?
 - [ ] À aligner les champs
 > Les membres partagent la mémoire : le programme doit donc retenir lequel il a rangé.
 ```
+
+```flashcard
+Comment le noyau construit-il des listes avec des structures, et comment retrouve-t-il l'objet à partir d'un maillon ?
+---
+Il stocke les liens de liste dans les objets eux-mêmes et retrouve l'objet avec `container_of`.
+```
+
+```flashcard
+Pourquoi utiliser `sizeof` plutôt que d'additionner la taille des champs ?
+---
+Le compilateur ajoute du remplissage pour aligner les champs : une structure peut être plus grande que la somme de ses champs.
+```

@@ -333,3 +333,15 @@ Why does `qsort` take a function pointer?
 - [ ] Because C has no loops
 > qsort knows nothing about your data; your function says which element comes first.
 ```
+
+```flashcard
+What do `&` and `*` do with pointers?
+---
+`&` takes the address of a variable. `*` follows a pointer to the value it points to.
+```
+
+```flashcard
+How do you let a function change a variable of its caller?
+---
+Pass its address. The function writes through the pointer with `*`.
+```

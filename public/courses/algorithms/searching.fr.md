@@ -114,3 +114,15 @@ Vous devez chercher une valeur une seule fois dans un tableau non trié de 1 00
 - [ ] Copier d'abord le tableau
 > La recherche linéaire coûte O(n) ; le tri coûte O(n log n), soit plus qu'un seul parcours.
 ```
+
+```flashcard
+Quel est le coût d'une recherche linéaire, et quand est-elle le bon choix ?
+---
+O(n) : on regarde les éléments un par un. C'est le bon choix pour des données non triées dans lesquelles on ne cherche qu'une fois.
+```
+
+```flashcard
+Pourquoi la recherche dichotomique ne demande-t-elle que O(log n) étapes ?
+---
+Chaque comparaison écarte la moitié des éléments restants : n éléments demandent environ log₂ n comparaisons.
+```

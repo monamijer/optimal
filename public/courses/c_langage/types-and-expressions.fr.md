@@ -266,3 +266,15 @@ Dans `chmod 755 file`, que signifie le chiffre 5 (le second) ?
 - [ ] Lecture seule, pour tout le monde
 > 5 vaut 101 en binaire : lecture (4) plus exécution (1). Les trois chiffres sont propriétaire, groupe et autres.
 ```
+
+```flashcard
+Pourquoi utiliser les types de `<stdint.h>` comme `uint8_t` ou `uint32_t` ?
+---
+Quand la taille exacte compte : leur largeur est fixe, alors que la taille de `int` ou de `long` dépend de la plateforme.
+```
+
+```flashcard
+Comment teste-t-on si un bit d'indicateur est positionné dans un nombre `flags` ?
+---
+On applique un masque et on compare : `(flags & FLAG) != 0`.
+```

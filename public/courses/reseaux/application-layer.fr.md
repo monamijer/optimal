@@ -128,3 +128,15 @@ HTTP est sans état. Comment un site web se souvient-il que vous êtes connecté
 - [ ] Le DNS stocke la session de chaque utilisateur
 > Chaque requête est indépendante, donc le serveur demande au navigateur de renvoyer un cookie qui identifie la session.
 ```
+
+```flashcard
+En HTTP, que disent les méthodes, et que disent les codes d'état ?
+---
+Les méthodes disent quoi faire (par exemple `GET`, `POST`). Les codes d'état disent ce qui s'est passé (par exemple 200, 404).
+```
+
+```flashcard
+Qu'ajoute HTTPS à HTTP ?
+---
+TLS : le chiffrement, l'intégrité et l'authentification du serveur grâce aux certificats.
+```

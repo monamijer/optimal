@@ -2,6 +2,40 @@
 
 Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow [Semantic Versioning](https://semver.org/); 0.x means the platform is not feature-complete yet.
 
+## [0.3.0] - 2026-12-09
+
+### Learning
+- "Explain in your own words" blocks: write an explanation first, then compare it with a model answer and judge it yourself. Saved in your browser and included in backups; it does not affect quizzes, statistics or chapter access.
+- Flashcards for 18 more chapters across all five courses (English and French), written from each chapter's key takeaways.
+
+### Quality
+- End-to-end tests in a real browser (pages, accessibility with axe, quiz, highlights, backup round trip), run in CI as a separate `e2e` job.
+
+## [0.2.0] - 2026-12-08
+
+### Learning
+- Flashcard blocks written in a chapter (front, `---`, back): collapsed answer in the chapter, card in the deck once the chapter is quizzed or marked done.
+- Free-standing notes in the notebook (optionally about a course), kept in backups.
+- Statistics: per-course breakdown; "today" stays correct in a tab left open past midnight.
+- The course reopens at the chapter you were reading (kept across backups).
+- Course cards show three states: not started, in progress, completed.
+
+### Reading
+- Comfortable line length and an "In this chapter" contents panel on small screens.
+- Contents links are real URLs (shareable, copy link, open in a new tab).
+- Smooth scrolling and transitions respect the reduced-motion setting.
+- Chapter and course error states with a retry button.
+
+### Search
+- An incomplete search index is reported and retried instead of showing a misleading "No result".
+
+### Interface
+- Colour and type-scale tokens; better contrast of highlights, gates and the active search result.
+- Correct singular forms in French ("1 chapitre", "1 carte").
+
+### Documentation
+- Acceptance status refreshed; manual test checklist for browsers, devices and screen readers.
+
 ## [0.1.0] - 2026-12-05
 
 First tagged version. It covers the work tracked by the acceptance criteria in `docs/ACCEPTANCE-STATUS.md`.

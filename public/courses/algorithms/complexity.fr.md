@@ -98,3 +98,9 @@ Que décrit la notation grand O ?
 ---
 La façon dont le coût d'un algorithme croît avec la taille de son entrée, sans tenir compte des facteurs constants.
 ```
+
+```explain
+Avec vos mots : pourquoi un algorithme en O(n) devient-il beaucoup plus lent qu'un algorithme en O(log n) quand l'entrée grandit ?
+---
+O(n) signifie que le travail croît proportionnellement à l'entrée : dix fois plus de données, environ dix fois plus d'étapes. O(log n) croît bien plus lentement, car chaque étape réduit le travail restant (par exemple de moitié dans une recherche dichotomique) : dix fois plus de données n'ajoutent que quelques étapes.
+```

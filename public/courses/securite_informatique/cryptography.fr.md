@@ -216,3 +216,15 @@ Qu'apporte le mode AES-GCM qu'un mode de chiffrement simple n'apporte pas ?
 - [ ] Une protection contre les ordinateurs quantiques
 > GCM ajoute une étiquette d'authentification : toute modification du texte chiffré est détectée au déchiffrement.
 ```
+
+```flashcard
+Quels algorithmes faut-il éviter, et quel type de mode faut-il préférer ?
+---
+Évitez DES, 3DES, RC4 et RSA-1024. Préférez les modes authentifiés comme AES-GCM.
+```
+
+```flashcard
+Pourquoi TLS combine-t-il chiffrement symétrique et asymétrique ?
+---
+Le chiffrement asymétrique résout l'échange de clés ; le chiffrement symétrique (comme AES) est rapide, il protège donc les données elles-mêmes.
+```

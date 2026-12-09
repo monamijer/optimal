@@ -215,3 +215,15 @@ What does the AES-GCM mode provide that a plain encryption mode does not?
 - [ ] Protection against quantum computers
 > GCM adds an authentication tag, so any tampering with the ciphertext is detected when decrypting.
 ```
+
+```flashcard
+Which algorithms should you avoid, and which kind of mode should you prefer?
+---
+Avoid DES, 3DES, RC4 and RSA-1024. Prefer authenticated modes such as AES-GCM.
+```
+
+```flashcard
+Why does TLS combine symmetric and asymmetric encryption?
+---
+Asymmetric encryption solves the key exchange; symmetric encryption (such as AES) is fast, so it protects the data itself.
+```

@@ -225,3 +225,15 @@ Dans un INNER JOIN entre `customers` et `orders`, que devient Farid, qui n'a auc
 - [ ] Il apparaît avec un nombre de commandes égal à 0
 > Une jointure interne ne garde que les paires de lignes qui correspondent. Sans commande, il n'y a pas de paire pour Farid.
 ```
+
+```flashcard
+Que fait `JOIN ... ON`, et qu'ajoute `LEFT JOIN` ?
+---
+`JOIN ... ON` combine les lignes de deux tables qui correspondent sur une clé. `LEFT JOIN` garde aussi les lignes de la table de gauche sans correspondance.
+```
+
+```flashcard
+Après une jointure, que faut-il vérifier avant d'agréger ?
+---
+Une jointure multiplie les lignes : vérifiez ce que représente une ligne du résultat, sinon les comptes et les sommes seront trop élevés.
+```
