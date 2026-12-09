@@ -458,3 +458,15 @@ What is the purpose of the tag in a "tagged union"?
 - [ ] It aligns the fields
 > The members share memory, so the program must remember which one it stored.
 ```
+
+```flashcard
+How does the kernel build lists out of structures, and how does it get the object back from a link?
+---
+It stores the list links inside the objects and recovers the object with `container_of`.
+```
+
+```flashcard
+Why use `sizeof` rather than adding up the sizes of the fields?
+---
+The compiler adds padding to align fields, so a structure can be larger than the sum of its fields.
+```

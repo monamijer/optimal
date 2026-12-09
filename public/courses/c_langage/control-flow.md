@@ -287,3 +287,15 @@ Why does binary search use `low + (high - low) / 2` instead of `(low + high) / 2
 - [ ] The compiler requires it
 > The sum of two large indexes may exceed the range of int; the subtraction form cannot.
 ```
+
+```flashcard
+What is the one use of `goto` that the course accepts?
+---
+A single cleanup path after an error.
+```
+
+```flashcard
+What happens to the cost of nested loops?
+---
+It multiplies: two nested loops over `n` items do about n × n steps.
+```

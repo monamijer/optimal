@@ -340,3 +340,15 @@ Pourquoi `#define SQUARE(x) x * x` est-il dangereux ?
 - [ ] Il ne peut pas être utilisé avec des entiers
 > Mettez entre parenthèses chaque paramètre et l'expression entière.
 ```
+
+```flashcard
+À quoi servent un prototype dans un en-tête et une garde d'inclusion ?
+---
+Le prototype permet aux autres fichiers d'appeler la fonction. La garde d'inclusion empêche l'en-tête d'être inclus deux fois dans un même fichier.
+```
+
+```flashcard
+Peut-on compter sur l'ordre dans lequel les arguments d'un appel de fonction sont évalués ?
+---
+Non : le C ne le précise pas, donc une expression dont le résultat en dépend est un bogue.
+```

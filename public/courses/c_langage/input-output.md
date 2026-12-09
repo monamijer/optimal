@@ -316,3 +316,15 @@ A program prints a line with printf, then crashes, and the line never appears wh
 - [ ] stderr swallowed it
 > Output to a file is flushed only when the buffer is full, at exit, or with fflush.
 ```
+
+```flashcard
+What does a program start with, and what can the shell do with it?
+---
+It starts with `stdin`, `stdout` and `stderr`. The shell can connect them to files and to other programs.
+```
+
+```flashcard
+How should you report that `fopen` failed?
+---
+Test the result of every `fopen`, and report the failure with `perror` on `stderr`.
+```
