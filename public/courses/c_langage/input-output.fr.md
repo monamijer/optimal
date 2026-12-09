@@ -319,13 +319,13 @@ Un programme affiche une ligne avec printf puis plante, et la ligne n'apparaît 
 ```
 
 ```flashcard
-Quelle est la façon sûre de lire une ligne ?
+Avec quoi un programme démarre-t-il, et que peut en faire le shell ?
 ---
-La lire avec `fgets`, qui prend une taille maximale, puis la convertir avec `sscanf`. `gets` a été retiré du langage parce qu'il ne peut pas limiter la taille.
+Il démarre avec `stdin`, `stdout` et `stderr`. Le shell peut les relier à des fichiers et à d'autres programmes.
 ```
 
 ```flashcard
-Quelle est la différence de mise en tampon entre `stdout` et `stderr` ?
+Comment signaler l'échec d'un `fopen` ?
 ---
-`stdout` est mis en tampon, `stderr` ne l'est pas : les messages d'erreur apparaissent tout de suite, alors que la sortie normale peut apparaître plus tard.
+Testez le résultat de chaque `fopen` et signalez l'échec avec `perror` sur `stderr`.
 ```

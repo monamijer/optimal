@@ -274,7 +274,7 @@ When the exact size matters: they have a fixed width, while the size of `int` or
 ```
 
 ```flashcard
-What does `if (x = 3)` do?
+How do you test whether a flag bit is set in a number `flags`?
 ---
-It assigns 3 to `x`, then tests the result: 3 is non-zero, so the condition is always true. You probably meant `==`.
+Mask it and compare: `(flags & FLAG) != 0`.
 ```

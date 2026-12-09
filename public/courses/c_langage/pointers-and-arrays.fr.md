@@ -341,7 +341,7 @@ Que font `&` et `*` avec les pointeurs ?
 ```
 
 ```flashcard
-Que signifie `a[i]`, et de combien `a + 1` avance-t-il ?
+Comment permettre à une fonction de modifier une variable de l'appelant ?
 ---
-`a[i]` est `*(a + i)`. Ajouter à un pointeur avance d'éléments entiers, pas d'octets.
+Lui passer son adresse. La fonction écrit à travers le pointeur avec `*`.
 ```

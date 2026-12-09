@@ -460,9 +460,9 @@ What is the purpose of the tag in a "tagged union"?
 ```
 
 ```flashcard
-When do you use `.` and when `->` to reach a field?
+How does the kernel build lists out of structures, and how does it get the object back from a link?
 ---
-`.` reaches a field of a structure; `->` reaches it through a pointer to the structure: `p->x` is `(*p).x`.
+It stores the list links inside the objects and recovers the object with `container_of`.
 ```
 
 ```flashcard

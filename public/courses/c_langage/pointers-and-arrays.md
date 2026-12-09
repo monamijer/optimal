@@ -341,7 +341,7 @@ What do `&` and `*` do with pointers?
 ```
 
 ```flashcard
-What does `a[i]` mean, and how far does `a + 1` move?
+How do you let a function change a variable of its caller?
 ---
-`a[i]` is `*(a + i)`. Adding to a pointer moves by whole elements, not by bytes.
+Pass its address. The function writes through the pointer with `*`.
 ```

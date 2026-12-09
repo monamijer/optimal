@@ -289,13 +289,13 @@ Pourquoi la recherche dichotomique utilise-t-elle `low + (high - low) / 2` plut�
 ```
 
 ```flashcard
-Que se passe-t-il si l'on oublie le `break` à la fin d'un `case` ?
+Quel est l'unique usage de `goto` que ce cours accepte ?
 ---
-L'exécution continue dans le `case` suivant. À ne faire qu'exprès, et en le commentant.
+Un unique chemin de nettoyage après une erreur.
 ```
 
 ```flashcard
-Quelle est la différence entre `while` et `do`-`while` ?
+Que devient le coût de boucles imbriquées ?
 ---
-`while` teste avant chaque tour : il peut s'exécuter zéro fois. `do`-`while` teste après : il s'exécute au moins une fois.
+Il se multiplie : deux boucles imbriquées sur `n` éléments font environ n × n étapes.
 ```

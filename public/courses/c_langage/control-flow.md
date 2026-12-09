@@ -289,13 +289,13 @@ Why does binary search use `low + (high - low) / 2` instead of `(low + high) / 2
 ```
 
 ```flashcard
-What happens if you forget the `break` at the end of a `case`?
+What is the one use of `goto` that the course accepts?
 ---
-Execution falls through into the next `case`. Do it only on purpose, and comment it.
+A single cleanup path after an error.
 ```
 
 ```flashcard
-What is the difference between `while` and `do`-`while`?
+What happens to the cost of nested loops?
 ---
-`while` tests before each pass, so it may run zero times. `do`-`while` tests after, so it runs at least once.
+It multiplies: two nested loops over `n` items do about n × n steps.
 ```

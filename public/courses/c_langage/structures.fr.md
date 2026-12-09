@@ -461,9 +461,9 @@ Dans une table de hachage avec chaînage, que fait la fonction de hachage ?
 ```
 
 ```flashcard
-Quand utilise-t-on `.` et quand `->` pour atteindre un champ ?
+Comment le noyau construit-il des listes avec des structures, et comment retrouve-t-il l'objet à partir d'un maillon ?
 ---
-`.` atteint un champ d'une structure ; `->` l'atteint à travers un pointeur vers la structure : `p->x` équivaut à `(*p).x`.
+Il stocke les liens de liste dans les objets eux-mêmes et retrouve l'objet avec `container_of`.
 ```
 
 ```flashcard

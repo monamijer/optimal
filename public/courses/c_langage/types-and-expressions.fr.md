@@ -274,7 +274,7 @@ Quand la taille exacte compte : leur largeur est fixe, alors que la taille de `i
 ```
 
 ```flashcard
-Que fait `if (x = 3)` ?
+Comment teste-t-on si un bit d'indicateur est positionné dans un nombre `flags` ?
 ---
-Elle affecte 3 à `x`, puis teste le résultat : 3 est non nul, la condition est donc toujours vraie. On voulait probablement écrire `==`.
+On applique un masque et on compare : `(flags & FLAG) != 0`.
 ```

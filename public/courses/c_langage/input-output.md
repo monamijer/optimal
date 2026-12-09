@@ -318,13 +318,13 @@ A program prints a line with printf, then crashes, and the line never appears wh
 ```
 
 ```flashcard
-What is the safe way to read a line of input?
+What does a program start with, and what can the shell do with it?
 ---
-Read it with `fgets`, which takes a size limit, then convert it with `sscanf`. `gets` was removed from the language because it cannot limit the size.
+It starts with `stdin`, `stdout` and `stderr`. The shell can connect them to files and to other programs.
 ```
 
 ```flashcard
-What is the difference between `stdout` and `stderr` buffering?
+How should you report that `fopen` failed?
 ---
-`stdout` is buffered, `stderr` is not: error messages appear immediately, while normal output may appear later.
+Test the result of every `fopen`, and report the failure with `perror` on `stderr`.
 ```

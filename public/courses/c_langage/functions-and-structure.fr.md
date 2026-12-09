@@ -348,7 +348,7 @@ Le prototype permet aux autres fichiers d'appeler la fonction. La garde d'inclus
 ```
 
 ```flashcard
-Quelle est la valeur initiale d'une variable à stockage statique, et d'une variable locale ordinaire ?
+Peut-on compter sur l'ordre dans lequel les arguments d'un appel de fonction sont évalués ?
 ---
-Le stockage statique démarre à zéro. Une variable locale ordinaire contient n'importe quoi tant qu'on ne lui affecte rien.
+Non : le C ne le précise pas, donc une expression dont le résultat en dépend est un bogue.
 ```

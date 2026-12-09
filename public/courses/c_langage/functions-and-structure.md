@@ -348,7 +348,7 @@ The prototype lets other files call the function. The include guard keeps the he
 ```
 
 ```flashcard
-What is the initial value of a variable with static storage, and of an ordinary local variable?
+Can you rely on the order in which the arguments of a function call are evaluated?
 ---
-Static storage starts at zero. An ordinary local variable starts with garbage until you assign it.
+No: C leaves it unspecified, so an expression whose result depends on it is a bug.
 ```
