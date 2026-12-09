@@ -142,3 +142,15 @@ What does `NULL = NULL` evaluate to?
 - [ ] False
 > A comparison with NULL gives unknown. To test for a missing value, use `IS NULL`.
 ```
+
+```flashcard
+What is the difference between a primary key and a foreign key?
+---
+A primary key identifies a row of its own table. A foreign key points to a row of another table, and the database enforces it.
+```
+
+```flashcard
+Does the order of the rows of a table mean anything?
+---
+No: a table is an unordered set of rows. Use `ORDER BY` when the order matters.
+```

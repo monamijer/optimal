@@ -225,3 +225,15 @@ In an INNER JOIN between `customers` and `orders`, what happens to Farid, who ha
 - [ ] He appears with an orders count of 0
 > An inner join keeps only the pairs of rows that match. Without an order, there is no pair for Farid.
 ```
+
+```flashcard
+What does `JOIN ... ON` do, and what does `LEFT JOIN` add?
+---
+`JOIN ... ON` combines the rows of two tables that match on a key. `LEFT JOIN` also keeps the rows of the left table that have no match.
+```
+
+```flashcard
+After a join, what should you check before you aggregate?
+---
+A join multiplies rows: check what one result row means, otherwise counts and sums come out too high.
+```

@@ -139,3 +139,15 @@ Un tableau et une liste chaînée se parcourent tous deux en O(n). Pourquoi le t
 - [ ] Il n'a jamais besoin d'être libéré
 > La mémoire contiguë est lue efficacement par le cache, alors que des nœuds dispersés provoquent plus d'accès mémoire lents.
 ```
+
+```flashcard
+Que contient un maillon d'une liste simplement chaînée, et que faut-il conserver pour accéder à la liste ?
+---
+Une valeur et un pointeur vers le maillon suivant. Il faut conserver la tête.
+```
+
+```flashcard
+Pourquoi chercher dans une liste chaînée est-il en O(n) alors qu'insérer en tête est en O(1) ?
+---
+Les maillons ne sont pas contigus : pour trouver une valeur, on suit les pointeurs depuis la tête, un par un. Insérer en tête ne modifie que quelques pointeurs.
+```
