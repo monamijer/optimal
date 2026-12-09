@@ -98,3 +98,9 @@ What does Big O notation describe?
 ---
 How the cost of an algorithm grows with the size of its input, ignoring constant factors.
 ```
+
+```explain
+In your own words: why does an algorithm that is O(n) become much slower than an O(log n) one as the input grows?
+---
+O(n) means the work grows in proportion to the input: ten times more data, about ten times more steps. O(log n) grows far more slowly, because each step cuts the remaining work (for example by half in a binary search), so ten times more data adds only a few steps.
+```
