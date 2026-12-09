@@ -121,6 +121,14 @@ npx ng test --watch=false
 npm run build
 ```
 
+End-to-end tests (a real browser on the production build: pages, accessibility with axe, quiz, highlights, backup round trip) run in CI as the `e2e` job. To run them locally:
+
+```bash
+npx playwright install chromium   # once
+npm run build:e2e
+npm run e2e
+```
+
 Please do not submit a change that introduces failing checks. If a check cannot be run in your environment, mention that in the pull request.
 
 ---
