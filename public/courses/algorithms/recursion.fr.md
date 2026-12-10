@@ -126,3 +126,9 @@ Que fait la mémoïsation dans une fonction récursive comme `fib` ?
 - [ ] Elle trie les résultats
 > Réutiliser les résultats stockés évite le nombre exponentiel d'appels répétés.
 ```
+
+```explain
+Avec vos mots : pourquoi un `fib(n)` récursif naïf est-il si lent, et comment la mémoïsation y remédie-t-elle ?
+---
+Chaque appel à `fib(n)` en fait deux autres, et les mêmes petites valeurs sont recalculées encore et encore : le nombre d'appels croît de façon exponentielle. La mémoïsation range chaque résultat dès qu'il est calculé et le réutilise, donc chaque valeur n'est calculée qu'une seule fois.
+```

@@ -228,3 +228,9 @@ Pourquoi TLS combine-t-il chiffrement symétrique et asymétrique ?
 ---
 Le chiffrement asymétrique résout l'échange de clés ; le chiffrement symétrique (comme AES) est rapide, il protège donc les données elles-mêmes.
 ```
+
+```explain
+Avec vos mots : pourquoi stocker les mots de passe avec un hachage lent et salé plutôt que de les chiffrer ou de les hacher avec MD5 ?
+---
+Un hachage lent rend chaque tentative coûteuse pour un attaquant qui a volé la base, et le sel donne à chaque utilisateur un condensat différent, ce qui rend inutiles les tables précalculées. Le chiffrement est réversible si la clé fuit, et MD5 est si rapide qu'il est vite attaqué par force brute.
+```

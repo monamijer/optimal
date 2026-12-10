@@ -125,3 +125,9 @@ Quand choisir TCP, et quand UDP ?
 ---
 TCP quand l'exactitude compte : il est fiable et ordonné (poignée de main, acquittements, contrôle de flux et de congestion). UDP quand la rapidité compte : il est sans connexion et non fiable, mais rapide.
 ```
+
+```explain
+Avec vos mots : quand choisiriez-vous UDP plutôt que TCP, et à quoi renoncez-vous ?
+---
+On choisit UDP quand la rapidité compte plus que l'exactitude, par exemple pour l'audio ou la vidéo en direct, où un paquet en retard est inutile. On renonce à ce que TCP ajoute : la poignée de main, les accusés de réception, la livraison ordonnée et le contrôle de flux et de congestion ; les données perdues ou déséquilibrées ne sont pas réparées pour vous.
+```

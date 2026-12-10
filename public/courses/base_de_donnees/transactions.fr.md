@@ -227,3 +227,9 @@ Dans une transaction, vous lisez deux fois la même ligne et obtenez deux valeur
 - [x] Lecture non répétable
 > La même ligne a renvoyé des valeurs différentes. Une lecture fantôme concernerait un ensemble de lignes différent, et une lecture sale porte sur des données non validées.
 ```
+
+```explain
+Avec vos mots : comment deux transactions correctes peuvent-elles produire un mauvais solde (mise à jour perdue), et comment l'éviter ?
+---
+Les deux transactions lisent le même solde, chacune calcule une nouvelle valeur à partir de lui, et la seconde écriture écrase la première : une modification est perdue. On l'évite en faisant le changement en une seule instruction (`SET balance = balance + 10`), en verrouillant la ligne avec `SELECT ... FOR UPDATE`, ou en utilisant un niveau d'isolation plus strict avec une nouvelle tentative en cas d'échec.
+```
