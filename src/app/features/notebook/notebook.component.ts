@@ -1,8 +1,11 @@
 import { TPipe } from '../../core/i18n/t.pipe';
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NotebookService, NOTE_MAX } from './notebook.service';
 import { CourseService } from '../courses/services/course.service';
+import { ExplanationListService, ExplanationRow } from '../../core/services/explanation-list.service';
+import { ExplanationService } from '../../core/services/explanation.service';
+import { I18nService } from '../../core/i18n/i18n.service';
 
 @Component({
   selector: 'app-notebook',
@@ -14,6 +17,11 @@ import { CourseService } from '../courses/services/course.service';
 export class NotebookComponent {
   notebook = inject(NotebookService);
   private courses = inject(CourseService);
+  private explanationList = inject(ExplanationListService);
+  private i18n = inject(I18nService);
+  readonly explanationStore = inject(ExplanationService);
+  /** The learner's explanations, newest first, with the question they answer. */
+  readonly explanations = signal<ExplanationRow[]>([]);
   readonly noteMax = NOTE_MAX;
   courseList = this.courses.courses;
   draft = signal('');
@@ -31,6 +39,28 @@ export class NotebookComponent {
       items,
     }));
   });
+
+  constructor() {
+    // Rebuilt when an explanation changes or the language changes (the question comes from the chapter file).
+    effect(() => {
+      this.i18n.lang();
+      const saved = this.explanationStore.all();
+      void this.buildExplanations(Object.values(saved));
+    });
+  }
+
+  private buildSeq = 0;
+
+  private async buildExplanations(saved: ReturnType<ExplanationService['all']>[string][]): Promise<void> {
+    const seq = ++this.buildSeq;
+    const rows = await this.explanationList.load(saved);
+    if (seq !== this.buildSeq) return; // a newer build is running
+    this.explanations.set(rows);
+  }
+
+  removeExplanation(r: ExplanationRow): void {
+    this.explanationStore.remove(r.courseId, r.chapterId, r.index);
+  }
 
   addNote(): void {
     if (this.notebook.addNote(this.draft(), this.draftCourse())) this.draft.set('');

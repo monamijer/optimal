@@ -10,6 +10,7 @@ import { ExerciseProgressService } from '../../core/services/exercise-progress.s
 import { parseQuiz } from '../../core/services/quiz-markdown';
 import { collectWeakSpots, officialAccuracy } from '../../core/services/weak-spots';
 import { ChapterMastery, MASTERY_THRESHOLDS, chapterMastery } from '../../core/services/mastery';
+import { ExplanationListService, ExplanationRow, toRevisit } from '../../core/services/explanation-list.service';
 import { RecommendationService, RecRow } from '../../core/services/recommendation.service';
 import { RecommendationListComponent } from '../../shared/recommendation-list/recommendation-list.component';
 import { I18nService } from '../../core/i18n/i18n.service';
@@ -58,6 +59,9 @@ export class WeakSpotsComponent implements OnInit {
   private review = inject(QuizReviewService);
   private exercises = inject(ExerciseProgressService);
   private recommendations = inject(RecommendationService);
+  private explanationList = inject(ExplanationListService);
+  /** Own explanations judged incomplete, to write again. */
+  readonly revisit = signal<ExplanationRow[]>([]);
   private i18n = inject(I18nService);
 
   readonly loading = signal(true);
@@ -139,6 +143,7 @@ export class WeakSpotsComponent implements OnInit {
       cur.count++;
       open.set(k, cur);
     }
+    this.revisit.set(toRevisit(await this.explanationList.load()));
     this.unsolved.set([...open.values()].sort((a, b) => b.count - a.count));
     this.loading.set(false);
   }

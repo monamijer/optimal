@@ -52,4 +52,18 @@ describe('ExplanationService', () => {
     expect(s.get('c', 'ch', 0)?.text).toBe('a');
     expect(s.get('c', 'ch', 1)?.text).toBe('b');
   });
+
+  it('removes an explanation, also from the store', async () => {
+    const s = await create();
+    s.save('c', 'ch', 0, 'a');
+    s.save('c', 'ch', 1, 'b');
+    await new Promise(r => setTimeout(r));
+    s.remove('c', 'ch', 0);
+    await new Promise(r => setTimeout(r));
+    expect(s.get('c', 'ch', 0)).toBeUndefined();
+    expect(s.get('c', 'ch', 1)?.text).toBe('b');
+    const again = await create();
+    expect(again.get('c', 'ch', 0)).toBeUndefined();
+    expect(again.get('c', 'ch', 1)?.text).toBe('b');
+  });
 });
