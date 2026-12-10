@@ -23,3 +23,7 @@ textarea:focus-visible, a:focus-visible, button:focus-visible { outline: 3px sol
 .actions { display: flex; justify-content: space-between; gap: 1rem; margin-top: .5rem; font-size: var(--fs-md); }
 .actions button { border: 0; background: transparent; color: var(--margin, #b3261e); cursor: pointer; font: 600 var(--fs-md) var(--font-ui); }
 .btn-solid { display: inline-block; margin-top: .5rem; padding: .55rem 1rem; background: var(--ink); color: var(--sheet); border-radius: 6px; text-decoration: none; font-weight: 600; }
+
+.xp-q { margin: 0 0 .5rem; font: 600 var(--fs-base) var(--font-ui); }
+.xp-own { margin: 0 0 .5rem; padding-left: .75rem; border-left: 4px solid var(--pen); white-space: pre-wrap; overflow-wrap: anywhere; }
+.xp-level { margin: 0; font: 500 var(--fs-sm) var(--font-ui); color: var(--ink-soft); }

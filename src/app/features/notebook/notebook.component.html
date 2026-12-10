@@ -40,7 +40,35 @@
   </section>
 }
 
-@if (!notebook.count() && !notes().length) {
+@if (explanations().length) {
+  <section class="nb-course" aria-labelledby="nb-xp">
+    <h2 id="nb-xp">{{ 'nb.xpTitle' | t }} <span class="n">{{ explanations().length }}</span></h2>
+    <ul>
+      @for (x of explanations(); track x.key) {
+        <li>
+          <p class="nb-about"><a [routerLink]="['/courses', x.courseId]" [fragment]="x.chapterId">{{ x.courseTitle }} / {{ x.chapterTitle }}</a></p>
+          <p class="xp-q">{{ x.prompt }}</p>
+          <p class="xp-own">{{ x.text }}</p>
+          <p class="xp-level">
+            {{ 'nb.xpLevel' | t }}:
+            @switch (x.level) {
+              @case (0) { {{ 'xp.l0' | t }} }
+              @case (1) { {{ 'xp.l1' | t }} }
+              @case (2) { {{ 'xp.l2' | t }} }
+              @default { {{ 'nb.xpNone' | t }} }
+            }
+          </p>
+          <div class="actions">
+            <a [routerLink]="['/courses', x.courseId]" [fragment]="x.chapterId">{{ 'nb.xpOpen' | t }}</a>
+            <button type="button" (click)="removeExplanation(x)" [attr.aria-label]="('nb.removeXpAria' | t: { q: x.text.slice(0, 40) })">{{ 'nb.remove' | t }}</button>
+          </div>
+        </li>
+      }
+    </ul>
+  </section>
+}
+
+@if (!notebook.count() && !notes().length && !explanations().length) {
   <div class="empty">
     <p>{{ 'nb.empty1' | t }}</p>
     <p>{{ 'nb.empty2' | t }}</p>

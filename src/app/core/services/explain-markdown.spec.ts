@@ -1,3 +1,5 @@
+import { MarkdownService } from './markdown.service';
+import { TestBed } from '@angular/core/testing';
 import { EXPLAIN_MAX, parseExplain, renderExplain } from './explain-markdown';
 
 describe('explain blocks', () => {
@@ -25,5 +27,11 @@ describe('explain blocks', () => {
 
   it('leaves invalid blocks to the default renderer', () => {
     expect(renderExplain('no separator')).toBeNull();
+  });
+
+  it('lists the explain blocks of a chapter in order, ignoring other fences', () => {
+    const md = TestBed.inject(MarkdownService);
+    const chapter = '# T\n\n```explain\nA?\n---\nB\n```\n\n```flashcard\nF\n---\nG\n```\n\n```explain\nC?\n---\nD\n```\n';
+    expect(md.extractExplanations(chapter).map(src => parseExplain(src)?.prompt)).toEqual(['A?', 'C?']);
   });
 });

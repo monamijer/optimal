@@ -63,6 +63,12 @@ export class MarkdownService {
         .filter((t: any) => t.type === 'code' && t.lang === 'quiz')
         .map((t: any) => t.text as string);
     }
+    /** Sources of the explain blocks of a chapter, in order (their position is their identity). */
+    extractExplanations(content: string): string[] {
+      return marked.lexer(content)
+        .filter((t: any) => t.type === 'code' && t.lang === 'explain')
+        .map((t: any) => t.text as string);
+    }
     /** Sources of the flashcard blocks of a chapter, in order (their position is their identity). */
     extractFlashcards(content: string): string[] {
       return marked.lexer(content)
