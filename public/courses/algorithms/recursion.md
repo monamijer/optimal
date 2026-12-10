@@ -126,3 +126,9 @@ What does memoization do in a recursive function like `fib`?
 - [ ] It sorts the results
 > Reusing stored results avoids the exponential number of repeated calls.
 ```
+
+```explain
+In your own words: why is a naive recursive `fib(n)` so slow, and how does memoization fix it?
+---
+Each call to `fib(n)` makes two more calls, and the same smaller values are recomputed again and again, so the number of calls grows exponentially. Memoization stores each result the first time it is computed and reuses it, so every value is computed only once.
+```

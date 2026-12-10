@@ -345,3 +345,9 @@ Comment permettre à une fonction de modifier une variable de l'appelant ?
 ---
 Lui passer son adresse. La fonction écrit à travers le pointeur avec `*`.
 ```
+
+```explain
+Avec vos mots : pourquoi une fonction C ne peut-elle pas modifier la variable de l'appelant quand on la passe directement, et que passe-t-on à la place ?
+---
+Le C passe les arguments par valeur : la fonction travaille sur une copie et la variable de l'appelant reste inchangée. Pour qu'elle puisse modifier l'original, on passe l'adresse de la variable (`&x`) ; la fonction reçoit un pointeur et le suit avec `*p` pour écrire dans l'original.
+```
