@@ -44,6 +44,16 @@ export class ExplanationService {
     this.write(courseId, chapterId, index, prev => ({ ...prev, level }));
   }
 
+  /** Deletes an explanation (text and self-assessment). */
+  remove(courseId: string, chapterId: string, index: number): void {
+    const id = explanationId(courseId, chapterId, index);
+    this.state.update(map => {
+      const { [id]: _gone, ...rest } = map;
+      return rest;
+    });
+    void this.ready.then(() => this.store.delete(COLLECTION, id));
+  }
+
   async reload(): Promise<void> {
     await this.ready;
     await this.load();
