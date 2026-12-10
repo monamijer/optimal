@@ -125,3 +125,9 @@ When do you choose TCP, and when UDP?
 ---
 TCP when correctness matters: it is reliable and ordered (handshake, acknowledgments, flow and congestion control). UDP when timeliness matters: it is connectionless and unreliable, but fast.
 ```
+
+```explain
+In your own words: when would you choose UDP over TCP, and what do you give up?
+---
+Choose UDP when timeliness matters more than correctness, for example live audio or video, where a late packet is useless. You give up what TCP adds: the handshake, acknowledgments, ordered delivery and flow and congestion control, so lost or reordered data is not repaired for you.
+```

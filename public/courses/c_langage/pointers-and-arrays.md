@@ -345,3 +345,9 @@ How do you let a function change a variable of its caller?
 ---
 Pass its address. The function writes through the pointer with `*`.
 ```
+
+```explain
+In your own words: why can a C function not change a caller's variable when you pass it directly, and what do you pass instead?
+---
+C passes arguments by value, so the function works on a copy and the caller's variable stays unchanged. To let it change the original, pass the variable's address (`&x`); the function receives a pointer and follows it with `*p` to write to the original.
+```

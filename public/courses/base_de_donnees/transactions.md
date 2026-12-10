@@ -227,3 +227,9 @@ In one transaction you read the same row twice and get two different values, bec
 - [x] Non-repeatable read
 > The same row returned different values. A phantom read would be a different set of rows, and a dirty read involves uncommitted data.
 ```
+
+```explain
+In your own words: how can two correct transactions still produce a wrong balance (a lost update), and how can you prevent it?
+---
+Both transactions read the same balance, each computes a new value from it, and the second write overwrites the first, so one change is lost. You can prevent it by doing the change in one statement (`SET balance = balance + 10`), by locking the row with `SELECT ... FOR UPDATE`, or by using a stricter isolation level and retrying on failure.
+```

@@ -227,3 +227,9 @@ Why does TLS combine symmetric and asymmetric encryption?
 ---
 Asymmetric encryption solves the key exchange; symmetric encryption (such as AES) is fast, so it protects the data itself.
 ```
+
+```explain
+In your own words: why should passwords be stored with a slow, salted hash rather than encrypted or hashed with MD5?
+---
+A slow hash makes each guess expensive for an attacker who steals the database, and a salt gives every user a different hash, so precomputed tables are useless. Encryption is reversible if the key leaks, and MD5 is so fast that it is quickly brute-forced.
+```
