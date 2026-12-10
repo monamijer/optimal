@@ -1,30 +1,11 @@
 import { TPipe } from '../../core/i18n/t.pipe';
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { firstValueFrom } from 'rxjs';
 import { RouterLink } from '@angular/router';
 import { NotebookService, NOTE_MAX } from './notebook.service';
 import { CourseService } from '../courses/services/course.service';
-import { MarkdownService } from '../../core/services/markdown.service';
+import { ExplanationListService, ExplanationRow } from '../../core/services/explanation-list.service';
 import { ExplanationService } from '../../core/services/explanation.service';
 import { I18nService } from '../../core/i18n/i18n.service';
-import { parseExplain, ExplainLevel } from '../../core/services/explain-markdown';
-
-/** One of the learner's own explanations with the question it answers (read from the chapter, in the active language). */
-export interface ExplanationRow {
-  key: string;
-  courseId: string;
-  chapterId: string;
-  index: number;
-  courseTitle: string;
-  chapterTitle: string;
-  prompt: string;
-  text: string;
-  level?: ExplainLevel;
-  savedAt: string;
-}
-
-const plain = (s: string) => s.replace(/`/g, '');
 
 @Component({
   selector: 'app-notebook',
@@ -36,8 +17,7 @@ const plain = (s: string) => s.replace(/`/g, '');
 export class NotebookComponent {
   notebook = inject(NotebookService);
   private courses = inject(CourseService);
-  private http = inject(HttpClient);
-  private markdown = inject(MarkdownService);
+  private explanationList = inject(ExplanationListService);
   private i18n = inject(I18nService);
   readonly explanationStore = inject(ExplanationService);
   /** The learner's explanations, newest first, with the question they answer. */
@@ -73,27 +53,9 @@ export class NotebookComponent {
 
   private async buildExplanations(saved: ReturnType<ExplanationService['all']>[string][]): Promise<void> {
     const seq = ++this.buildSeq;
-    await this.courses.ready;
-    const files = new Map<string, string | null>();
-    const rows: ExplanationRow[] = [];
-    for (const e of saved) {
-      const course = this.courses.getCourseById(e.courseId);
-      const file = `${e.chapterId}.md`;
-      if (!course?.chapters?.includes(file)) continue; // the course changed: skip a stale entry
-      const path = this.courses.chapterPath(course, file);
-      if (!files.has(path)) files.set(path, await firstValueFrom(this.http.get(path, { responseType: 'text' })).catch(() => null));
-      const md = files.get(path);
-      const block = md ? parseExplain(this.markdown.extractExplanations(md)[e.index] ?? '') : null;
-      if (!md || !block) continue;
-      rows.push({
-        key: `${e.courseId}:${e.chapterId}:${e.index}`, courseId: e.courseId, chapterId: e.chapterId, index: e.index,
-        courseTitle: course.title,
-        chapterTitle: this.markdown.getHeadings(md).find(h => h.level === 1)?.text ?? e.chapterId,
-        prompt: plain(block.prompt), text: e.text, level: e.level, savedAt: e.savedAt,
-      });
-    }
+    const rows = await this.explanationList.load(saved);
     if (seq !== this.buildSeq) return; // a newer build is running
-    this.explanations.set(rows.sort((a, b) => b.savedAt.localeCompare(a.savedAt)));
+    this.explanations.set(rows);
   }
 
   removeExplanation(r: ExplanationRow): void {
