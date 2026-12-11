@@ -2,6 +2,16 @@
 
 Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow [Semantic Versioning](https://semver.org/); 0.x means the platform is not feature-complete yet.
 
+## [0.4.0] - 2026-12-11
+
+### Learning
+- "My explanations" in the notebook: your own explanations with their question, your self-assessment and a link back to the chapter, with a delete button
+- "Explanations to revisit" on the weak-spots page: explanations you judged partly complete or missing key ideas, with a link to rewrite them. The self-assessment still affects no quiz, statistic or chapter access
+- Explain-in-your-own-words prompts in five more chapters (recursion, transactions, TCP and UDP, cryptography, C pointers), in English and French
+
+### Quality
+- End-to-end tests for flashcards and explain blocks written inside chapters
+
 ## [0.3.0] - 2026-12-09
 
 ### Learning
