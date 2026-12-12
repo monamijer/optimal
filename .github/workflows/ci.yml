@@ -1,8 +1,7 @@
 name: CI
 
-# Checks only: this workflow never deploys (deployments stay manual, see deploy.yml).
-# It runs on pull requests and again on every push to main, so a merge that breaks
-# main shows up as a red check on that commit instead of at deployment time.
+# Checks only, no deploy (deploy is manual, see deploy.yml).
+# Runs on PRs and pushes to main: a broken merge shows red right away.
 on:
   pull_request:
     branches: ["main"]
@@ -32,8 +31,8 @@ jobs:
       - run: npx ng test --watch=false --browsers=ChromeHeadlessNoSandbox
       - run: npx ng build --configuration production --base-href /optimal/
 
-  # End-to-end tests (real browser, production build). A separate job so the required `checks` job stays fast;
-  # add `e2e` to the required checks of the ruleset once it has proved stable.
+  # E2E tests (real browser, prod build). Separate job to keep `checks` fast;
+  # add `e2e` to required checks once it's stable.
   e2e:
     runs-on: ubuntu-latest
     timeout-minutes: 15
