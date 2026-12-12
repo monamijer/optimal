@@ -55,9 +55,11 @@ for (const [lang, theme, dueText] of [['en', 'light', '1 due for review today.']
     await seedRatings(page, quizzes.map((_, index) => index === 1
       ? { index, level: 1, streak: 0, daysAgo: 3 }
       : index === 0 ? { index, level: 2, streak: 2, daysAgo: 1 } : { index, level: 2, streak: 4, daysAgo: 0 }));
+    await page.setViewportSize({ width: 320, height: 700 });
     await page.goto('flashcards');
     const deck = page.locator('.fc-decks li', { hasText: /algorithms|algorithmes/i }).first();
     await expect(deck.locator('.fc-due')).toHaveText(dueText);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
     expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()).violations.map(v => v.id)).toEqual([]);
 
     await deck.getByRole('link').click();
