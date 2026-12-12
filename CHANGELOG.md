@@ -2,6 +2,16 @@
 
 Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow [Semantic Versioning](https://semver.org/); 0.x means the platform is not feature-complete yet.
 
+## [0.4.1] - 2026-12-12
+
+### Fixed
+- Wide tables in chapters no longer push the page sideways on phones: they scroll inside their own labelled, keyboard-focusable region (six chapters were affected).
+- A long unbroken word or code token no longer overflows the page or a quiz option at 320 px.
+- Links inside text are underlined, so they no longer rely on colour alone (WCAG 1.4.1); ten chapters of the C course were affected.
+
+### Quality
+- End-to-end test for the scrolling table region at phone width.
+
 ## [0.4.0] - 2026-12-11
 
 ### Learning
