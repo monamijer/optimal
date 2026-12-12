@@ -42,6 +42,12 @@ export class MarkdownService {
       (code.lang === 'exercise' ? renderExercise(code.text, k => this.i18n.t(k), this.exerciseIndex++) : null) ??
       // Long lines scroll sideways: the block must be reachable with the keyboard. A copy button sits above each block.
       this.codeBlock(defaultCode(code).replace(/^<pre/, '<pre tabindex="0"'));
+    // A wide table scrolls sideways inside its own region instead of widening the page; the region is reachable with the keyboard.
+    // `function`, not an arrow: marked calls the override with the real renderer as `this` (it holds the parser).
+    const i18n = this.i18n;
+    renderer.table = function (this: any, table) {
+      return `<div class="table-wrap" role="region" tabindex="0" aria-label="${i18n.t('md.table')}">${marked.Renderer.prototype.table.call(this, table)}</div>`;
+    };
     marked.use({ renderer });
   }
   toSlug(text: string): string {

@@ -79,3 +79,18 @@ test('an explain block hides its model answer until the learner writes, then kee
   const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
   expect(axe.violations.map(v => `${v.id} (${v.nodes.length})`)).toEqual([]);
 });
+
+test('a table sits in a labelled, keyboard-reachable region and the page does not scroll sideways on a phone', async ({ page }) => {
+  await fresh(page);
+  await passIntroduction(page);
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('courses/algorithms#complexity');
+  const wrap = page.locator('.table-wrap').first();
+  await wrap.scrollIntoViewIfNeeded();
+  await expect(wrap).toHaveAttribute('role', 'region');
+  await expect(wrap).toHaveAttribute('tabindex', '0');
+  await expect(wrap).toHaveAttribute('aria-label', /table/i);
+  await wrap.focus();
+  await expect(wrap).toBeFocused();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});

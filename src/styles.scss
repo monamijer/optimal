@@ -251,13 +251,20 @@ pre code { background: none; padding: 0; }
 .course-main li { margin-bottom: 0.4rem; }
 .course-main blockquote { margin: 0 0 1.5rem; padding: 0 0 0 1.1rem; border-left: 2px solid var(--pen); }
 .course-main blockquote p { color: var(--ink-soft); font-style: italic; }
+.course-main .table-wrap { max-width: 66ch; margin: 0 0 1.75rem; overflow-x: auto; }
+.course-main .table-wrap:focus-visible { outline: 3px solid var(--pen); outline-offset: 2px; }
 .course-main table { font: 400 var(--fs-lg)/1.5 var(--font-ui); width: 100%; max-width: 66ch; margin: 0 0 1.75rem; border-collapse: collapse; }
+.course-main .table-wrap table { margin: 0; }
 .course-main th { text-align: left; font-weight: 500; color: var(--ink-soft); border-bottom: 1px solid var(--ink); padding: 0.5rem 0.75rem 0.5rem 0; }
 .course-main td { border-bottom: 1px solid var(--line); padding: 0.55rem 0.75rem 0.55rem 0; vertical-align: top; }
 /* @keyframes fadeIn {
   from { opacity: 0; transform: translateY(1px); }
   to   { opacity: 1; transform: translateY(0); }
 } */
+
+/* A long token with no space (containment/eradication/recovery, a path, a URL) wraps instead of widening the page. */
+.doc-section { overflow-wrap: break-word; }
+.doc-section p a, .doc-section li a, .doc-section td a, .doc-section blockquote a { text-decoration: underline; text-underline-offset: 0.18em; }
 
 /* Lecture : code et ancres */
 .course-main pre {
@@ -304,6 +311,7 @@ form.quiz fieldset { border: 0; padding: 0; margin: 0 0 1rem; min-width: 0; }
 form.quiz legend { float: none; width: 100%; padding: 0; margin: 0 0 0.35rem; font: 500 1.3rem/1.35 var(--font-display); letter-spacing: -0.01em; }
 form.quiz .quiz-hint { margin: 0 0 0.9rem; font: 400 var(--fs-sm) var(--font-ui); color: var(--ink-soft); }
 form.quiz .quiz-option { display: flex; gap: 0.75rem; align-items: flex-start; padding: 0.7rem 0.9rem; margin: 0 0 0.45rem; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; font: 400 var(--fs-base)/1.5 var(--font-ui); transition: border-color 0.15s, background 0.15s; }
+form.quiz .quiz-option > span { min-width: 0; overflow-wrap: anywhere; }
 form.quiz .quiz-option:hover { border-color: var(--ink-soft); }
 form.quiz .quiz-option:has(input:checked) { border-color: var(--pen); background: color-mix(in srgb, var(--pen) 7%, var(--sheet)); }
 form.quiz .quiz-option input { margin-top: 0.3rem; width: 1.1rem; height: 1.1rem; flex: none; accent-color: var(--pen); }
