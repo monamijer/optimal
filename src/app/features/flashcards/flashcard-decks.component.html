@@ -12,6 +12,9 @@
         <h2>{{ d.title }}</h2>
         @if (d.summary.total) {
           <p>{{ 'fc.counts' | t: { count: d.summary.total, total: d.summary.total, unseen: d.summary.unseen, missed: d.summary.missed, almost: d.summary.almost, known: d.summary.known } }}</p>
+          @if (d.summary.due) {
+            <p class="fc-due">{{ 'fc.due' | t: { due: d.summary.due } }}</p>
+          }
           <a class="fc-btn" [routerLink]="['/flashcards', d.id]">{{ 'fc.start' | t }}<span class="visually-hidden"> — {{ d.title }}</span></a>
         } @else {
           <p class="fc-none">{{ 'fc.none' | t }}</p>

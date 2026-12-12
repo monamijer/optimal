@@ -78,7 +78,7 @@ describe('BackupService', () => {
   });
 
   it('keeps flashcard ratings through export and restore, and rejects an impossible level', async () => {
-    const rec = { courseId: 'algorithms', chapterId: 'sorting', index: 1, level: 2, at: '2026-12-02T10:00:00.000Z', times: 3 };
+    const rec = { courseId: 'algorithms', chapterId: 'sorting', index: 1, level: 2, at: '2026-12-02T10:00:00.000Z', times: 3, streak: 2 };
     await store.put('flashcards', 'algorithms:sorting:1', rec);
     const backup = await service.build();
     expect(backup.data['flashcards'].length).toBe(1);
@@ -86,10 +86,15 @@ describe('BackupService', () => {
     bad.data['flashcards'][0].value.level = 7;
     bad.checksum = '';
     await expectAsync(service.parse(fileOf(bad))).toBeRejectedWithError(BackupError, /bk\.err\.entry/);
+    const badStreak = JSON.parse(JSON.stringify(backup));
+    badStreak.data['flashcards'][0].value.streak = -1;
+    badStreak.checksum = '';
+    await expectAsync(service.parse(fileOf(badStreak))).toBeRejectedWithError(BackupError, /bk\.err\.entry/);
     store = new MemoryLearningStore();
     await setup();
     await service.restore(backup, 'replace');
     expect(TestBed.inject(FlashcardService).ratings()['algorithms:sorting:1'].level).toBe(2);
+    expect(TestBed.inject(FlashcardService).ratings()['algorithms:sorting:1'].streak).toBe(2);
   });
 
   it('keeps the daily goal through export and restore', async () => {

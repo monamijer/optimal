@@ -20,3 +20,5 @@ h1 { margin: 0 0 .4rem; }
 .fc-rate { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
 .fc-rate legend { font: 600 var(--fs-md) var(--font-ui); color: var(--ink-soft); margin-bottom: .4rem; float: none; width: auto; padding: 0; }
 .fc-done .fc-link { margin-left: 1rem; font: 600 var(--fs-lg) var(--font-ui); }
+
+.fc-due { margin: 0 0 .75rem; font-weight: 600; color: var(--ink, inherit); }
