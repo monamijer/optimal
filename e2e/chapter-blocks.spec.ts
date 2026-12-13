@@ -39,6 +39,20 @@ test('a flashcard written in a chapter shows a collapsed answer, and joins the d
   expect(axe.violations.map(v => `${v.id} (${v.nodes.length})`)).toEqual([]);
 
   await page.locator('.done-btn').first().click();
+  // The click saves asynchronously: wait for the stored progress before leaving the page, or a loaded machine loses it.
+  await expect.poll(() => page.evaluate(async () => {
+    const db = await new Promise<IDBDatabase>((res, rej) => {
+      const r = indexedDB.open('optimal-learning', 1);
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => rej(r.error);
+    });
+    const rec = await new Promise<{ value?: { completed?: string[] } } | undefined>(res => {
+      const g = db.transaction('records').objectStore('records').get('progress/algorithms');
+      g.onsuccess = () => res(g.result);
+      g.onerror = () => res(undefined);
+    });
+    return rec?.value?.completed ?? [];
+  })).toContain('complexity');
   await page.goto('flashcards/algorithms');
   let found = false;
   for (let i = 0; i < 40 && !found; i++) {

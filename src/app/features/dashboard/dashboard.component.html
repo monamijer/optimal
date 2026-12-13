@@ -23,6 +23,7 @@
   <p class="db-help">{{ 'dash.doneHelp' | t }}</p>
 
   <app-daily-goal />
+  <app-course-goal [summaries]="summaries()" />
 
   @if (next().length) {
     <section class="db-block" aria-labelledby="db-next-h">

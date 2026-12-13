@@ -107,6 +107,24 @@ describe('BackupService', () => {
     expect(TestBed.inject(GoalService).daily()).toBe(10);
   });
 
+  it('keeps a course deadline through export and restore, and rejects an impossible date or a wrong id', async () => {
+    await store.put('goals', 'course:algorithms', { courseId: 'algorithms', deadline: '2027-01-09' });
+    const backup = await service.build();
+    expect(backup.data['goals'].length).toBe(1);
+    const badDay = JSON.parse(JSON.stringify(backup));
+    badDay.data['goals'][0].value.deadline = '2027-02-30';
+    badDay.checksum = '';
+    await expectAsync(service.parse(fileOf(badDay))).toBeRejectedWithError(BackupError, /bk\.err\.entry/);
+    const badId = JSON.parse(JSON.stringify(backup));
+    badId.data['goals'][0].id = 'course:reseaux';
+    badId.checksum = '';
+    await expectAsync(service.parse(fileOf(badId))).toBeRejectedWithError(BackupError, /bk\.err\.entry/);
+    store = new MemoryLearningStore();
+    await setup();
+    await service.restore(backup, 'replace');
+    expect(TestBed.inject(GoalService).deadlines()).toEqual({ algorithms: '2027-01-09' });
+  });
+
   it('rejects an impossible goal', async () => {
     await store.put('goals', 'daily', { dailyQuestions: 10 });
     const backup = await service.build();
