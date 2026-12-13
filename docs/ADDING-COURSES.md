@@ -96,7 +96,7 @@ What is the time complexity of binary search?
 - Multiple `[x]` markers indicate a multiple-answer question (checkboxes).
 - The explanation line (`>`) is optional.
 - Invalid quizzes, including those without a correct answer or with fewer than two options, are displayed as code blocks.
-- Quiz results are not currently persisted. Result persistence is planned as part of the spaced-repetition feature.
+- Quiz answers are saved in the learner's browser only (never sent anywhere). They feed the chapter gate, the statistics, the weak spots page and the flashcard decks.
 
 ## Flashcards
 
