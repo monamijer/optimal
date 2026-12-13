@@ -54,15 +54,19 @@ test('a flashcard written in a chapter shows a collapsed answer, and joins the d
     return rec?.value?.completed ?? [];
   })).toContain('complexity');
   await page.goto('flashcards/algorithms');
+  const seen: string[] = [];
   let found = false;
-  for (let i = 0; i < 40 && !found; i++) {
-    if (await page.locator('.fc-done').count()) break;
-    const front = (await page.locator('.fc-front').first().textContent()) ?? '';
+  for (let i = 0; i < 40; i++) {
+    // Wait for a card, the end of the session or an empty deck, so a slow load never turns into a 30 s hang.
+    await expect(page.locator('.fc-front, .fc-done, .fc-none').first()).toBeVisible({ timeout: 15_000 });
+    if (await page.locator('.fc-done, .fc-none').count()) break;
+    const front = ((await page.locator('.fc-front').first().textContent()) ?? '').trim();
+    seen.push(front.slice(0, 40));
     if (front.includes(FLASH_QUESTION)) { found = true; break; }
     await page.getByRole('button', { name: /show|reveal|voir/i }).first().click();
     await page.locator('.fc-rate-btn').first().click();
   }
-  expect(found).toBe(true);
+  expect(found, `cards seen before the session ended: ${seen.join(' | ') || 'none'}`).toBe(true);
 });
 
 test('an explain block hides its model answer until the learner writes, then keeps the work after a reload', async ({ page }) => {
