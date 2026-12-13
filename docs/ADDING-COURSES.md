@@ -133,6 +133,29 @@ Each step halves the remaining range, so ten times more data adds only a few ste
 - The text is stored in the learner's browser (collection `explanations`), apart from the course, and is included in backups.
 - A block without the separator or with an empty side is displayed as a code block.
 
+## Further reading (resources block)
+
+A chapter can point to pages outside Optimal (a wiki, a manual page, a repository, a discussion, a video) with a `resources` block. Link out instead of copying: those sites have their own licences, and they change.
+
+````
+```resources
+- title: Installation guide
+  url: https://wiki.archlinux.org/title/Installation_guide
+  source: archwiki
+  kind: reference
+  why: The official step list; read it after the lab.
+  checked: 2026-12-13
+```
+````
+
+- One entry starts with `- `; the other fields are indented by two spaces. Every field is required and holds one line of plain text (no Markdown, no HTML).
+- `url` must be an `https` link without credentials.
+- `source` is one of `archwiki`, `wikipedia`, `manpage`, `github`, `stackoverflow`, `askubuntu`, `reddit`, `youtube`, `sourceforge`, `book`, `blog`, `other`. For the first nine the link must go to that site's own host (a badge must not lie); `book`, `blog` and `other` are free.
+- `kind` is `reference`, `tutorial`, `discussion`, `video` or `detour`. A detour is an adjacent, unexpected page that the chapter does not need but that widens it.
+- `title` is at most 120 characters, `why` at most 300: say why a learner should open it, not what the page is called.
+- `checked` is the day (`YYYY-MM-DD`) you last opened the page and confirmed it still says what the chapter relies on. `npm run catalog:check` fails on a future day and warns when it is older than 180 days.
+- Links open in a new tab with `rel="noopener noreferrer"`. Nothing about them is stored in the learner's browser.
+
 ## Content and Security Considerations
 
 - Markdown HTML is sanitized using DOMPurify. Scripts and event handlers are removed. Do not attempt to bypass this protection.
