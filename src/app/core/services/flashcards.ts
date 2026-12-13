@@ -25,7 +25,29 @@ export interface CardRating {
   level: CardLevel;
   at: string;
   times: number;
+  /** Consecutive "knew it" ratings. Missing in older ratings and backups: read as 1 for a "knew it", 0 otherwise. */
+  streak?: number;
 }
+
+const DAY_MS = 86_400_000;
+/** Days before a card is due again after each consecutive "knew it". The last value repeats. */
+export const KNOWN_INTERVAL_DAYS: readonly number[] = [3, 7, 14, 30];
+
+/** Days until the next review: missed 1, almost 2, knew it 3, 7, 14 then 30 (a miss starts over). */
+export function intervalDays(level: CardLevel, streak: number): number {
+  if (level === 0) return 1;
+  if (level === 1) return 2;
+  return KNOWN_INTERVAL_DAYS[Math.min(Math.max(streak, 1), KNOWN_INTERVAL_DAYS.length) - 1];
+}
+
+/** When the card is due again, in ms since epoch. An unreadable date counts as due now. */
+export function dueAt(r: CardRating): number {
+  const at = Date.parse(r.at);
+  if (Number.isNaN(at)) return 0;
+  return at + intervalDays(r.level, r.streak ?? (r.level === 2 ? 1 : 0)) * DAY_MS;
+}
+
+export const isDue = (r: CardRating, now: number): boolean => dueAt(r) <= now;
 
 /** Cards written as flashcard blocks use indexes from here up, so they never collide with quiz questions of the same chapter. */
 export const FLASHCARD_BLOCK_OFFSET = 1000;
@@ -54,15 +76,17 @@ export function cardFromFlashcard(source: string, courseId: string, chapterId: s
 }
 
 /**
- * The cards of one session: cards never rated first (course order), then the ones rated lowest,
- * the longest ago first. A rating is a self-assessment: it never touches quiz results or the gate.
+ * The cards of one session: cards never rated first (course order), then the cards due for review,
+ * the most overdue first, then the ones not due yet, the soonest first (so a session is never empty).
+ * A rating is a self-assessment: it never touches quiz results or the gate.
  */
-export function orderDeck(cards: Card[], ratings: Record<string, CardRating>, size: number): Card[] {
+export function orderDeck(cards: Card[], ratings: Record<string, CardRating>, size: number, now = Date.now()): Card[] {
   const unseen = cards.filter(c => !ratings[c.id]);
-  const seen = cards
-    .filter(c => ratings[c.id])
-    .sort((a, b) => ratings[a.id].level - ratings[b.id].level || ratings[a.id].at.localeCompare(ratings[b.id].at));
-  return [...unseen, ...seen].slice(0, Math.max(0, size));
+  const byDue = (a: Card, b: Card) => dueAt(ratings[a.id]) - dueAt(ratings[b.id]) || ratings[a.id].level - ratings[b.id].level;
+  const seen = cards.filter(c => ratings[c.id]);
+  const due = seen.filter(c => isDue(ratings[c.id], now)).sort(byDue);
+  const later = seen.filter(c => !isDue(ratings[c.id], now)).sort(byDue);
+  return [...unseen, ...due, ...later].slice(0, Math.max(0, size));
 }
 
 export interface DeckSummary {
@@ -71,16 +95,21 @@ export interface DeckSummary {
   missed: number;
   almost: number;
   known: number;
+  /** Rated cards due for review now (a subset of missed, almost and known). */
+  due: number;
 }
 
-export function deckSummary(cards: Card[], ratings: Record<string, CardRating>): DeckSummary {
-  const s: DeckSummary = { total: cards.length, unseen: 0, missed: 0, almost: 0, known: 0 };
+export function deckSummary(cards: Card[], ratings: Record<string, CardRating>, now = Date.now()): DeckSummary {
+  const s: DeckSummary = { total: cards.length, unseen: 0, missed: 0, almost: 0, known: 0, due: 0 };
   for (const c of cards) {
     const r = ratings[c.id];
     if (!r) s.unseen++;
-    else if (r.level === 0) s.missed++;
-    else if (r.level === 1) s.almost++;
-    else s.known++;
+    else {
+      if (r.level === 0) s.missed++;
+      else if (r.level === 1) s.almost++;
+      else s.known++;
+      if (isDue(r, now)) s.due++;
+    }
   }
   return s;
 }

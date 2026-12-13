@@ -160,7 +160,9 @@ function cleanRecord(collection: string, raw: unknown): LearningRecord | null {
     const at = str(value['at'], 40);
     if (!courseId || !chapterId || !at || !isCardLevel(level)) return null;
     if (![index, times].every(n => typeof n === 'number' && Number.isInteger(n) && n >= 0 && n < 1_000_000)) return null;
-    return { id, updatedAt, value: { courseId, chapterId, index, level, at, times } };
+    const streak = value['streak'];
+    if (streak !== undefined && !(typeof streak === 'number' && Number.isInteger(streak) && streak >= 0 && streak < 1_000_000)) return null;
+    return { id, updatedAt, value: { courseId, chapterId, index, level, at, times, ...(streak !== undefined ? { streak } : {}) } };
   }
   if (collection === 'goals') {
     if (id.startsWith('course:')) {

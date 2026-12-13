@@ -16,7 +16,8 @@ export class FlashcardService {
   async rate(card: Card, level: CardLevel): Promise<void> {
     await this.ready;
     const prev = this.state()[card.id];
-    const next: CardRating = { courseId: card.courseId, chapterId: card.chapterId, index: card.index, level, at: new Date().toISOString(), times: (prev?.times ?? 0) + 1 };
+    const streak = level === 2 ? (prev?.level === 2 ? (prev.streak ?? 1) + 1 : 1) : 0;
+    const next: CardRating = { courseId: card.courseId, chapterId: card.chapterId, index: card.index, level, at: new Date().toISOString(), times: (prev?.times ?? 0) + 1, streak };
     this.state.update(m => ({ ...m, [card.id]: next }));
     await this.store.put(COLLECTION, card.id, next);
   }
