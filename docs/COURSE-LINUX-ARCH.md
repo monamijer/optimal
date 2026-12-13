@@ -129,11 +129,15 @@ Partitioning, formatting and boot loader steps can destroy data. Every such chap
 
 Each batch is one pull request. A course appears in the catalogue as soon as it has chapters, so unfinished chapters are not listed (`course.json` lists only finished files).
 
-## Decisions needed from the maintainer
+## Decisions (2026-12-13)
 
-1. Two courses (recommended) or one.
-2. Free or premium access. Recommended: free, since the course mostly points to open sources.
-3. English only first, or English and French together. The project standard is English with French translations; together doubles the effort per chapter. Recommended: English first, French per batch afterwards.
-4. Scope: x86-64 only (Arch's official architecture), no dual-boot. Recommended.
-5. Which video channels and blogs to include, against the three criteria above.
-6. Whether to add the "work in progress" marker.
+1. **Two courses**: `linux_fundamentals` and `arch_linux`.
+2. **Free access** for both.
+3. **English first**, French added per batch afterwards.
+4. **Scope**: x86-64 only, no dual-boot.
+5. **Video channels and blogs are included**, chosen one by one with the maintainer against the three criteria above (maintained, accurate on current Arch, permissive about linking). None is selected yet.
+6. **A "work in progress" marker** on the course card while a course is incomplete (one new catalogue field).
+
+## Reference material for authors
+
+Arch ships an offline copy of the wiki as a package (`arch-wiki-docs`, HTML pages) and the script that builds it is public (`lahwaacz/arch-wiki-docs` on GitHub). The automated environment cannot install the package (its package mirrors are not reachable from there) or run the script (it needs the wiki itself). The maintainer can install or build it on their own machine and share **only the pages of the batch being written** (for example the pages of the Installation guide and its direct links). The dump is used to check facts, is never committed to this repository, and the date of the package build is recorded in the chapter's verification note.
