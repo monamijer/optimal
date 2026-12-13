@@ -2,6 +2,19 @@
 
 Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow [Semantic Versioning](https://semver.org/); 0.x means the platform is not feature-complete yet.
 
+## [0.5.0] - 2026-12-13
+
+### Learning
+- Flashcards follow a review schedule: after each self-rating a card comes back after 1 day (missed), 2 days (almost) or 3, 7, 14 and 30 days for consecutive "knew it" ratings. A session lists new cards first, then the cards due, and the deck list shows how many are due today. Older ratings and backups keep working.
+- A second goal type: finish a course by a date. The dashboard shows chapters left, days left and, with a week or more left, the pace in chapters per week. A passed date is only reported, with no penalty. Goals are kept in the browser and in backups.
+
+### Quality
+- The flashcard end-to-end test waits for stored progress and for the deck to load, and reports the cards it saw when it fails (it failed intermittently on a loaded machine).
+- End-to-end tests for the review schedule and the course goal (English and French, 320 px, accessibility checks).
+
+### Documentation
+- The README lists the current features (review schedule, explain prompts, goals, statistics, notebook). The course authoring guide no longer says quiz results are not saved.
+
 ## [0.4.1] - 2026-12-12
 
 ### Fixed
