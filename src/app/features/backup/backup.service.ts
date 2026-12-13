@@ -1,7 +1,7 @@
 import { FlashcardService } from '../../core/services/flashcard.service';
 import { isCardLevel } from '../../core/services/flashcards';
 import { GoalService } from '../../core/services/goal.service';
-import { isValidDailyGoal } from '../../core/services/goal';
+import { isValidDailyGoal, isValidDeadline } from '../../core/services/goal';
 import { effect, inject, Injectable, signal } from '@angular/core';
 import { LEARNING_STORE, LearningRecord } from '../../core/storage/learning-store';
 import { ExerciseProgressService } from '../../core/services/exercise-progress.service';
@@ -163,6 +163,12 @@ function cleanRecord(collection: string, raw: unknown): LearningRecord | null {
     return { id, updatedAt, value: { courseId, chapterId, index, level, at, times } };
   }
   if (collection === 'goals') {
+    if (id.startsWith('course:')) {
+      const courseId = str(value['courseId'], 120);
+      const deadline = value['deadline'];
+      if (!courseId || id !== `course:${courseId}` || !isValidDeadline(deadline)) return null;
+      return { id, updatedAt, value: { courseId, deadline } };
+    }
     const q = value['dailyQuestions'];
     if (id !== 'daily' || !isValidDailyGoal(q)) return null;
     return { id, updatedAt, value: { dailyQuestions: q } };
