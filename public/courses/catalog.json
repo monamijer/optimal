@@ -136,6 +136,25 @@
       }
     },
     {
+      "id": "linux_fundamentals",
+      "title": "Linux fundamentals",
+      "description": "Learn how a Linux system is organized and how to work on it from the command line: the shell, the file tree, files and text, and the documentation that ships with your system.",
+      "icon": "bi-terminal-fill",
+      "accessLevel": "free",
+      "category": "Systèmes",
+      "tags": [
+        "Linux",
+        "Shell",
+        "Beginner"
+      ],
+      "chapters": [
+        "what-is-linux.md",
+        "shell-and-file-tree.md",
+        "files-and-text.md",
+        "getting-help.md"
+      ]
+    },
+    {
       "id": "reseaux",
       "title": "Computer networking",
       "description": "Understand how networks work, from packets and IP addressing to TCP, DNS, HTTP, routing, security and troubleshooting.",
