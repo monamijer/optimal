@@ -152,7 +152,9 @@
         "what-is-linux.md",
         "shell-and-file-tree.md",
         "files-and-text.md",
-        "getting-help.md"
+        "getting-help.md",
+        "users-and-permissions.md",
+        "processes-and-services.md"
       ]
     },
     {
