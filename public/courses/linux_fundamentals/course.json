@@ -16,6 +16,8 @@
     "files-and-text.md",
     "getting-help.md",
     "users-and-permissions.md",
-    "processes-and-services.md"
+    "processes-and-services.md",
+    "packages-and-repositories.md",
+    "disks-and-filesystems.md"
   ]
 }
