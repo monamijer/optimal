@@ -6,7 +6,24 @@ import DOMPurify from "dompurify"
 import { renderQuiz } from "./quiz-markdown";
 import { renderFlashcard } from "./flashcard-markdown";
 import { renderExplain } from "./explain-markdown";
+import { renderResources } from "./resources-markdown";
 import { ParsedExercise, parseExercise, renderExercise } from './exercise-markdown';
+
+/**
+ * Links of the "resources" block leave Optimal: they open in a new tab and never pass the opener along.
+ * `target` is not kept by DOMPurify, so it is added after sanitising, for those links only.
+ */
+let resourceLinksHooked = false;
+function hookResourceLinks(): void {
+  if (resourceLinksHooked) return;
+  resourceLinksHooked = true;
+  DOMPurify.addHook('afterSanitizeAttributes', (node: any) => {
+    if (node.nodeName === 'A' && node.classList?.contains('res-link')) {
+      node.setAttribute('target', '_blank');
+      node.setAttribute('rel', 'noopener noreferrer');
+    }
+  });
+}
 
 @Injectable({
   providedIn: 'root'
@@ -19,6 +36,7 @@ export class MarkdownService {
   private explainIndex = 0;
 
   constructor(){
+    hookResourceLinks();
     marked.setOptions({
       async: false
     });
@@ -39,6 +57,7 @@ export class MarkdownService {
       (code.lang === 'quiz' ? renderQuiz(code.text, k => this.i18n.t(k), this.quizIndex++) : null) ??
       (code.lang === 'flashcard' ? renderFlashcard(code.text, k => this.i18n.t(k)) : null) ??
       (code.lang === 'explain' ? renderExplain(code.text, k => this.i18n.t(k), this.explainIndex++) : null) ??
+      (code.lang === 'resources' ? renderResources(code.text, k => this.i18n.t(k)) : null) ??
       (code.lang === 'exercise' ? renderExercise(code.text, k => this.i18n.t(k), this.exerciseIndex++) : null) ??
       // Long lines scroll sideways: the block must be reachable with the keyboard. A copy button sits above each block.
       this.codeBlock(defaultCode(code).replace(/^<pre/, '<pre tabindex="0"'));

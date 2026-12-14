@@ -60,3 +60,18 @@ test('rejects a code block that is never closed or swallows the next one', () =>
   writeFileSync(join(dir, 'a', 'a.md'), '# x\n```quiz\n```\n```c\nint x;\n');
   assert.throws(() => buildCatalog(dir), /opened at line 4 is never closed/);
 });
+
+test('a resources block is checked in chapters and translations; a stale day only warns', () => {
+  const entry = (extra = '') => '```resources\n- title: T\n  url: https://wiki.archlinux.org/title/Pacman\n  source: archwiki\n  kind: reference\n  why: Why.\n  checked: 2026-01-01\n' + extra + '```\n';
+  const dir = fixture({ a: { meta: valid, files: ['a.md'] } });
+  const chapter = join(dir, 'a', 'a.md');
+  writeFileSync(chapter, '# x\n' + entry() + '```quiz\n```\n');
+  const warnings = [];
+  buildCatalog(dir, warnings, new Date('2026-12-14T00:00:00Z'));
+  assert.match(warnings.join('\n'), /a\/a\.md: resources entry 1 \("T"\): last checked 2026-01-01/);
+  writeFileSync(chapter, '# x\n' + entry('  checked: 2026-01-02\n') + '```quiz\n```\n');
+  assert.throws(() => buildCatalog(dir, [], new Date('2026-12-14T00:00:00Z')), /a\/a\.md: resources entry 1: field "checked" is repeated/);
+  writeFileSync(chapter, '# x\n```quiz\n```\n');
+  writeFileSync(join(dir, 'a', 'a.fr.md'), '# x\n```resources\n- title: T\n  url: http://x.org\n  source: blog\n  kind: video\n  why: W\n  checked: 2026-01-01\n```\n```quiz\n```\n');
+  assert.throws(() => buildCatalog(dir), /a\/a\.fr\.md: resources entry 1: "url" must be a valid https link/);
+});

@@ -8,6 +8,7 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { checkResourceBlocks } from './resources-check.mjs';
 
 const ACCESS_LEVELS = ['free', 'premium'];
 const MIN_WORDS = 50;
@@ -16,7 +17,7 @@ const MIN_WORDS = 50;
 export const slug = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-');
 
 /** `warnings` (optional array) receives non-blocking remarks, e.g. chapters that are still empty. */
-export function buildCatalog(coursesDir, warnings = []) {
+export function buildCatalog(coursesDir, warnings = [], now = new Date()) {
   const errors = [];
   const courses = [];
 
@@ -72,6 +73,9 @@ export function buildCatalog(coursesDir, warnings = []) {
             else errors.push(`${id}/${file}: the code block opened at line ${open} is not closed before line ${i + 1}`);
           });
           if (open) errors.push(`${id}/${file}: the code block opened at line ${open} is never closed`);
+          const res = checkResourceBlocks(source, now);
+          errors.push(...res.errors.map(e => `${id}/${file}: ${e}`));
+          warnings.push(...res.warnings.map(w => `${id}/${file}: ${w}`));
           // Every chapter ends with a quiz: it is what lets the learner move on to the next chapter.
           if (!/```quiz\n/.test(source)) errors.push(`${id}/${file}: chapter has no quiz block (each chapter needs at least one)`);
           // Code exercises: well-formed, and their `@include` files exist
@@ -115,6 +119,9 @@ export function buildCatalog(coursesDir, warnings = []) {
         if (!chapterSet.has(`${base}.md`)) { errors.push(`${id}: translation "${file}" has no chapter "${base}.md" in course.json`); continue; }
         const source = readFileSync(join(coursesDir, id, file), 'utf8');
         const original = readFileSync(join(coursesDir, id, `${base}.md`), 'utf8');
+        const resT = checkResourceBlocks(source, now);
+        errors.push(...resT.errors.map(e => `${id}/${file}: ${e}`));
+        warnings.push(...resT.warnings.map(w => `${id}/${file}: ${w}`));
         const a = headingsOf(original).join(''), b = headingsOf(source).join('');
         if (a !== b) warnings.push(`${id}/${file}: heading structure differs from ${base}.md (sections should match one to one)`);
         // Quiz answers are stored by position, so a translation must have exactly as many quizzes as the original.

@@ -349,6 +349,20 @@ form.quiz button:hover { background: var(--pen); color: #fff; }
 .course-main form.explain .xp-rating p { flex-basis: 100%; margin: 0; font: 600 var(--fs-sm) var(--font-ui); color: var(--ink-soft); max-width: none; }
 .course-main form.explain .xp-rate[aria-pressed='true'] { background: var(--pen); color: var(--on-pen); border-color: var(--pen); }
 .course-main form.explain .xp-note { margin: 0.6rem 0 0; font: 400 var(--fs-sm) var(--font-ui); color: var(--ink-soft); max-width: none; }
+/* "Further reading" block: links that leave Optimal, each with the reason to read it and the day it was checked */
+.course-main aside.resources { margin: 2rem 0; padding: 1rem 1.3rem 1.2rem; max-width: 66ch; background: var(--sheet); border: 1px solid var(--line); border-left: 4px solid var(--ink-soft); border-radius: 12px; }
+.course-main aside.resources p { margin: 0; max-width: none; }
+.course-main aside.resources .res-title { margin-bottom: 0.6rem; font: 600 var(--fs-md) var(--font-ui); }
+.course-main aside.resources .res-list { list-style: none; margin: 0; padding: 0; }
+.course-main aside.resources .res-item { padding: 0.7rem 0; border-top: 1px solid var(--line); }
+.course-main aside.resources .res-item:first-child { padding-top: 0; border-top: 0; }
+.course-main aside.resources .res-link { font: 600 var(--fs-base) var(--font-ui); color: var(--pen); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.course-main aside.resources .res-link:focus-visible { outline: 3px solid var(--pen); outline-offset: 2px; }
+.course-main aside.resources .res-meta { margin-top: 0.15rem; font: 500 var(--fs-sm) var(--font-ui); color: var(--ink-soft); overflow-wrap: anywhere; }
+.course-main aside.resources .res-kind { font-weight: 600; color: var(--ink); }
+.course-main aside.resources .res-detour .res-kind { padding: 0 0.35rem; border-radius: 3px; background: var(--marker); color: #1a1d24; }
+.course-main aside.resources .res-why { margin-top: 0.3rem; }
+.course-main aside.resources .res-checked { margin-top: 0.25rem; font: 400 var(--fs-sm) var(--font-ui); color: var(--ink-soft); }
 form.quiz button:focus-visible, form.quiz input:focus-visible { outline: 3px solid var(--pen); outline-offset: 3px; }
 form.quiz .quiz-feedback { margin-top: 1rem; font: 400 var(--fs-base)/1.55 var(--font-ui); }
 form.quiz .quiz-feedback.ok { font-weight: 500; }
