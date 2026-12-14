@@ -51,6 +51,10 @@ A single 25-chapter course is the alternative. It is simpler for the catalogue b
 
 Dual-boot next to another system is deliberately **out of scope** (high risk of data loss); the course links to the relevant wiki page with a warning.
 
+## Positioning
+
+Many sites teach Linux commands. What sets this course apart is its objective: it is the foundation for system administration, security engineering, forensics and penetration testing, and the reader sees that connection in every chapter (the **In the field** section). We promise skills and a path, never a job title. Offensive material stays within what a learner can do legally: their own virtual machine, made-up data, or platforms built for practice (such as OverTheWire Bandit). Nothing in the course targets a third party's system.
+
 ## Chapter standard
 
 Every chapter has, in this order:
@@ -60,6 +64,7 @@ Every chapter has, in this order:
 - A lab to run in a virtual machine, with the expected output and the common mistakes.
 - A quiz (4 questions), two flashcards and one "explain in your own words" prompt, using the existing blocks.
 - A `resources` block (below): 3 to 6 external sources, each with the reason to read it, and **one detour**.
+- An **In the field** section before the key takeaways: where the chapter's skill is used in system administration, security engineering, forensics or penetration testing, with an exercise on the reader's own machine or on made-up data (documentation address ranges, never real hosts).
 
 ### Serendipity: the detour
 
@@ -114,6 +119,8 @@ Arch is a rolling release, so a procedure that was right last quarter can be wro
 - Readers can report an outdated chapter through an issue template.
 
 ## Safety
+
+Security-related exercises follow one rule, stated in chapter 1 and repeated where it matters: practise only on systems you own or on platforms built for practice, never on a system you do not own without written permission. Exercises use made-up logs and addresses from the ranges reserved for documentation (192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24).
 
 Partitioning, formatting and boot loader steps can destroy data. Every such chapter starts in a virtual machine, tells the reader to identify the target disk before any write, uses a visible warning, and never shows a destructive command without that context.
 

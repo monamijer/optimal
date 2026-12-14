@@ -78,6 +78,12 @@ $ ls -a
 
 Keyboard help that saves time: **Tab** completes names, the **Up** arrow recalls the previous command, **Ctrl+R** searches the history, **Ctrl+C** interrupts a running program, and **Ctrl+D** ends input (or closes the shell).
 
+## In the field: know where to look
+
+Configuration answers "how is this machine set up?", and logs answer "what happened?". That is why people who investigate systems spend time in `/etc` and in `/var/log`, which hier(7) describes as holding miscellaneous log files, and in home directories, where hidden files (names starting with a dot) keep per-user settings. Some files there are readable only by the administrator; that is the permission system at work, and a later chapter covers it.
+
+Add to your `machine-card.txt`: the output of `ls -ld /var/log`, and three hidden entries from `ls -a ~`. Only read; do not change anything. NIST's guide to integrating forensic techniques into incident response, linked below, shows how professionals think about this work.
+
 ## Key takeaways: the shell and the tree
 
 - The shell runs the commands you type; a command line is a command, options and arguments.
@@ -85,6 +91,7 @@ Keyboard help that saves time: **Tab** completes names, the **Up** arrow recalls
 - Absolute paths start with `/`; relative paths start at the current directory; `~` is home and `..` the parent.
 - `/etc` holds configuration, `/var` changing data, `/usr` programs, `/dev`, `/proc` and `/sys` expose devices and the kernel.
 - "Everything is a file" describes a style of interface, not an absolute rule.
+- Configuration lives in `/etc`, logs in `/var/log`, per-user settings in hidden files in home: the first places an investigator looks.
 
 ```quiz
 You are in /home/ana/docs. Which command takes you to /home/ana?
@@ -160,6 +167,12 @@ Everything lives in one tree that starts at the root `/`. A second disk is not g
   source: book
   kind: tutorial
   why: A free book (PDF) that walks through the shell step by step; its first chapters match this one.
+  checked: 2026-12-14
+- title: Guide to Integrating Forensic Techniques into Incident Response (NIST SP 800-86)
+  url: https://www.nist.gov/publications/guide-integrating-forensic-techniques-incident-response
+  source: other
+  kind: reference
+  why: NIST's 2006 guide, written to help organizations investigate computer security incidents and presenting forensics from an IT view. It is not a step-by-step manual, so read it for the way of thinking.
   checked: 2026-12-14
 - title: Everything is a file
   url: https://en.wikipedia.org/wiki/Everything_is_a_file

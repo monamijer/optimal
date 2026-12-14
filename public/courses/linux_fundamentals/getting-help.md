@@ -63,6 +63,12 @@ The output of `type ls`, the options listed by `help cd` and the result of `man 
 
 Exercise: find out, using only the manuals, which option of `ls` sorts files by modification time, and which option reverses the order.
 
+## In the field: reading the manual is the job
+
+Security tools are mostly documented the way you learned here: `--help`, manual pages and project manuals. Nobody remembers every option, so what separates people is how quickly they find the right one. That is also the stated approach of the OverTheWire **Bandit** wargame, which describes itself as aimed at absolute beginners and tells players to use `man` pages, `help` for shell builtins and search engines. It is a game built for practice: you connect over SSH to a server the organizers run for that purpose.
+
+After this chapter you have the skills to start it. Rules of the road: use it, or your own virtual machine, for practice; never point a tool at a system you do not own or have written permission to test.
+
 ## Key takeaways: getting help
 
 - `--help` is the fast answer, `man` the full reference, `help` covers shell builtins, and `type` shows what a name really is.
@@ -70,6 +76,7 @@ Exercise: find out, using only the manuals, which option of `ls` sorts files by 
 - Sections: 1 commands, 2 system calls, 3 library calls, 4 special files, 5 file formats, 7 conventions, 8 administration.
 - `man 5 passwd` and `man passwd` can show different pages; the number picks the section.
 - `man -k` and `man -f` find pages by keyword or by name.
+- Finding the right option fast in the documentation is a core professional skill, and practice platforms exist for it.
 
 ```quiz
 Which section of the manual describes the format of a configuration file such as the password file?
@@ -133,6 +140,12 @@ First `type` the name to see whether it is a builtin or a program. Then run it w
   source: manpage
   kind: reference
   why: Lists the manual sections with their meaning and the standard parts of a page.
+  checked: 2026-12-14
+- title: OverTheWire Bandit wargame
+  url: https://overthewire.org/wargames/bandit/
+  source: other
+  kind: tutorial
+  why: A free game for absolute beginners that teaches by making you read manuals and solve small tasks in a real shell. Start it after this chapter; each level's page tells you how to reach the next.
   checked: 2026-12-14
 - title: UNIX Programmer's Manual, First Edition (3 November 1971)
   url: https://www.nokia.com/bell-labs/about/dennis-m-ritchie/1stEdman.html
