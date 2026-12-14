@@ -54,7 +54,7 @@ export function checkResourceBlocks(source, now = new Date()) {
         try {
           const u = new URL(e.url);
           if (u.protocol !== 'https:' || !u.hostname || u.username || u.password) throw new Error('bad');
-          host = u.hostname;
+          host = u.hostname.replace(/^www\./, '');
         } catch { errors.push(`${where}: "url" must be a valid https link without credentials`); }
       }
       if (e.source && !RESOURCE_SOURCES.includes(e.source)) errors.push(`${where}: unknown source "${e.source}"`);
