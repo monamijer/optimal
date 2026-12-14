@@ -18,6 +18,7 @@
     "users-and-permissions.md",
     "processes-and-services.md",
     "packages-and-repositories.md",
-    "disks-and-filesystems.md"
+    "disks-and-filesystems.md",
+    "how-a-machine-boots.md"
   ]
 }
