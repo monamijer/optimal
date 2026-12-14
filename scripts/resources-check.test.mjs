@@ -30,6 +30,11 @@ test('rejects http, credentials, unknown source and kind, missing fields and bad
   assert.match(bad({ title: 'x'.repeat(121) }), /"title" is longer/);
 });
 
+test('a leading www. does not break the badge check', () => {
+  const r = checkResourceBlocks(block(entry({ url: 'https://www.man7.org/linux/man-pages/man7/hier.7.html', source: 'manpage' })), now);
+  assert.deepEqual(r.errors, []);
+});
+
 test('a badge must match the host of its link, but book, blog and other are free', () => {
   assert.match(checkResourceBlocks(block(entry({ url: 'https://evil.example/archwiki' })), now).errors.join(), /does not match the host "evil.example"/);
   assert.deepEqual(checkResourceBlocks(block(entry({ source: 'blog', url: 'https://example.org/post' })), now).errors, []);

@@ -37,6 +37,7 @@
 .bi-speedometer2::before { content: "\f580"; }
 .bi-sun::before { content: "\f5a2"; }
 .bi-terminal::before { content: "\f5c3"; }
+.bi-terminal-fill::before { content: "\f5c2"; }
 .bi-trophy-fill::before { content: "\f5e6"; }
 .bi-upload::before { content: "\f603"; }
 .bi-x-lg::before { content: "\f659"; }
