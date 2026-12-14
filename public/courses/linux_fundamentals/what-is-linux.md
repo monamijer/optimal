@@ -50,6 +50,24 @@ Your output will differ. `uname -sr` prints the kernel name and release, `uname 
 
 Common mistake: believing `uname` names the distribution. It describes the kernel only; two different distributions can report the same kernel release.
 
+## Where this course is going
+
+Plenty of sites teach Linux commands. This course has a goal: to give you the foundation that system administration, security engineering, digital forensics and penetration testing all stand on. Those jobs differ, but they share the same first skills: knowing what a machine is, where things live, reading text fast, and finding answers in the documentation. We do not promise a job title; no course can. We promise that every chapter ends with an **In the field** section that shows where its skill is used in that kind of work, with an exercise you can do on your own machine.
+
+One rule goes with it from the first page: practise only on systems you own, or on platforms built for practice, and never on anyone else's machine without written permission.
+
+## In the field: identify the machine
+
+Whoever examines a computer, whether an administrator, an incident responder or a tester working with permission, first asks what it is. The kernel release, the distribution and the architecture decide which commands, paths and updates apply. Build a "machine card" for your own system:
+
+```text
+$ uname -sr
+$ uname -m
+$ grep PRETTY_NAME /etc/os-release
+```
+
+Write the three answers in a file called `machine-card.txt`. You will extend it in later chapters.
+
 ## Key takeaways: what Linux is
 
 - Linux is a kernel; a distribution builds a whole system around it.
@@ -57,6 +75,7 @@ Common mistake: believing `uname` names the distribution. It describes the kerne
 - The GPL requires modified versions to keep their source available.
 - Distributions differ in software, package manager, defaults and release policy, not in the kernel's job.
 - `uname` tells you about the kernel and the machine; `/etc/os-release` tells you about the distribution.
+- Investigating any system starts by identifying it: kernel, distribution, architecture.
 
 ```quiz
 In the strict sense, what does the name "Linux" refer to?

@@ -72,6 +72,26 @@ The exact wording of an error message can differ between versions and languages.
 
 Then try on your own: how would you list the three most frequent lines of a file? (Hint: `sort | uniq -c | sort -n | tail -n 3`.)
 
+## In the field: logs are text, pipes are your microscope
+
+Most evidence on a system is text: logs, configuration, command output. The filters you just learned are the everyday tools for reading it. Here is a small exercise on a **made-up** log; the addresses come from the ranges reserved for documentation, so they belong to nobody.
+
+```text
+$ printf '%s\n' \
+'Dec 14 10:01 sshd: Failed password for admin from 203.0.113.7' \
+'Dec 14 10:02 sshd: Failed password for root from 203.0.113.7' \
+'Dec 14 10:02 sshd: Failed password for root from 198.51.100.4' \
+'Dec 14 10:03 sshd: Accepted password for ana from 192.0.2.10' \
+'Dec 14 10:04 sshd: Failed password for admin from 203.0.113.7' > auth.log
+$ grep -c "Failed password" auth.log
+4
+$ grep "Failed password" auth.log | cut -d' ' -f10 | sort | uniq -c | sort -rn
+      3 203.0.113.7
+      1 198.51.100.4
+```
+
+Read the pipeline from left to right: keep the failures, cut out the tenth space-separated field (the address), sort, count the repeats, then put the biggest count first. You have just ranked the sources of failed logins, which is a real analysis step, done with five small programs. A real log has other formats, so always look at a few lines before choosing the field.
+
 ## Key takeaways: files and text
 
 - `cp`, `mv` and `rm` have no undo; check with `ls` first and practise in a scratch directory.
@@ -79,6 +99,7 @@ Then try on your own: how would you list the three most frequent lines of a file
 - Every program has standard input, output and error (0, 1, 2); `>`, `>>`, `<`, `2>` and `|` rewire them.
 - `>` empties an existing file first, so never redirect a command's output into its own input file.
 - Filters such as `sort`, `uniq`, `grep`, `head` and `wc` combine through pipes into larger jobs.
+- Analysing a log is the same skill: filter the lines, cut a field, sort, count.
 
 ```quiz
 What does `ls a?.txt` list when the directory contains a1.txt, a2.txt, ab12.txt and b1.txt?
