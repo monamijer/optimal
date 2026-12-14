@@ -1,0 +1,130 @@
+# What Linux is, and what it is not
+
+> Objectives: tell the kernel from the rest of the system, explain what a distribution adds, and identify the kernel, distribution and architecture of a machine.
+
+## Kernel, system and distribution
+
+A **kernel** is the part of an operating system that talks to the hardware. It shares the processor, the memory and the devices between programs, and it decides what each program may do. A program never touches the disk directly: it asks the kernel, through a **system call**, and the kernel answers.
+
+**Linux**, in the strict sense, is a kernel. A system you can actually use needs much more around it: a C library, a shell, the basic command-line tools (`ls`, `cp`, `grep`), a program that starts and supervises services, a way to install software, and usually a graphical desktop. Different projects write these parts. That is why one machine running Linux can look very different from another.
+
+## A short history
+
+- **1969.** Unix is born at Bell Labs, first on a PDP-7. Its ideas (small programs, files, pipes) shape everything below.
+- **The GNU project** builds free versions of almost every part of such a system, except the kernel: its own kernel, the Hurd, was still in development.
+- **25 August 1991.** Linus Torvalds announces his project in the `comp.os.minix` newsgroup. He calls it a hobby that will not be "big and professional like GNU", and admits that the code is specific to Intel x86 processors.
+- **September 1991.** A friend puts the first version on an FTP server and names it Linux. Torvalds had preferred "Freax".
+- **Early 1992.** The kernel moves from a licence Torvalds wrote himself to the GNU General Public License (GPL), a **copyleft** licence: whoever distributes a modified version must also make its source code available.
+- **1994.** Linux 1.0.
+
+Putting the Linux kernel together with GNU's tools gave a complete free system. Richard Stallman pushed the name "GNU/Linux" to credit both. Whatever name you prefer, the point stands: the pieces of what people call "Linux" come from many projects.
+
+## What a distribution adds
+
+A **distribution** (distro) is a ready-made system built around the kernel. Besides the kernel it chooses:
+
+- the **software** that is included, and its versions;
+- a **package manager** and the format of its packages, to install, upgrade and remove software;
+- the **defaults**: configuration, desktop, security settings;
+- a **release policy**: fixed releases every few months or years, or a **rolling release** that keeps updating.
+
+Debian, Fedora, Ubuntu and Arch Linux are distributions. They use the same kernel family, so the commands of this course work on all of them. Where a distribution matters (installing software, for instance), the course says so. The second course of this series installs Arch Linux by hand.
+
+## Practice: look at your own system
+
+Run this on a virtual machine, a live USB or any Linux machine you own. The commands only read information.
+
+```text
+$ uname -sr
+Linux 6.x.y
+$ uname -m
+x86_64
+$ cat /etc/os-release
+NAME="..."
+PRETTY_NAME="..."
+$ echo "$SHELL"
+/bin/bash
+```
+
+Your output will differ. `uname -sr` prints the kernel name and release, `uname -m` the processor architecture, `/etc/os-release` describes the **distribution**, and `$SHELL` holds the path of your login shell. Write down the four answers.
+
+Common mistake: believing `uname` names the distribution. It describes the kernel only; two different distributions can report the same kernel release.
+
+## Key takeaways: what Linux is
+
+- Linux is a kernel; a distribution builds a whole system around it.
+- Many basic tools come from the GNU project, which is why the "GNU/Linux" name exists.
+- The GPL requires modified versions to keep their source available.
+- Distributions differ in software, package manager, defaults and release policy, not in the kernel's job.
+- `uname` tells you about the kernel and the machine; `/etc/os-release` tells you about the distribution.
+
+```quiz
+In the strict sense, what does the name "Linux" refer to?
+- [ ] The whole operating system with its desktop and applications
+- [x] The kernel
+- [ ] A particular distribution such as Debian or Arch
+> Linux is the kernel. A distribution adds the C library, tools, package manager and defaults around it.
+```
+
+```quiz
+How did Linus Torvalds describe his project when he announced it in August 1991?
+- [ ] As a commercial replacement for Unix
+- [x] As a hobby, not meant to be big and professional like GNU
+- [ ] As the official kernel of the GNU project
+> He presented it as a hobby, and said his code, written for Intel x86 processors, was not portable.
+```
+
+```quiz
+Two machines run the same kernel release but different distributions. What is most likely to differ?
+- [x] The included software, the package manager, the defaults and the release policy
+- [ ] The way the kernel schedules programs
+- [ ] The existence of the file tree
+> The kernel is shared; the distribution is the choice of everything around it.
+```
+
+```quiz
+Which command shows the name of the distribution rather than the kernel?
+- [ ] `uname -r`
+- [x] `cat /etc/os-release`
+- [ ] `uname -m`
+> `uname -r` prints the kernel release and `uname -m` the architecture; `/etc/os-release` describes the distribution.
+```
+
+```flashcard
+Name three things a distribution adds to the kernel.
+---
+A selection of software (C library, shell, tools, desktop), a package manager, and its own defaults and release policy.
+```
+
+```flashcard
+Why do some people write "GNU/Linux"?
+---
+Because the GNU project supplied most of the rest of the system around the kernel, and Richard Stallman pushed the name to credit both.
+```
+
+```explain
+In your own words: what is the difference between Linux, a Linux distribution, and "the Linux operating system" as people usually say it?
+---
+Linux is only the kernel. A distribution packages that kernel with a C library, tools, a package manager, defaults and a release policy to make a usable system. "The Linux operating system" is the everyday name for that whole package, which is convenient but hides that its parts come from different projects.
+```
+
+```resources
+- title: Linux at 25: why it flourished while others fizzled
+  url: https://spectrum.ieee.org/linux-at-25-why-it-flourished-while-others-fizzled
+  source: other
+  kind: reference
+  why: The story of the kernel, the GNU tools and the licence told in one article; read it to see how the pieces came together.
+  checked: 2026-12-14
+- title: Linux is 34 years old today: Torvalds meekly announced this free new OS in the comp.os.minix newsgroup
+  url: https://www.tomshardware.com/software/linux/linux-is-34-years-old-today-linus-torvalds-meekly-announced-this-free-new-os-in-the-comp-os-minix-newsgroup-on-this-day-in-1991
+  source: other
+  kind: reference
+  why: Retells the 1991 announcement and what Torvalds said about it, including that the code was not portable.
+  checked: 2026-12-14
+- title: The Evolution of the Unix Time-sharing System
+  url: https://www.nokia.com/bell-labs/about/dennis-m-ritchie/hist.html
+  source: other
+  kind: detour
+  why: Dennis Ritchie tells how Unix started on a PDP-7 and how pipes arrived in 1972. You do not need it for this course, but it explains why the tools look the way they do.
+  checked: 2026-12-14
+```
