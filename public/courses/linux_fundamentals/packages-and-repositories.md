@@ -39,6 +39,10 @@ Read it with these cautions:
 - **Removal differs.** `apt remove` keeps small configuration files and `apt purge` deletes them. `dnf remove` also removes the packages that depend on the one you remove. `pacman -R` saves changed configuration files with a `.pacsave` extension.
 - **Interactive versus scripts.** The apt manual says `apt` is meant for end users and "may change behavior between versions"; for scripts it recommends `apt-get` and `apt-cache`.
 
+## Building from source
+
+Not every distribution ships binaries. Gentoo is built on the Portage package system and compiles software locally "according to the user's preferences": optional features are chosen per package or globally with **USE flags**, and one `emerge` command can download, compile and install a package with its dependencies. The cost is time and the benefit is control, which is why Gentoo is aimed at users who want to decide what is installed. Linux From Scratch goes one step further: it is a book of step-by-step instructions for building your own system entirely from source. Its stated reasons are to learn how a Linux system works internally and to be able to audit everything you compile. Reading it, even without doing it, shows what every package manager hides.
+
 ## Signatures: trusting what you install
 
 Installing a package usually runs with administrator privileges, so installing a package means trusting its publisher. Package managers therefore check **signatures**. pacman verifies package signatures with GnuPG, using a directory of trusted keys (by default `/etc/pacman.d/gnupg`), and its default setting is `SigLevel = Required TrustedOnly`: signatures are required on all packages and databases. The dnf manual documents an option, `--nogpgcheck`, that skips checking GPG signatures.
@@ -147,6 +151,18 @@ The package manager resolves and installs the dependencies, keeps a database of 
   kind: reference
   why: The dnf commands used in the table. This page describes DNF 4; newer Fedora releases ship a newer dnf, so check the manual on your system.
   checked: 2026-12-14
+- title: Gentoo Linux
+  url: https://en.wikipedia.org/wiki/Gentoo_Linux
+  source: wikipedia
+  kind: reference
+  why: What a source-based distribution is: Portage, local compilation, USE flags, the binary packages added in 2023 and the choice of init system.
+  checked: 2026-12-15
+- title: Linux From Scratch
+  url: https://linuxfromscratch.org/lfs/
+  source: other
+  kind: tutorial
+  why: A book that builds a customized Linux system entirely from source, to learn how it works internally and to audit it. A long project; skim the table of contents first.
+  checked: 2026-12-15
 - title: Reproducible builds
   url: https://en.wikipedia.org/wiki/Reproducible_builds
   source: wikipedia

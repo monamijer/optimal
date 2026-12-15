@@ -30,6 +30,8 @@ A **distribution** (distro) is a ready-made system built around the kernel. Besi
 
 Debian, Fedora, Ubuntu and Arch Linux are distributions. They use the same kernel family, so the commands of this course work on all of them. Where a distribution matters (installing software, for instance), the course says so. The second course of this series installs Arch Linux by hand.
 
+Distributions also differ in what they ask of you. The Debian Reference presents itself as a post-installation user's guide that covers system administration through shell-command examples for non-developers: a distribution documented as a whole. Gentoo sits at the other end: it compiles software locally, which gives fine control over what is installed (chapter 7 comes back to it). Neither is better in general; they answer the question of how much you want to decide yourself.
+
 ## Practice: look at your own system
 
 Run this on a virtual machine, a live USB or any Linux machine you own. The commands only read information.
@@ -140,6 +142,12 @@ Linux is only the kernel. A distribution packages that kernel with a C library, 
   kind: reference
   why: Retells the 1991 announcement and what Torvalds said about it, including that the code was not portable.
   checked: 2026-12-14
+- title: Debian Reference
+  url: https://www.debian.org/doc/manuals/debian-reference/index.en.html
+  source: other
+  kind: reference
+  why: A free, book-length guide to running a Debian system from the shell, from the file system and package management to networking and shell scripts. Useful on any distribution for the parts that are not Debian-specific.
+  checked: 2026-12-15
 - title: The Evolution of the Unix Time-sharing System
   url: https://www.nokia.com/bell-labs/about/dennis-m-ritchie/hist.html
   source: other

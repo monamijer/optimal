@@ -67,7 +67,9 @@ Exercise: find out, using only the manuals, which option of `ls` sorts files by 
 
 Security tools are mostly documented the way you learned here: `--help`, manual pages and project manuals. Nobody remembers every option, so what separates people is how quickly they find the right one. That is also the stated approach of the OverTheWire **Bandit** wargame, which describes itself as aimed at absolute beginners and tells players to use `man` pages, `help` for shell builtins and search engines. It is a game built for practice: you connect over SSH to a server the organizers run for that purpose.
 
-After this chapter you have the skills to start it. Rules of the road: use it, or your own virtual machine, for practice; never point a tool at a system you do not own or have written permission to test.
+Two other platforms offer guided Linux practice. The Hack The Box Academy module *Linux Fundamentals* is rated "Fundamental", has no prerequisites and covers the shell, files and directories, permissions, services, package management, network configuration and firewall setup, ending with a hands-on assessment. TryHackMe's *Linux Fundamentals Part 1* is an easy room of about 15 minutes with a browser-based Ubuntu machine. Both need an account; their pages do not say clearly what is free and what needs a paid plan, so check before you start.
+
+After this chapter you have the skills to start any of them. Rules of the road: use it, or your own virtual machine, for practice; never point a tool at a system you do not own or have written permission to test.
 
 ## Key takeaways: getting help
 
@@ -147,6 +149,18 @@ First `type` the name to see whether it is a builtin or a program. Then run it w
   kind: tutorial
   why: A free game for absolute beginners that teaches by making you read manuals and solve small tasks in a real shell. Start it after this chapter; each level's page tells you how to reach the next.
   checked: 2026-12-14
+- title: Hack The Box Academy, Linux Fundamentals module
+  url: https://academy.hackthebox.com/course/preview/linux-fundamentals
+  source: other
+  kind: tutorial
+  why: A guided module with hands-on exercises, for people with little or no Linux experience. It covers this course's first chapters and goes on to services, packages and the firewall. You must sign up; check what the free tier includes.
+  checked: 2026-12-15
+- title: TryHackMe, Linux Fundamentals Part 1
+  url: https://tryhackme.com/room/linuxfundamentalspart1
+  source: other
+  kind: tutorial
+  why: A short easy room that gives you a browser-based Ubuntu machine and practises whoami, ls, cd, cat, find, grep and the shell operators. A login is required.
+  checked: 2026-12-15
 - title: UNIX Programmer's Manual, First Edition (3 November 1971)
   url: https://www.nokia.com/bell-labs/about/dennis-m-ritchie/1stEdman.html
   source: other
