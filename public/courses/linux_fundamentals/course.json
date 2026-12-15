@@ -19,6 +19,7 @@
     "processes-and-services.md",
     "packages-and-repositories.md",
     "disks-and-filesystems.md",
-    "how-a-machine-boots.md"
+    "how-a-machine-boots.md",
+    "networking-and-ssh.md"
   ]
 }
