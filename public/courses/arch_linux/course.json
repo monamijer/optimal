@@ -1,0 +1,18 @@
+{
+  "title": "Arch Linux from scratch",
+  "category": "Systèmes",
+  "icon": "bi-terminal",
+  "accessLevel": "free",
+  "description": "Install and run Arch Linux by hand, from the live image to a working system, in a virtual machine. Every step explains what it does and why, so the installation guide is no longer a list of commands to copy. Built on the Linux fundamentals course; links to the Arch documentation and other sources for depth.",
+  "tags": [
+    "Linux",
+    "Arch Linux",
+    "Installation",
+    "Intermediate"
+  ],
+  "chapters": [
+    "what-you-sign-up-for.md",
+    "before-you-install.md",
+    "the-live-environment.md"
+  ]
+}
