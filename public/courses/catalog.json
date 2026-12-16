@@ -42,6 +42,25 @@
       }
     },
     {
+      "id": "arch_linux",
+      "title": "Arch Linux from scratch",
+      "description": "Install and run Arch Linux by hand, from the live image to a working system, in a virtual machine. Every step explains what it does and why, so the installation guide is no longer a list of commands to copy. Built on the Linux fundamentals course; links to the Arch documentation and other sources for depth.",
+      "icon": "bi-terminal",
+      "accessLevel": "free",
+      "category": "Systèmes",
+      "tags": [
+        "Linux",
+        "Arch Linux",
+        "Installation",
+        "Intermediate"
+      ],
+      "chapters": [
+        "what-you-sign-up-for.md",
+        "before-you-install.md",
+        "the-live-environment.md"
+      ]
+    },
+    {
       "id": "base_de_donnees",
       "title": "Databases and SQL",
       "description": "Learn relational databases with PostgreSQL-flavored SQL: the relational model, queries, joins, schema design, indexes, transactions and window functions.",
