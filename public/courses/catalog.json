@@ -158,7 +158,8 @@
         "packages-and-repositories.md",
         "disks-and-filesystems.md",
         "how-a-machine-boots.md",
-        "networking-and-ssh.md"
+        "networking-and-ssh.md",
+        "shell-scripting-basics.md"
       ]
     },
     {
