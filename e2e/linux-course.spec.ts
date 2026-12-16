@@ -10,7 +10,7 @@ for (const [theme, label] of [['light', 'light'], ['dark', 'dark']] as const) {
     await expect(page.locator('.course-main h1').first()).toContainText('What Linux is');
     const block = page.locator('aside.resources');
     await block.scrollIntoViewIfNeeded();
-    await expect(block.locator('.res-link')).toHaveCount(4);
+    await expect(block.locator('.res-link')).toHaveCount(6);
     await expect(block.locator('.res-detour')).toHaveCount(1);
     for (const link of await block.locator('.res-link').all()) {
       await expect(link).toHaveAttribute('href', /^https:\/\//);

@@ -32,6 +32,8 @@ Debian, Fedora, Ubuntu and Arch Linux are distributions. They use the same kerne
 
 Distributions also differ in what they ask of you. The Debian Reference presents itself as a post-installation user's guide that covers system administration through shell-command examples for non-developers: a distribution documented as a whole. Gentoo sits at the other end: it compiles software locally, which gives fine control over what is installed (chapter 7 comes back to it). Neither is better in general; they answer the question of how much you want to decide yourself.
 
+Other families come with different institutions behind them. The Fedora Project was formed in 2003 as a partnership between Red Hat and volunteers, and Red Hat describes itself as its primary corporate sponsor. openSUSE publishes documentation "for both system administrators and desktop users", with separate guides for start-up, reference, security and tuning. Knowing who maintains a distribution tells you where its documentation and its security updates come from.
+
 ## Practice: look at your own system
 
 Run this on a virtual machine, a live USB or any Linux machine you own. The commands only read information.
@@ -148,6 +150,18 @@ Linux is only the kernel. A distribution packages that kernel with a C library, 
   kind: reference
   why: A free, book-length guide to running a Debian system from the shell, from the file system and package management to networking and shell scripts. Useful on any distribution for the parts that are not Debian-specific.
   checked: 2026-12-15
+- title: Fedora Project: open source evolved
+  url: https://www.redhat.com/en/open-source/articles/fedora-project-open-source-evolved
+  source: other
+  kind: reference
+  why: Red Hat's own account of the Fedora Project, formed in 2003 with volunteers, and of its relationship with upstream projects. It is written by the sponsor, so read it as one side of the story.
+  checked: 2026-12-16
+- title: openSUSE documentation
+  url: https://doc.opensuse.org/
+  source: other
+  kind: reference
+  why: The portal of guides for openSUSE Leap, from a start-up guide and a reference guide to security, tuning and virtualization, for administrators and desktop users.
+  checked: 2026-12-16
 - title: The Evolution of the Unix Time-sharing System
   url: https://www.nokia.com/bell-labs/about/dennis-m-ritchie/hist.html
   source: other
