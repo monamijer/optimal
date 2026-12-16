@@ -43,6 +43,8 @@ Read it with these cautions:
 
 Not every distribution ships binaries. Gentoo is built on the Portage package system and compiles software locally "according to the user's preferences": optional features are chosen per package or globally with **USE flags**, and one `emerge` command can download, compile and install a package with its dependencies. The cost is time and the benefit is control, which is why Gentoo is aimed at users who want to decide what is installed. Linux From Scratch goes one step further: it is a book of step-by-step instructions for building your own system entirely from source. Its stated reasons are to learn how a Linux system works internally and to be able to audit everything you compile. Reading it, even without doing it, shows what every package manager hides.
 
+Some distributions rethink packaging itself. Alpine Linux describes itself as "a security-oriented, lightweight Linux distribution based on musl libc and busybox", with its own package manager called `apk` and the OpenRC init system. NixOS is built on the Nix package manager, which its manual calls purely functional; its manual has a chapter on declarative package management and another on rolling back configuration changes. Both show that "install a package" can mean something quite different from the three tools above.
+
 ## Signatures: trusting what you install
 
 Installing a package usually runs with administrator privileges, so installing a package means trusting its publisher. Package managers therefore check **signatures**. pacman verifies package signatures with GnuPG, using a directory of trusted keys (by default `/etc/pacman.d/gnupg`), and its default setting is `SigLevel = Required TrustedOnly`: signatures are required on all packages and databases. The dnf manual documents an option, `--nogpgcheck`, that skips checking GPG signatures.
@@ -163,6 +165,18 @@ The package manager resolves and installs the dependencies, keeps a database of 
   kind: tutorial
   why: A book that builds a customized Linux system entirely from source, to learn how it works internally and to audit it. A long project; skim the table of contents first.
   checked: 2026-12-15
+- title: About Alpine Linux
+  url: https://alpinelinux.org/about
+  source: other
+  kind: reference
+  why: The project's own summary: musl libc, BusyBox, the apk package manager, OpenRC, and its size and hardening claims. A short read.
+  checked: 2026-12-16
+- title: NixOS Manual
+  url: https://nixos.org/manual/nixos/stable/
+  source: other
+  kind: reference
+  why: How to install, use and extend NixOS, built on the Nix package manager. Skim the guides on configuration syntax and declarative package management.
+  checked: 2026-12-16
 - title: Reproducible builds
   url: https://en.wikipedia.org/wiki/Reproducible_builds
   source: wikipedia

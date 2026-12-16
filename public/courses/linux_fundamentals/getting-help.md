@@ -69,6 +69,8 @@ Security tools are mostly documented the way you learned here: `--help`, manual 
 
 Two other platforms offer guided Linux practice. The Hack The Box Academy module *Linux Fundamentals* is rated "Fundamental", has no prerequisites and covers the shell, files and directories, permissions, services, package management, network configuration and firewall setup, ending with a hands-on assessment. TryHackMe's *Linux Fundamentals Part 1* is an easy room of about 15 minutes with a browser-based Ubuntu machine. Both need an account; their pages do not say clearly what is free and what needs a paid plan, so check before you start.
 
+picoCTF, created and run since 2013 by the CyLab institute of Carnegie Mellon University, started as a capture-the-flag competition and also offers picoGym, a noncompetitive learning platform. Carnegie Mellon describes it as open to anyone with web access, with no computer science background needed. Its article does not state a price, so check the platform itself.
+
 After this chapter you have the skills to start any of them. Rules of the road: use it, or your own virtual machine, for practice; never point a tool at a system you do not own or have written permission to test.
 
 ## Key takeaways: getting help
@@ -161,6 +163,12 @@ First `type` the name to see whether it is a builtin or a program. Then run it w
   kind: tutorial
   why: A short easy room that gives you a browser-based Ubuntu machine and practises whoami, ls, cd, cat, find, grep and the shell operators. A login is required.
   checked: 2026-12-15
+- title: picoCTF, cybersecurity education from Carnegie Mellon
+  url: https://www.cmu.edu/news/stories/archives/2024/june/cmus-picoctf-seeks-to-make-cybersecurity-education-more-accessible
+  source: other
+  kind: reference
+  why: The university's story of picoCTF: who runs it, who it is for, and its noncompetitive picoGym. It is a news article about the platform, not the platform itself; look up the platform from there.
+  checked: 2026-12-16
 - title: UNIX Programmer's Manual, First Edition (3 November 1971)
   url: https://www.nokia.com/bell-labs/about/dennis-m-ritchie/1stEdman.html
   source: other
