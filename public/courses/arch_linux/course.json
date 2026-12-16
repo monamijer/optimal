@@ -3,7 +3,7 @@
   "category": "Systèmes",
   "icon": "bi-terminal",
   "accessLevel": "free",
-  "description": "Install and run Arch Linux by hand, from the live image to a working system, in a virtual machine. Every step explains what it does and why, so the installation guide is no longer a list of commands to copy. Built on the Linux fundamentals course; links to the Arch documentation and other sources for depth.",
+  "description": "Install and run Arch Linux by hand, in a virtual machine, and understand each step instead of copying commands. The course explains what every step does and why, and points to the live Arch installation guide for the exact commands, since the wiki changes continuously. Built on the Linux fundamentals course.",
   "tags": [
     "Linux",
     "Arch Linux",

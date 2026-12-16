@@ -25,14 +25,14 @@ The titles say that an upgrade needs something done by hand; the posts themselve
 
 ## Packages: binary and from source
 
-Arch uses its own package manager, `pacman`, which works with binary packages and a build system. Beside the official repositories there is the **Arch User Repository** (AUR). Its About page says it contains more than 49,000 build scripts (the count on 15 December 2026), which you run with `makepkg` to compile an installable package from source. These scripts are written by users, so reading one before you build it is part of the job; chapter 12 teaches how. Chapter 9 covers `pacman` in depth.
+Arch uses its own package manager, `pacman`, which works with binary packages and a build system. Beside the official repositories there is the **Arch User Repository** (AUR). Its About page says it contains more than 49,000 build scripts (the count on 15 December 2026), which you run with `makepkg` to compile an installable package from source. These scripts are written by users, so reading one before you build it is part of the job; chapter 8 teaches how. Chapter 7 covers `pacman` in depth.
 
 ## What it asks of you
 
 - Read before you act: the wiki, the manual pages, the news.
 - Keep a system you can explain. If you cannot say why a package is installed, find out.
 - Upgrade regularly and read what the upgrade tells you.
-- Accept that a mistake is yours to fix, and learn the recovery tools (chapter 13).
+- Accept that a mistake is yours to fix, and learn the recovery tools (chapter 9).
 
 None of this is a reason to avoid Arch. It is the reason this course goes slowly: each notion is introduced before the command that uses it.
 

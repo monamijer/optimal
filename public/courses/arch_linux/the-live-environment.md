@@ -1,130 +1,113 @@
-# The live environment: keyboard, boot mode, network and clock
+# The live environment: what to check before you touch a disk
 
-> Objectives: log in to the installation image, set a keyboard layout, check whether the machine booted in UEFI or BIOS mode, get a working network connection and confirm the clock.
+> Objectives: explain what a live environment is, name the four checks to make before partitioning and why each one matters, and know where to find the exact commands.
+>
+> Snapshot: written against the ArchWiki Installation guide, revision 886382 (last edited 28 September 2026). The live guide always wins: it gives the exact commands, which are not copied here because they change.
 
-Start the virtual machine from chapter 2 with the ISO attached. In the boot menu choose **Arch Linux install medium** and press Enter. If you booted a netboot image instead, pick a mirror near you and then **Boot Arch Linux**. The ISO uses systemd-boot for UEFI and syslinux for BIOS; pressing `e` or `Tab` in its menu lets you edit the boot parameters.
+Start the virtual machine from chapter 2 with the ISO attached. In the boot menu you choose the entry named **Arch Linux install medium** (or, for a netboot image, a nearby mirror and then **Boot Arch Linux**). You arrive logged in as `root` on the first virtual console. This is a **live environment**: a complete system running from the image, with the tools needed to install another one.
 
-You arrive logged in as `root` on the first virtual console, at a Zsh prompt. This is a **live environment**: a complete system running from the image, with the tools needed to install another one. To open another console, for example to read documentation next to the installer, use `Alt` with an arrow key. `nano`, `vim` and `mcedit` are there to edit files. The installation image is not your installed system: nothing you configure here carries over, except the mirror list that a later step copies.
+Two facts about it shape everything that follows. It is **temporary**: what you configure here does not become part of the installed system, except the mirror list that a later step copies over. And it is **not your installed system**: services that work out of the box here (networking, time synchronization) will have to be set up again on the machine you install. Switching to another console with `Alt` and an arrow key lets you read documentation next to the installer.
 
-## Keyboard layout and font
+This chapter does not list the commands. It explains four checks, in the order that makes sense, and the live guide's *Pre-installation* section gives the commands for each. Do each check in the VM, with the guide open in a second window.
 
-The default console keymap is US. List the layouts with `localectl list-keymaps` and set one with `loadkeys`. For a German layout:
+## 1. The keyboard layout
 
-```text
-# loadkeys de-latin1
-```
+The console starts with a US layout. If yours is different, characters will not be where you expect: a mistyped `/` or a wrong character in a password is hard to notice and easy to avoid. The guide names the tools to list layouts, to load one (`loadkeys`) and to set a larger console font (`setfont`) for high-resolution screens. Do this first, so that everything you type afterwards is what you meant.
 
-Console fonts live in `/usr/share/kbd/consolefonts/`. Set one with `setfont`, leaving out the path and the extension; for a high-resolution screen the guide uses `setfont ter-132b`. If the screen is a HiDPI one that was not detected, the boot parameter `fbcon=font:TER16x32` also helps.
+## 2. The boot mode: UEFI or BIOS
 
-## Which firmware booted this machine?
+Chapter 2 chose UEFI with GPT. Check that the machine really booted that way, because the answer decides which partitions you create in the next chapter: a UEFI system needs an EFI system partition, a BIOS one does not.
 
-Chapter 2 chose UEFI. Check that the machine did boot that way, because the answer decides which partitions you create:
+The kernel exposes this under `/sys/firmware/efi`. The guide's *Verify the boot mode* section shows the exact file to read and how to interpret it: a value for a 64-bit or a 32-bit UEFI firmware (the 32-bit one limits your choice of boot loader), and a missing file, which suggests the system booted in BIOS (or CSM) mode. If the mode is not the one you wanted, change it in the firmware settings (in a VM, the settings of the VM) and boot again. You can try the idea on any Linux system you own: `ls /sys/firmware/efi` succeeds only if that machine booted in UEFI mode.
 
-```text
-# cat /sys/firmware/efi/fw_platform_size
-```
+## 3. The network
 
-- `64`: UEFI mode on a 64-bit x64 UEFI. This is the expected result.
-- `32`: UEFI mode on a 32-bit IA32 UEFI. It works, but limits your choice of boot loader to those that support mixed mode booting.
-- `No such file or directory`: the system may have booted in BIOS (or CSM) mode.
-
-If the mode is not the one you wanted, fix it in the machine's firmware settings (in a VM, the settings of the VM), then boot again.
-
-## The network
-
-The installer downloads packages, so you need a connection before you continue. In the live environment `systemd-networkd`, `systemd-resolved`, `iwd` and `ModemManager` are preconfigured and enabled. That will **not** be the case on the installed system, so you will set up networking again later (chapter 8). The steps:
-
-1. Make sure your interface is listed and enabled: `ip link`. For wireless and mobile broadband, check with `rfkill` that the card is not blocked.
-2. Connect. Ethernet: plug in the cable (a VM usually has a virtual one already). Wi-Fi: authenticate with `iwctl`. Mobile broadband: connect with the `mmcli` tool.
-3. Configuration: DHCP, which assigns the address and the DNS servers, should work out of the box on Ethernet, Wi-Fi and mobile interfaces. For a static address, the guide points to the network configuration page of the ArchWiki.
-4. Test it with `ping ping.archlinux.org`.
-
-Here is what step 1 looks like. Your names and addresses will differ:
+The installer downloads packages, so a connection is needed before you go on. The live image comes with its network tools configured and enabled: addresses are normally assigned automatically (DHCP) on Ethernet, Wi-Fi and mobile interfaces. The guide lists the steps: make sure the interface is listed and enabled (`ip link`), connect (a cable needs nothing; Wi-Fi uses `iwctl`; mobile broadband uses `mmcli`), configure an address if DHCP is not enough, and test with `ping`.
 
 ```text
 # ip -br link
 lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP>
 enp0s3           UP             52:54:00:12:34:56 <BROADCAST,MULTICAST,UP,LOWER_UP>
+# ping -c 3 ping.archlinux.org
 ```
 
-If an interface appears but shows `DOWN`, it is not enabled or not connected. If no interface appears, the machine has no driver for it or the VM has no network device attached.
+Your interface names and addresses will differ. An interface that shows `DOWN` is not enabled or connected; one that is missing has no driver, or the VM has no network device. Do not go on until the `ping` works. Remember that this network setup is the live image's: the installed system will need its own (chapter 7).
 
-## The clock
+## 4. The clock
 
-The live system needs accurate time to prevent package signature verification failures and TLS certificate errors. `systemd-timesyncd` is enabled by default in the live environment and synchronizes the time once a connection to the internet exists. Check it with `timedatectl`. A clock that is wrong by hours or years is a common reason for confusing download and signature errors, so look at it before blaming the network.
+The live system needs accurate time. A clock that is wrong makes package signature verification fail and TLS certificates look invalid, and the resulting errors point at the wrong cause. A time service is enabled in the live environment and synchronizes the clock once the network is up; `timedatectl` shows whether it has. Check it after the network, not before.
 
-## Practice: five checks, in order
+## Practice: the four checks, in order
 
-In the VM, run and write down the result of each, in your own notes (the live system is temporary):
+In the VM, with the live guide open, do the four checks and write down the result of each in your own notes (the live system is temporary):
 
 ```text
-# localectl list-keymaps | head        # pick your layout
-# loadkeys YOUR-KEYMAP
-# cat /sys/firmware/efi/fw_platform_size
-# ip -br link
-# ping -c 3 ping.archlinux.org
-# timedatectl
+keyboard layout: ...
+boot mode: UEFI 64-bit / UEFI 32-bit / BIOS
+interface and address: ...
+ping ping.archlinux.org: works / fails
+clock synchronized: yes / no
 ```
 
-Common mistakes: running `cat` on the boot-mode file and ignoring `No such file or directory` (you are probably in BIOS mode); forgetting to enable a Wi-Fi interface; and moving on with a `ping` that fails. Do not continue until the ping works and the clock is right.
+Common mistakes: loading a keymap and not noticing that the font is unreadable on a large screen; ignoring a missing UEFI interface; moving on with a `ping` that fails; and blaming the network for a certificate error that a wrong clock explains.
 
 ## In the field: first look at an unknown machine
 
-Doing these checks first is how a technician opens an unfamiliar machine: which firmware, which interfaces, is the clock right? The same habit helps when you answer a security incident, because a wrong clock spoils log timelines and breaks TLS. A live system is also the usual tool for rescuing a machine whose own system will not start (chapter 13).
+Which firmware? Which interfaces? Is the clock right? Those are the first questions of a technician at an unfamiliar machine, and of someone responding to an incident, where a wrong clock spoils log timelines. A live system is also the usual tool for rescuing a machine whose own system will not start (chapter 9).
 
-Do the exercise on the Arch VM, and on your own computer: note the boot mode (on Linux, `ls /sys/firmware/efi` exists only in UEFI mode), the interface names and whether the clock is synchronized. Compare the two.
+Run the three machine checks on your own computer and compare it with the VM: does `ls /sys/firmware/efi` succeed, which interfaces exist (`ip -br link`), and what does `timedatectl` say. Put the answers next to each other in your notes.
 
 ## Key takeaways: the live environment
 
-- The ISO boots a live system that logs you in as `root`; what you configure there does not carry to the installed system.
-- `loadkeys` sets the keyboard layout and `setfont` the console font.
-- `cat /sys/firmware/efi/fw_platform_size` prints `64` or `32` in UEFI mode, and `No such file or directory` means BIOS or CSM mode.
-- Check the interface with `ip link`, connect with Ethernet, `iwctl` for Wi-Fi or `mmcli` for mobile broadband, and test with `ping`.
-- The live image has DHCP and a time service ready; the installed system does not, until you set them up.
-- A wrong clock causes signature and TLS errors.
+- A live environment is a temporary system booted from the image; it is not the system you install, and little carries over.
+- Check four things first: keyboard layout, boot mode, network, clock.
+- The boot mode decides whether you need an EFI system partition.
+- The live image has networking and time synchronization ready; the installed system does not until you set them up.
+- A wrong clock causes signature and TLS errors that look like network problems.
+- This chapter explains; the live guide gives the exact commands, and wins if they differ.
 
 ```quiz
-`cat /sys/firmware/efi/fw_platform_size` prints `No such file or directory`. What does it suggest?
-- [ ] The system booted in UEFI mode with a 32-bit firmware
-- [x] The system may have booted in BIOS or CSM mode
-- [ ] The disk is not detected
-> The file exists in UEFI mode and contains 64 or 32. Without it, the system may have booted in BIOS (CSM) mode.
+What does a missing `/sys/firmware/efi` on the live system suggest?
+- [ ] The network is down
+- [x] The system probably booted in BIOS (or CSM) mode, not UEFI
+- [ ] The keyboard layout is wrong
+> That interface exists only when the firmware is UEFI. If it is missing, the machine probably booted in BIOS mode, which changes the partitions you need.
 ```
 
 ```quiz
 Why does the live system need an accurate clock?
 - [ ] To name the partitions
-- [x] To avoid package signature verification failures and TLS certificate errors
+- [x] A wrong clock makes package signature verification fail and TLS certificates look invalid
 - [ ] Because the keyboard layout depends on it
-> The installation guide says accurate time prevents signature verification failures and TLS errors. systemd-timesyncd synchronizes it once the network is up.
-```
-
-```quiz
-Which tool authenticates to a Wi-Fi network in the live environment?
-- [ ] `loadkeys`
-- [ ] `rfkill`
-- [x] `iwctl`
-> `iwctl` is used to authenticate to a wireless network. `rfkill` checks that the card is not blocked, and `loadkeys` sets the keyboard.
+> The installation guide says accurate time prevents signature verification failures and TLS errors. A time service synchronizes it once the network is up.
 ```
 
 ```quiz
 What carries over from the live environment to the installed system?
 - [ ] Everything you configured as root
-- [x] Almost nothing: the guide says no configuration is carried over except /etc/pacman.d/mirrorlist
+- [x] Almost nothing: the guide says no configuration is carried over except the mirror list
 - [ ] Only the keyboard layout
-> No configuration, except the mirror list, is carried over, which is why networking and the keymap are set up again for the installed system.
+> The live image is temporary. The mirror list is copied by a later step, which is why networking and the keymap are set up again for the installed system.
+```
+
+```quiz
+This chapter does not list commands. Why?
+- [ ] Because the commands are secret
+- [x] Because the live guide changes and our copy would silently become wrong; the guide wins
+- [ ] Because the commands are the same on every distribution
+> The wiki changes continuously and Optimal cannot follow it day and night, so the course explains the steps and points to the guide for the commands.
 ```
 
 ```flashcard
-What do the three results of the boot-mode check mean?
+Which four checks come before partitioning in the live environment, and why in that order?
 ---
-64: UEFI mode, 64-bit firmware. 32: UEFI mode, 32-bit firmware (limits the boot loader choice). No such file or directory: probably BIOS or CSM mode.
+Keyboard layout (so you type what you mean), boot mode (decides the partitions), network (packages are downloaded), clock (signatures and TLS need it, and it can only sync once the network is up).
 ```
 
 ```flashcard
-What are the steps to get online in the live environment?
+What does the boot-mode check tell you, and what does a missing UEFI interface suggest?
 ---
-Check the interface with `ip link` (and `rfkill` for wireless), connect (cable, `iwctl` for Wi-Fi, `mmcli` for mobile), rely on DHCP or configure a static address, then test with `ping ping.archlinux.org`.
+It tells you whether the machine booted in UEFI mode (and with a 64-bit or 32-bit firmware). A missing `/sys/firmware/efi` suggests BIOS or CSM mode, which means no EFI system partition is needed.
 ```
 
 ```explain
@@ -138,7 +121,7 @@ The boot mode decides what the disk needs: UEFI needs an EFI system partition an
   url: https://wiki.archlinux.org/title/Installation_guide
   source: archwiki
   kind: reference
-  why: The "Boot the live environment" and "Pre-installation" sections cover everything in this chapter, in the same order: keymap, boot mode, network, clock.
+  why: The "Boot the live environment" and "Pre-installation" sections hold the exact commands for the four checks. Keep it open in a second window; it wins over this chapter.
   checked: 2026-12-14
 - title: ip(8), show and manipulate routing, devices and tunnels
   url: https://man7.org/linux/man-pages/man8/ip.8.html

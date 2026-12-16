@@ -1,6 +1,8 @@
 # Before you install: a virtual machine, an image you can trust
 
 > Objectives: set up a safe place to practise, say what an Arch installation needs, check an installation image against its signature, and tell UEFI from BIOS and why it matters.
+>
+> Snapshot: written against the ArchWiki Installation guide, revision 886382 (last edited 28 September 2026). The live guide always wins: if it differs from this chapter, follow it.
 
 The next chapters partition and format a disk. Those commands destroy data on the device you point them at. This chapter prepares a place where a mistake costs nothing, and makes sure the image you boot is the one the project published.
 
@@ -8,12 +10,12 @@ The next chapters partition and format a disk. Those commands destroy data on th
 
 A **virtual machine** (VM) is a computer simulated by a program on your computer, with its own virtual disk. Install Arch in one first. Formatting the wrong disk then erases an empty virtual file, not your documents. Installing next to another operating system (dual boot) is left out of this course on purpose: the risk of data loss is high, and the ArchWiki has pages for it that you can read once you know what each step does. If you ever install on a real machine, make a backup first and check that you can restore from it.
 
-What the machine needs, according to the installation guide:
+What the machine needs, according to the installation guide at the time of writing:
 
 - an x86_64-compatible processor, at least 512 MiB of RAM for the installed system (more is needed to boot the live installation image), and under 2 GiB of disk for a basic installation;
 - a working internet connection, since packages are downloaded from remote servers while installing.
 
-The guide's example layout sets the sizes for the disk: a 1 GiB EFI system partition, at least 4 GiB of swap and at least 23 to 32 GiB for the root partition. Add them up and a **40 GiB virtual disk** is comfortable. Most VM tools allocate that space lazily, so the file on your computer starts small. For memory, give the VM **at least 2 GiB** (our suggestion; the guide only states the 512 MiB minimum for the installed system). Any VM program works: VirtualBox, QEMU, VMware or the one your computer already has.
+The guide's example layout, at the time of writing, sets the sizes for the disk: a 1 GiB EFI system partition, at least 4 GiB of swap and at least 23 to 32 GiB for the root partition. Add them up and a **40 GiB virtual disk** is comfortable. Most VM tools allocate that space lazily, so the file on your computer starts small. For memory, give the VM **at least 2 GiB** (our suggestion; the guide only states the 512 MiB minimum for the installed system). Any VM program works: VirtualBox, QEMU, VMware or the one your computer already has.
 
 ## UEFI or BIOS
 
@@ -53,7 +55,7 @@ $ echo y >> toy.iso
 $ sha256sum -c sums.txt                       # toy.iso: FAILED
 ```
 
-Then create the VM described above: UEFI on, Secure Boot off, 2 GiB or more of memory, a 40 GiB disk, the Arch ISO attached as a virtual drive. Do not start it yet; the next chapter does.
+Then create the VM described above: UEFI on, Secure Boot off, 2 GiB or more of memory, a 40 GiB disk, the Arch ISO attached as a virtual drive. Do not start it yet; the next chapter does. Before you download an image, read the guide's *Pre-installation* section once and compare it with this chapter: sizes and steps are the kind of detail that changes.
 
 ## In the field: trust the supply chain, not the download
 

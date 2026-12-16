@@ -33,21 +33,19 @@ A single 25-chapter course is the alternative. It is simpler for the catalogue b
 
 ### `arch_linux`
 
-1. The Arch Way and what you sign up for: rolling release, responsibility, reading the news before upgrading, where to get support.
-2. Before you install: use a virtual machine, get and verify the ISO, UEFI or BIOS, backups.
-3. The live environment: keyboard layout, boot mode check, network, clock.
-4. Partitioning and formatting (data-destroying: VM only): layout, EFI system partition, swap, mounting.
-5. Installing the base system: mirrors, `pacstrap`, kernel and firmware choices. Includes the guided installer shipped on the ISO, and why to do it by hand once.
-6. Configuring the system: `fstab`, `chroot`, time zone, locale, host name, root password.
-7. Booting: initramfs and a boot loader, microcode.
-8. First boot: a user, `sudo`, networking, the first full upgrade.
-9. `pacman` in depth: sync, query, remove, cache, keyring, why partial upgrades are unsupported, `.pacnew` files.
-10. `systemd` in practice: units, targets, timers, the journal.
-11. A graphical session: Xorg and Wayland, drivers, display manager, desktop environment or window manager, audio.
-12. The AUR and `makepkg`: what a `PKGBUILD` is, how to read one before building, trust.
-13. Maintenance and recovery: news, orphans, logs, snapshots and backups, rescuing a system from the live ISO.
-14. Security basics: updates, firewall, SSH hardening, disk encryption overview.
-15. Going further: dotfiles, kernels, containers, building and sharing packages, contributing.
+This course explains *what each step is and why*, in our words, and leaves the **exact commands to the live ArchWiki guide**. The wiki changes continuously and Optimal has nobody to follow it day and night, so a copy of its command sequences would silently go stale (see "Living-source policy" below).
+
+1. What you sign up for: rolling release, responsibility, reading the news before upgrading, the package tools.
+2. Before you install: a virtual machine, verifying an image, UEFI or BIOS, backups.
+3. The live environment: what to check before touching a disk (keyboard, boot mode, network, clock) and why.
+4. Disks for Arch: what a partition layout must contain and the decisions behind it (EFI system partition, root, swap), mounting. Data-destroying: VM only.
+5. The base system: what `pacstrap` and `genfstab` do, what to choose (kernel, firmware, microcode), and the configuration that follows (time zone, locale, host name). Man pages carry the details.
+6. Booting: initramfs and a boot loader, how to choose one, what can go wrong.
+7. First boot and `pacman`: a user, `sudo`, networking again, syncing, querying, why partial upgrades are unsupported, `.pacnew` files.
+8. The AUR and trust: what a `PKGBUILD` is, how to read one before building.
+9. Maintenance and recovery: the news, orphans, logs, backups, rescuing a system from the live ISO.
+
+Cut from the first plan because they change fastest and are covered by the wiki or by the Linux course: a graphical session (Xorg, Wayland, drivers, desktops), `systemd` in practice (Linux course, chapter 6), security basics (Linux course, chapter 10, and chapter 9 here), going further.
 
 Dual-boot next to another system is deliberately **out of scope** (high risk of data loss); the course links to the relevant wiki page with a warning.
 
@@ -148,3 +146,13 @@ Each batch is one pull request. A course appears in the catalogue as soon as it 
 ## Reference material for authors
 
 Arch ships an offline copy of the wiki as a package (`arch-wiki-docs`, HTML pages) and the script that builds it is public (`lahwaacz/arch-wiki-docs` on GitHub). The automated environment cannot install the package (its package mirrors are not reachable from there) or run the script (it needs the wiki itself). The maintainer can install or build it on their own machine and share **only the pages of the batch being written** (for example the pages of the Installation guide and its direct links). The dump is used to check facts, is never committed to this repository, and the date of the package build is recorded in the chapter's verification note.
+
+## Living-source policy
+
+Some sources change fast (the ArchWiki, news, package versions) and some slowly (man pages of a tool, Wikipedia articles on concepts, project "about" pages). The rules that follow keep the Arch course honest without a team to watch the wiki.
+
+- **Concepts over commands.** A chapter explains what a step does and why. It does not reproduce a command sequence that the live installation guide already gives; it names the tool, points to the guide section and to the tool's man page.
+- **Pin and date.** Each chapter that follows a wiki page says which revision and date it was written against, in a "Snapshot" line, and states that the live page wins.
+- **Prefer slow sources for facts.** Man pages on man.archlinux.org, the About page and similar sources are read and dated; wiki pages that the fetch tool cannot open are marked as supplied by the maintainer.
+- **Dated numbers are labelled.** Sizes, counts and versions carry "at the time of writing" or a date.
+- **A reader's check, not a promise.** Every lab ends by telling the reader to compare with the live guide before running anything that destroys data.
