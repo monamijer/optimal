@@ -60,7 +60,8 @@
         "the-live-environment.md",
         "disks-for-arch.md",
         "the-base-system.md",
-        "booting-the-new-system.md"
+        "booting-the-new-system.md",
+        "first-boot-and-pacman.md"
       ]
     },
     {
