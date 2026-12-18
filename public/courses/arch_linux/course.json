@@ -18,6 +18,7 @@
     "the-base-system.md",
     "booting-the-new-system.md",
     "first-boot-and-pacman.md",
-    "the-aur-and-trust.md"
+    "the-aur-and-trust.md",
+    "maintenance-and-recovery.md"
   ]
 }
