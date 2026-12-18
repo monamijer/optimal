@@ -1,6 +1,6 @@
 # Linux and Arch Linux course: plan
 
-Status: **proposal, nothing written yet.** This document is for review before any chapter is written. Facts about Arch Linux below are placeholders for the structure only; every command and procedure is checked again against the live sources at writing time (see "Verification").
+Status: **in progress (updated 2026-12-18).** `linux_fundamentals` (11 chapters) and `arch_linux` chapters 1 to 8 are merged. Chapter 9 and part 2 of the Arch course are planned below. Facts about Arch Linux are checked against the live sources at writing time (see "Verification") and carry a dated snapshot line in each chapter (see "Living-source policy").
 
 ## Goal
 
@@ -13,7 +13,7 @@ Audience: someone who can use a computer, has never administered Linux, and want
 Recommended: **two courses**, because the first part is useful on any distribution and the second depends on it.
 
 1. `linux_fundamentals`, about 10 chapters, distribution-agnostic.
-2. `arch_linux`, about 15 chapters, prerequisite: the first course (or equivalent).
+2. `arch_linux`, in two parts (9 chapters to a working system, then a second part to make it yours), prerequisite: the first course (or equivalent).
 
 A single 25-chapter course is the alternative. It is simpler for the catalogue but hides the reusable part.
 
@@ -31,29 +31,53 @@ A single 25-chapter course is the alternative. It is simpler for the catalogue b
 10. Networking and remote access: addresses, DNS, `ip`, `ssh`, firewall concepts.
 11. Shell scripting basics: variables, tests, loops, exit codes, `PATH`.
 
-### `arch_linux`
+### `arch_linux`, part 1: install and understand (9 chapters)
 
-1. The Arch Way and what you sign up for: rolling release, responsibility, reading the news before upgrading, where to get support.
-2. Before you install: use a virtual machine, get and verify the ISO, UEFI or BIOS, backups.
-3. The live environment: keyboard layout, boot mode check, network, clock.
-4. Partitioning and formatting (data-destroying: VM only): layout, EFI system partition, swap, mounting.
-5. Installing the base system: mirrors, `pacstrap`, kernel and firmware choices. Includes the guided installer shipped on the ISO, and why to do it by hand once.
-6. Configuring the system: `fstab`, `chroot`, time zone, locale, host name, root password.
-7. Booting: initramfs and a boot loader, microcode.
-8. First boot: a user, `sudo`, networking, the first full upgrade.
-9. `pacman` in depth: sync, query, remove, cache, keyring, why partial upgrades are unsupported, `.pacnew` files.
-10. `systemd` in practice: units, targets, timers, the journal.
-11. A graphical session: Xorg and Wayland, drivers, display manager, desktop environment or window manager, audio.
-12. The AUR and `makepkg`: what a `PKGBUILD` is, how to read one before building, trust.
-13. Maintenance and recovery: news, orphans, logs, snapshots and backups, rescuing a system from the live ISO.
-14. Security basics: updates, firewall, SSH hardening, disk encryption overview.
-15. Going further: dotfiles, kernels, containers, building and sharing packages, contributing.
+Files are in `public/courses/arch_linux/`. The first eight are merged.
+
+1. `what-you-sign-up-for`: the Arch Way, rolling release, responsibility, the news, where to get support. Merged.
+2. `before-you-install`: use a virtual machine, get and verify the image (signature and checksum), UEFI or BIOS, requirements. Merged.
+3. `the-live-environment`: keyboard layout, boot mode check, network, clock. Merged.
+4. `disks-for-arch`: what a layout must contain, partition, format, mount, the ESP warning (data-destroying: VM only). Merged.
+5. `the-base-system`: `pacstrap`, `genfstab`, `arch-chroot`, time zone, locale, host name as files. Merged.
+6. `booting-the-new-system`: initramfs, root password, GRUB on UEFI, the first reboot, the two GRUB shells. Merged.
+7. `first-boot-and-pacman`: a user, `pacman` operations, full upgrades only, queries, install reasons, cache, lock, `.pacnew`. Merged.
+8. `the-aur-and-trust`: what the AUR is, the June 2026 incident as reported, reading a PKGBUILD, the four steps, updates. Merged.
+9. Maintenance and recovery: news before upgrading, orphans and foreign packages, `.pacnew` handling, logs, backups, the `linux-lts` fallback, rescuing a system from the live image. Planned; the author has the ArchWiki *System maintenance* and *Pacman/Pacnew and Pacsave* pages.
+
+Cut from the original 15-chapter proposal, because they change too fast to follow without a maintainer on watch: a graphical session, systemd in practice and security basics as chapters of part 1. They return in part 2 under the policy below.
+
+### `arch_linux`, part 2: make it yours (proposed, approved in principle 2026-12-18)
+
+Numbering continues so that part 1 is not renumbered. Order and scope are open to change when each chapter starts.
+
+10. Display: Xorg, Wayland, what a compositor is, graphics drivers, login on a console or through a display manager.
+11. Window managers and compositors: tiling and floating, i3 (X11), sway and Hyprland (Wayland), bar and launcher. The reader chooses **one** and builds it.
+12. Dotfiles and Git: `~/.config`, the XDG base directories, tracking and replaying a configuration.
+13. The terminal toolkit: shell choice, tmux, Neovim.
+14. Look, boot and sound: fonts, themes, Plymouth (it hooks into the initramfs from chapter 6), GRUB theme, PipeWire.
+15. Encrypting an installation (LUKS) and Secure Boot. Chapter 4 deliberately left encryption out.
+16. Hardening: firewall, SSH keys, `sudo` policy, logs.
+17. Going further: `archinstall` compared with the manual path, containers and virtualisation, snapshots, Arch for security and forensics work, contributing.
+
+For part 2 the **configuration is not copied into chapters**: window-manager and editor configuration syntax ages in months. Each chapter explains what every piece does (compositor, bar, launcher, session), has the reader choose one option, and points to the project's own documentation for the exact syntax. The authoring environment has no display, so a graphical lab cannot be run there; each pull request says what was and was not checked.
 
 Dual-boot next to another system is deliberately **out of scope** (high risk of data loss); the course links to the relevant wiki page with a warning.
 
 ## Positioning
 
 Many sites teach Linux commands. What sets this course apart is its objective: it is the foundation for system administration, security engineering, forensics and penetration testing, and the reader sees that connection in every chapter (the **In the field** section). We promise skills and a path, never a job title. Offensive material stays within what a learner can do legally: their own virtual machine, made-up data, or platforms built for practice (such as OverTheWire Bandit). Nothing in the course targets a third party's system.
+
+## Living-source policy
+
+The ArchWiki changes every day and the project has no one to follow it. Arch chapters therefore teach **concepts and reasons** and leave exact command sequences to the live page.
+
+- Each chapter carries a **Snapshot** line naming the page revision or last-edited date it was written against, and says that the live page wins.
+- Commands appear when they teach (a query, a check, a safe pattern). Long procedures are summarised and pointed to, not copied.
+- Numbers that move (sizes, counts, versions) are labelled "at the time of writing".
+- Prefer slow sources: manual pages and upstream documentation over blog posts.
+- The reader compares with the live page before any destructive step.
+- Possible later addition (not built): a weekly non-deploying workflow that opens an issue when a followed page changes. It cannot be tested from the authoring environment.
 
 ## Chapter standard
 
@@ -136,14 +160,17 @@ Partitioning, formatting and boot loader steps can destroy data. Every such chap
 
 Each batch is one pull request. A course appears in the catalogue as soon as it has chapters, so unfinished chapters are not listed (`course.json` lists only finished files).
 
-## Decisions (2026-12-13)
+## Decisions (2026-12-13, with later additions dated)
 
 1. **Two courses**: `linux_fundamentals` and `arch_linux`.
 2. **Free access** for both.
-3. **English first**, French added per batch afterwards.
+3. **English first**, French added afterwards (see decision 9 for when).
 4. **Scope**: x86-64 only, no dual-boot.
 5. **Video channels and blogs are included**, chosen one by one with the maintainer against the three criteria above (maintained, accurate on current Arch, permissive about linking). None is selected yet.
 6. **A "work in progress" marker** on the course card while a course is incomplete (one new catalogue field).
+7. **(2026-12-18) Concepts plus live guide** for Arch, with the living-source policy above; part 1 cut to 9 chapters.
+8. **(2026-12-18) Part 2, "make it yours"**, added (chapters 10 to 17 above), without copying configuration files into chapters.
+9. **(2026-12-18) French translation of all chapters at the end** of the course, once, not batch by batch.
 
 ## Reference material for authors
 
