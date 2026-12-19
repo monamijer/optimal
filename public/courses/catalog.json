@@ -44,7 +44,7 @@
     {
       "id": "arch_linux",
       "title": "Arch Linux from scratch",
-      "description": "Install and run Arch Linux by hand, from the live image to a working system, in a virtual machine. Every step explains what it does and why, so the installation guide is no longer a list of commands to copy. Built on the Linux fundamentals course; links to the Arch documentation and other sources for depth.",
+      "description": "Install and run Arch Linux by hand, from the live image to a working system, in a virtual machine, then the graphical stack: Xorg, Wayland and window managers. Every step explains what it does and why, so the installation guide is no longer a list of commands to copy. Built on the Linux fundamentals course; links to the Arch documentation and other sources for depth.",
       "icon": "bi-terminal",
       "accessLevel": "free",
       "category": "Systèmes",
@@ -63,7 +63,10 @@
         "booting-the-new-system.md",
         "first-boot-and-pacman.md",
         "the-aur-and-trust.md",
-        "maintenance-and-recovery.md"
+        "maintenance-and-recovery.md",
+        "the-x-window-system.md",
+        "wayland.md",
+        "window-managers.md"
       ]
     },
     {
