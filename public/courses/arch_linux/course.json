@@ -23,6 +23,7 @@
     "the-x-window-system.md",
     "wayland.md",
     "window-managers.md",
-    "dotfiles-and-git.md"
+    "dotfiles-and-git.md",
+    "the-terminal-toolkit.md"
   ]
 }
