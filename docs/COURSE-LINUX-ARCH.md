@@ -1,6 +1,6 @@
 # Linux and Arch Linux course: plan
 
-Status: **in progress (updated 2026-12-19).** `linux_fundamentals` (11 chapters) and `arch_linux` chapters 1 to 9 (part 1) are merged. Chapters 10 to 12 of part 2 are written and in review; the rest of part 2 is planned below. Facts about Arch Linux are checked against the live sources at writing time (see "Verification") and carry a dated snapshot line in each chapter (see "Living-source policy").
+Status: **in progress (updated 2026-12-19).** `linux_fundamentals` (11 chapters) and `arch_linux` chapters 1 to 9 (part 1) are merged. Chapters 10 to 13 of part 2 are written and in review; the rest of part 2 is planned below. Facts about Arch Linux are checked against the live sources at writing time (see "Verification") and carry a dated snapshot line in each chapter (see "Living-source policy").
 
 ## Goal
 
@@ -54,7 +54,7 @@ Numbering continues so that part 1 is not renumbered. Order and scope are open t
 10. `the-x-window-system`: the three jobs of a graphical session, X's client and server vocabulary, the window manager as a client, drivers (DDX, `modesetting`, KMS), configuration order, the log, starting and leaving an X session. Written (pull request in review).
 11. `wayland`: protocol versus compositor, KMS and GBM, what changes in tools and behaviour, Xwayland, toolkit backends, starting a session. Written (same pull request).
 12. `window-managers`: stacking, tiling and dynamic, how window managers are configured, compositing, choosing one, the way out, i3 and sway. The reader chooses **one** and builds it. Written (same pull request). It describes i3 and sway from their manual pages only; Hyprland is named from the wiki's list and its documentation was not read.
-13. Dotfiles and Git: `~/.config`, the XDG base directories, tracking and replaying a configuration.
+13. `dotfiles-and-git`: what a dotfile is, the XDG base directories and who ignores them, tracking with a bare repository and replaying on a clean home, permissions and secrets, host-specific configuration. Written (pull request in review, stacked on the chapters 10 to 12 request).
 14. The terminal toolkit: shell choice, tmux, Neovim.
 15. Look, boot and sound: fonts, themes, Plymouth (it hooks into the initramfs from chapter 6), GRUB theme, PipeWire.
 16. Encrypting an installation (LUKS) and Secure Boot. Chapter 4 deliberately left encryption out.

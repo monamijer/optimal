@@ -22,6 +22,7 @@
     "maintenance-and-recovery.md",
     "the-x-window-system.md",
     "wayland.md",
-    "window-managers.md"
+    "window-managers.md",
+    "dotfiles-and-git.md"
   ]
 }
