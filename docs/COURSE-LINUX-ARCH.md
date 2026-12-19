@@ -1,6 +1,6 @@
 # Linux and Arch Linux course: plan
 
-Status: **in progress (updated 2026-12-19).** `linux_fundamentals` (11 chapters) and `arch_linux` chapters 1 to 9 (part 1) are merged. Chapters 10 to 13 of part 2 are merged and chapter 14 is written and in review; the rest of part 2 is planned below. Facts about Arch Linux are checked against the live sources at writing time (see "Verification") and carry a dated snapshot line in each chapter (see "Living-source policy").
+Status: **in progress (updated 2026-12-19).** `linux_fundamentals` (11 chapters) and `arch_linux` chapters 1 to 9 (part 1) are merged. Chapters 10 to 14 of part 2 are merged and chapter 15 is written and in review; the rest of part 2 is planned below. Facts about Arch Linux are checked against the live sources at writing time (see "Verification") and carry a dated snapshot line in each chapter (see "Living-source policy").
 
 ## Goal
 
@@ -54,12 +54,13 @@ Numbering continues so that part 1 is not renumbered. Order and scope are open t
 10. `the-x-window-system`: the three jobs of a graphical session, X's client and server vocabulary, the window manager as a client, drivers (DDX, `modesetting`, KMS), configuration order, the log, starting and leaving an X session. Written (pull request in review).
 11. `wayland`: protocol versus compositor, KMS and GBM, what changes in tools and behaviour, Xwayland, toolkit backends, starting a session. Written (same pull request).
 12. `window-managers`: stacking, tiling and dynamic, how window managers are configured, compositing, choosing one, the way out, i3 and sway. The reader chooses **one** and builds it. Written (same pull request). It describes i3 and sway from their manual pages only; Hyprland is named from the wiki's list and its documentation was not read.
-13. `dotfiles-and-git`: what a dotfile is, the XDG base directories and who ignores them, tracking with a bare repository and replaying on a clean home, permissions and secrets, host-specific configuration. Written (pull request in review, stacked on the chapters 10 to 12 request).
-14. `the-terminal-toolkit`: login versus interactive shells and which startup files each reads (Bash tested, Zsh tested and compared with the wiki), the `ZDOTDIR` trap, Zsh history and the `PATH` array, the tmux server/client model, where tmux reads its configuration, login shells in panes, Neovim's XDG configuration, `NVIM_APPNAME`, and what startup files, multiplexers and editor configuration run as you. Written (pull request open). Source pages: ArchWiki Zsh (23 July 2026), tmux (20 August 2026), Neovim (22 August 2026); the Bash page was not read. About 4,100 words, the longest chapter; it can be split into shell and multiplexer/editor chapters if reviewers prefer.
-15. Look, boot and sound: fonts, themes, Plymouth (it hooks into the initramfs from chapter 6), GRUB theme, PipeWire.
-16. Encrypting an installation (LUKS) and Secure Boot. Chapter 4 deliberately left encryption out.
-17. Hardening: firewall, SSH keys, `sudo` policy, logs.
-18. Going further: `archinstall` compared with the manual path, containers and virtualisation, snapshots, Arch for security and forensics work, contributing.
+13. `dotfiles-and-git`: what a dotfile is, the XDG base directories and who ignores them, tracking with a bare repository and replaying on a clean home, permissions and secrets, host-specific configuration. Merged.
+14. `the-terminal-toolkit`: login versus interactive shells and which startup files each reads (Bash tested, Zsh tested and compared with the wiki), the `ZDOTDIR` trap, Zsh history and the `PATH` array, the tmux server/client model, where tmux reads its configuration, login shells in panes, Neovim's XDG configuration, `NVIM_APPNAME`, and what startup files, multiplexers and editor configuration run as you. Merged. Source pages: ArchWiki Zsh (23 July 2026), tmux (20 August 2026), Neovim (22 August 2026); the Bash page was not read. About 4,100 words, the longest chapter; it can be split into shell and multiplexer/editor chapters if reviewers prefer.
+15. `fonts-and-themes`: text versus widgets, font formats and where fonts live, `fc-list`, `fc-match` and `fc-query`, fontconfig rules and their order (file names, later wins, presets append, alias binding), rendering properties, fallback, programs that ignore fontconfig, GTK and Qt theme files and variables, the Wayland catch, and themes under root. Written (pull request open). Source pages: ArchWiki Font configuration (28 May 2026), Fonts (27 October 2026), GTK (26 October 2026), Qt (22 October 2026), plus the fonts-conf(5) manual page. Fontconfig behaviour was tested; GTK and Qt behaviour was not run.
+16. `boot-splash-and-sound`: Plymouth (it hooks into the initramfs from chapter 6), a GRUB theme, PipeWire and WirePlumber. Planned; the former single chapter 15 was split in two to keep chapters near 4,000 words. Source pages are in the maintainer's archive of 19 December 2026.
+17. Encrypting an installation (LUKS) and Secure Boot. Chapter 4 deliberately left encryption out.
+18. Hardening: firewall, SSH keys, `sudo` policy, logs.
+19. Going further: `archinstall` compared with the manual path, containers and virtualisation, snapshots, Arch for security and forensics work, contributing.
 
 Chapter 10 was first planned as one "Display" chapter; it came out near 4,600 words, so it was split in two (X, then Wayland) and the later chapters moved up by one. Order and scope remain open to change.
 
@@ -172,7 +173,7 @@ Each batch is one pull request. A course appears in the catalogue as soon as it 
 5. **Video channels and blogs are included**, chosen one by one with the maintainer against the three criteria above (maintained, accurate on current Arch, permissive about linking). None is selected yet.
 6. **A "work in progress" marker** on the course card while a course is incomplete (one new catalogue field).
 7. **(2026-12-18) Concepts plus live guide** for Arch, with the living-source policy above; part 1 cut to 9 chapters.
-8. **(2026-12-18) Part 2, "make it yours"**, added (chapters 10 to 18 above), without copying configuration files into chapters.
+8. **(2026-12-18) Part 2, "make it yours"**, added (chapters 10 to 19 above), without copying configuration files into chapters.
 9. **(2026-12-18) French translation of all chapters at the end** of the course, once, not batch by batch.
 
 ## Reference material for authors

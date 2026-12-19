@@ -24,6 +24,7 @@
     "wayland.md",
     "window-managers.md",
     "dotfiles-and-git.md",
-    "the-terminal-toolkit.md"
+    "the-terminal-toolkit.md",
+    "fonts-and-themes.md"
   ]
 }
