@@ -1,6 +1,6 @@
 # Linux and Arch Linux course: plan
 
-Status: **in progress (updated 2026-12-19).** `linux_fundamentals` (11 chapters) and `arch_linux` chapters 1 to 9 (part 1) are merged. Chapters 10 to 14 of part 2 are merged and chapters 15 to 17 are written and in review; the rest of part 2 is planned below. Facts about Arch Linux are checked against the live sources at writing time (see "Verification") and carry a dated snapshot line in each chapter (see "Living-source policy").
+Status: **in progress (updated 2026-12-20).** `linux_fundamentals` (11 chapters) and `arch_linux` chapters 1 to 9 (part 1) are merged. Chapters 10 to 17 of part 2 are merged and chapter 18 is written and in review; chapter 19 is planned below. Facts about Arch Linux are checked against the live sources at writing time (see "Verification") and carry a dated snapshot line in each chapter (see "Living-source policy").
 
 ## Goal
 
@@ -59,7 +59,7 @@ Numbering continues so that part 1 is not renumbered. Order and scope are open t
 15. `fonts-and-themes`: text versus widgets, font formats and where fonts live, `fc-list`, `fc-match` and `fc-query`, fontconfig rules and their order (file names, later wins, presets append, alias binding), rendering properties, fallback, programs that ignore fontconfig, GTK and Qt theme files and variables, the Wayland catch, and themes under root. Written (pull request open). Source pages: ArchWiki Font configuration (28 May 2026), Fonts (27 October 2026), GTK (26 October 2026), Qt (22 October 2026), plus the fonts-conf(5) manual page. Fontconfig behaviour was tested; GTK and Qt behaviour was not run.
 16. `boot-splash-and-sound`: Plymouth (it hooks into the initramfs from chapter 6), a GRUB theme, PipeWire and WirePlumber. Written, PR open; the former single chapter 15 was split in two to keep chapters near 4,000 words. Source pages are in the maintainer's archive of 19 December 2026.
 17. `encryption-and-secure-boot`: what disk encryption protects and what it leaves open, dm-crypt, LUKS, the header and keyslots, a tested file-container lab (rotate a passphrase, lose and restore a header, read the Argon2 cost), layouts, the initramfs hooks and kernel parameters, Secure Boot (PK, KEK, db, dbx, Setup Mode, sbctl) and the TPM with PCR 7. Written, PR open; Secure Boot and TPM steps were read, not run. Chapter 4 deliberately left encryption out.
-18. Hardening: firewall, SSH keys, `sudo` policy, logs.
+18. `hardening-your-system`: least privilege and defence in depth, a default-drop nftables ruleset tested in network namespaces (timeout versus refusal, atomic loading, the `established, related` rule), key-only SSH checked with `sshd -t` and `sshd -T`, validated sudo drop-ins, the journal. Written, PR open; UFW, the journal and the Arch-specific paths were read, not run.
 19. Going further: `archinstall` compared with the manual path, containers and virtualisation, snapshots, Arch for security and forensics work, contributing.
 
 Chapter 10 was first planned as one "Display" chapter; it came out near 4,600 words, so it was split in two (X, then Wayland) and the later chapters moved up by one. Order and scope remain open to change.
