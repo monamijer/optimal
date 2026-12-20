@@ -1,6 +1,6 @@
 # Linux and Arch Linux course: plan
 
-Status: **in progress (updated 2026-12-19).** `linux_fundamentals` (11 chapters) and `arch_linux` chapters 1 to 9 (part 1) are merged. Chapters 10 to 14 of part 2 are merged and chapters 15 and 16 are written and in review; the rest of part 2 is planned below. Facts about Arch Linux are checked against the live sources at writing time (see "Verification") and carry a dated snapshot line in each chapter (see "Living-source policy").
+Status: **in progress (updated 2026-12-19).** `linux_fundamentals` (11 chapters) and `arch_linux` chapters 1 to 9 (part 1) are merged. Chapters 10 to 14 of part 2 are merged and chapters 15 to 17 are written and in review; the rest of part 2 is planned below. Facts about Arch Linux are checked against the live sources at writing time (see "Verification") and carry a dated snapshot line in each chapter (see "Living-source policy").
 
 ## Goal
 
@@ -58,7 +58,7 @@ Numbering continues so that part 1 is not renumbered. Order and scope are open t
 14. `the-terminal-toolkit`: login versus interactive shells and which startup files each reads (Bash tested, Zsh tested and compared with the wiki), the `ZDOTDIR` trap, Zsh history and the `PATH` array, the tmux server/client model, where tmux reads its configuration, login shells in panes, Neovim's XDG configuration, `NVIM_APPNAME`, and what startup files, multiplexers and editor configuration run as you. Merged. Source pages: ArchWiki Zsh (23 July 2026), tmux (20 August 2026), Neovim (22 August 2026); the Bash page was not read. About 4,100 words, the longest chapter; it can be split into shell and multiplexer/editor chapters if reviewers prefer.
 15. `fonts-and-themes`: text versus widgets, font formats and where fonts live, `fc-list`, `fc-match` and `fc-query`, fontconfig rules and their order (file names, later wins, presets append, alias binding), rendering properties, fallback, programs that ignore fontconfig, GTK and Qt theme files and variables, the Wayland catch, and themes under root. Written (pull request open). Source pages: ArchWiki Font configuration (28 May 2026), Fonts (27 October 2026), GTK (26 October 2026), Qt (22 October 2026), plus the fonts-conf(5) manual page. Fontconfig behaviour was tested; GTK and Qt behaviour was not run.
 16. `boot-splash-and-sound`: Plymouth (it hooks into the initramfs from chapter 6), a GRUB theme, PipeWire and WirePlumber. Written, PR open; the former single chapter 15 was split in two to keep chapters near 4,000 words. Source pages are in the maintainer's archive of 19 December 2026.
-17. Encrypting an installation (LUKS) and Secure Boot. Chapter 4 deliberately left encryption out.
+17. `encryption-and-secure-boot`: what disk encryption protects and what it leaves open, dm-crypt, LUKS, the header and keyslots, a tested file-container lab (rotate a passphrase, lose and restore a header, read the Argon2 cost), layouts, the initramfs hooks and kernel parameters, Secure Boot (PK, KEK, db, dbx, Setup Mode, sbctl) and the TPM with PCR 7. Written, PR open; Secure Boot and TPM steps were read, not run. Chapter 4 deliberately left encryption out.
 18. Hardening: firewall, SSH keys, `sudo` policy, logs.
 19. Going further: `archinstall` compared with the manual path, containers and virtualisation, snapshots, Arch for security and forensics work, contributing.
 
