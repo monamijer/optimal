@@ -133,7 +133,7 @@ Small and separate from the content:
 
    `source` is one of a fixed list (`archwiki`, `wikipedia`, `manpage`, `github`, `stackoverflow`, `askubuntu`, `reddit`, `youtube`, `sourceforge`, `book`, `blog`, `other`); `kind` is `reference`, `tutorial`, `discussion`, `video` or `detour`. Links open with `rel="noopener noreferrer"`. HTML stays sanitised by DOMPurify; the block only produces links built by our code from validated fields.
 2. **Validation in the catalogue check:** `https` only, known `source` and `kind`, a `why`, a real `checked` date; a warning (not a failure) when `checked` is older than 180 days.
-3. **A scheduled link check** (GitHub Actions, weekly). It opens or updates an issue and never deploys. Several of these sites refuse automated requests (including ArchWiki, which sits behind bot protection), so a refusal is reported as "not verifiable", not as "broken", and those links rely on the human review below.
+3. **A scheduled link check** (GitHub Actions, weekly; built, see `.github/workflows/link-check.yml` and `scripts/link-check.mjs`). It opens or updates an issue and never deploys. Several of these sites refuse automated requests (including ArchWiki, which sits behind bot protection), so a refusal is reported as "not verifiable", not as "broken", and those links rely on the human review below.
 4. **Optionally** a small "work in progress" marker on a course card while the course is incomplete. To be decided; it needs one field in the catalogue.
 
 ## Verification

@@ -155,6 +155,7 @@ A chapter can point to pages outside Optimal (a wiki, a manual page, a repositor
 - `title` is at most 120 characters, `why` at most 300: say why a learner should open it, not what the page is called.
 - `checked` is the day (`YYYY-MM-DD`) you last opened the page and confirmed it still says what the chapter relies on. `npm run catalog:check` fails on a future day and warns when it is older than 180 days.
 - Links open in a new tab with `rel="noopener noreferrer"`. Nothing about them is stored in the learner's browser.
+- A weekly workflow (`.github/workflows/link-check.yml`, also runnable by hand from the Actions tab or with `npm run links:check`) requests every link once and opens or updates a single issue labelled `link-check`. It lists links that are **broken** (404, 410, a host name that no longer exists) and links that **moved** (a redirect). A site that refuses robots, ArchWiki included, is only "not verifiable": the check cannot replace opening the page yourself before you update `checked`. It never edits files and never deploys.
 
 ## Content and Security Considerations
 
