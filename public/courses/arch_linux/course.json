@@ -28,6 +28,7 @@
     "fonts-and-themes.md",
     "boot-splash-and-sound.md",
     "encryption-and-secure-boot.md",
-    "hardening-your-system.md"
+    "hardening-your-system.md",
+    "going-further.md"
   ]
 }

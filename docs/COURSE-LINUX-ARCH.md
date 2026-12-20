@@ -1,6 +1,6 @@
 # Linux and Arch Linux course: plan
 
-Status: **in progress (updated 2026-12-20).** `linux_fundamentals` (11 chapters) and `arch_linux` chapters 1 to 9 (part 1) are merged. Chapters 10 to 17 of part 2 are merged and chapter 18 is written and in review; chapter 19 is planned below. Facts about Arch Linux are checked against the live sources at writing time (see "Verification") and carry a dated snapshot line in each chapter (see "Living-source policy").
+Status: **in progress (updated 2026-12-20).** `linux_fundamentals` (11 chapters) and `arch_linux` chapters 1 to 9 (part 1) are merged. Chapters 10 to 17 of part 2 are merged and chapters 18 and 19 are written and in review. All 19 chapters of the English course now exist; what remains is the French translation (decision 9), the weekly link check and the optional "work in progress" card marker described under the platform work below. Facts about Arch Linux are checked against the live sources at writing time (see "Verification") and carry a dated snapshot line in each chapter (see "Living-source policy").
 
 ## Goal
 
@@ -60,7 +60,7 @@ Numbering continues so that part 1 is not renumbered. Order and scope are open t
 16. `boot-splash-and-sound`: Plymouth (it hooks into the initramfs from chapter 6), a GRUB theme, PipeWire and WirePlumber. Written, PR open; the former single chapter 15 was split in two to keep chapters near 4,000 words. Source pages are in the maintainer's archive of 19 December 2026.
 17. `encryption-and-secure-boot`: what disk encryption protects and what it leaves open, dm-crypt, LUKS, the header and keyslots, a tested file-container lab (rotate a passphrase, lose and restore a header, read the Argon2 cost), layouts, the initramfs hooks and kernel parameters, Secure Boot (PK, KEK, db, dbx, Setup Mode, sbctl) and the TPM with PCR 7. Written, PR open; Secure Boot and TPM steps were read, not run. Chapter 4 deliberately left encryption out.
 18. `hardening-your-system`: least privilege and defence in depth, a default-drop nftables ruleset tested in network namespaces (timeout versus refusal, atomic loading, the `established, related` rule), key-only SSH checked with `sshd -t` and `sshd -T`, validated sudo drop-ins, the journal. Written, PR open; UFW, the journal and the Arch-specific paths were read, not run.
-19. Going further: `archinstall` compared with the manual path, containers and virtualisation, snapshots, Arch for security and forensics work, contributing.
+19. `going-further`: archinstall against the manual path, Btrfs snapshots tested on a loop-mounted file (read-only snapshot, restore by writable snapshot, shared space, reflinks, same-device caveat), Snapper and snap-pac, containers as namespaces tested with `unshare` (PID, UTS, user and the uid map), Docker against rootless Podman, Arch for administration, security and forensics, and how to contribute. Written, PR open; archinstall, Snapper, Podman and the Docker daemon were read, not run, and the contribution list comes from an older copy of the wiki page.
 
 Chapter 10 was first planned as one "Display" chapter; it came out near 4,600 words, so it was split in two (X, then Wayland) and the later chapters moved up by one. Order and scope remain open to change.
 
