@@ -70,7 +70,8 @@
         "dotfiles-and-git.md",
         "the-terminal-toolkit.md",
         "fonts-and-themes.md",
-        "boot-splash-and-sound.md"
+        "boot-splash-and-sound.md",
+        "encryption-and-secure-boot.md"
       ]
     },
     {
