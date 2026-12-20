@@ -1,0 +1,54 @@
+name: Link check
+
+# Weekly and on demand. Read-only for the code: it requests the external links of the course
+# "resources" blocks, then opens or updates ONE issue. It never commits and never deploys.
+# A site that refuses robots is "not verifiable", not "broken" (see scripts/link-check.mjs).
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: link-check
+  cancel-in-progress: false
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check the links
+        run: node scripts/link-check.mjs --out "$RUNNER_TEMP/report.md" --json "$RUNNER_TEMP/report.json"
+      - name: Show the report in the run summary
+        run: cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Open or update the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          read -r broken moved down < <(node -e 'const s=JSON.parse(require("fs").readFileSync(process.env.RUNNER_TEMP+"/report.json","utf8")).summary;console.log(s.broken,s.moved,s.networkDown?1:0)')
+          if [ "$down" = "1" ]; then
+            echo "The runner could not resolve most host names: no verdict, issue left untouched."
+            exit 1
+          fi
+          head -c 60000 "$RUNNER_TEMP/report.md" > "$RUNNER_TEMP/body.md"
+          title="Link check: course links need attention"
+          number=$(gh issue list --label link-check --state open --json number --jq '.[0].number // empty')
+          if [ "$((broken + moved))" -gt 0 ]; then
+            if [ -n "$number" ]; then
+              gh issue edit "$number" --body-file "$RUNNER_TEMP/body.md"
+            else
+              gh label create link-check --color FBCA04 --description "Weekly link check of the course resources" 2>/dev/null || true
+              gh issue create --title "$title" --label link-check --body-file "$RUNNER_TEMP/body.md"
+            fi
+          elif [ -n "$number" ]; then
+            gh issue comment "$number" --body "The latest link check found no broken or moved link. Close this issue when you have confirmed it."
+          fi
