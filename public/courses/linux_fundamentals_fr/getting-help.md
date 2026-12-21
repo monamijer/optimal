@@ -49,7 +49,7 @@ Chercher est une compétence : essayez un verbe ou le nom que vous emploieriez (
 
 ```text
 $ ls --help | head -n 5
-$ man ls                   # press / then type -a and Enter; press q to leave
+$ man ls                   # tapez / puis -a et Entrée ; q pour quitter
 $ type cd
 cd is a shell builtin
 $ help cd | head -n 2
