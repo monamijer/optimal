@@ -212,7 +212,9 @@
       ],
       "chapters": [
         "what-is-linux.md",
-        "shell-and-file-tree.md"
+        "shell-and-file-tree.md",
+        "files-and-text.md",
+        "getting-help.md"
       ]
     },
     {
