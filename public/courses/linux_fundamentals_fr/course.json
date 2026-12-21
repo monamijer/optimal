@@ -1,0 +1,12 @@
+{
+  "title": "Les bases de Linux",
+  "category": "Systèmes",
+  "icon": "bi-terminal-fill",
+  "accessLevel": "free",
+  "description": "Version française du cours Linux fundamentals : Linux comme fondation de l'administration système, de l'ingénierie de la sécurité, de l'investigation numérique et des tests d'intrusion. Vous apprenez le shell, l'arborescence, les outils de texte et la documentation, avec un exercice Sur le terrain dans chaque chapitre.",
+  "tags": ["Linux", "Shell", "Sécurité", "Débutant"],
+  "chapters": [
+    "what-is-linux.md",
+    "shell-and-file-tree.md"
+  ]
+}
