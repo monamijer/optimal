@@ -2,6 +2,20 @@
 
 Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow [Semantic Versioning](https://semver.org/); 0.x means the platform is not feature-complete yet.
 
+## [0.6.0] - 2026-12-22
+
+### Courses
+- Linux fundamentals, a new free course of 11 chapters: what Linux is, the shell and the file tree, files and text, getting help, permissions, processes and services, packages, disks and filesystems, how a machine boots, networking and SSH, and shell scripts. Every chapter ends with an In the field exercise tied to system administration, security, forensics or penetration testing.
+- Arch Linux from scratch, a new course of 19 chapters: install by hand in a virtual machine, then maintenance and recovery, X, Wayland and window managers, dotfiles, the terminal toolkit, fonts and themes, boot splash and sound, disk encryption with LUKS, Secure Boot and the TPM, hardening, and where to go next.
+- Les bases de Linux, the French version of Linux fundamentals, as a separate course with its own progress. Commands, URLs and quiz answers match the English course.
+
+### Learning
+- Chapters can end with a further-reading block: a short list of outside sources (manual pages, wikis, books, videos, discussions) with a badge for the kind of site, a reason to read each one, and one detour chosen for curiosity. The catalog build rejects malformed blocks.
+
+### Quality
+- A weekly link check opens or updates a single issue when a resource link is broken, has moved, or cannot be verified, and does not report broken links when the network itself is down.
+- End-to-end checks for the new courses at 320 px in light and dark themes, with accessibility scans, were run for every chapter before it was merged.
+
 ## [0.5.0] - 2026-12-13
 
 ### Learning
