@@ -9,6 +9,8 @@
     "what-you-sign-up-for.md",
     "before-you-install.md",
     "the-live-environment.md",
-    "disks-for-arch.md"
+    "disks-for-arch.md",
+    "the-base-system.md",
+    "booting-the-new-system.md"
   ]
 }
