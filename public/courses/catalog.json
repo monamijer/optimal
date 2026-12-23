@@ -77,6 +77,24 @@
       ]
     },
     {
+      "id": "arch_linux_fr",
+      "title": "Arch Linux de zéro",
+      "description": "Version française du cours Arch Linux from scratch : installez et faites tourner Arch Linux à la main, de l'image live jusqu'à un système fonctionnel, dans une machine virtuelle, puis la pile graphique : Xorg, Wayland et gestionnaires de fenêtres. Chaque étape explique ce qu'elle fait et pourquoi, pour que le guide d'installation ne soit plus une liste de commandes à copier. Construit sur le cours Les bases de Linux ; renvoie vers la documentation d'Arch et d'autres sources pour approfondir.",
+      "icon": "bi-terminal",
+      "accessLevel": "free",
+      "category": "Systèmes",
+      "tags": [
+        "Linux",
+        "Arch Linux",
+        "Installation",
+        "Intermédiaire"
+      ],
+      "chapters": [
+        "what-you-sign-up-for.md",
+        "before-you-install.md"
+      ]
+    },
+    {
       "id": "base_de_donnees",
       "title": "Databases and SQL",
       "description": "Learn relational databases with PostgreSQL-flavored SQL: the relational model, queries, joins, schema design, indexes, transactions and window functions.",
