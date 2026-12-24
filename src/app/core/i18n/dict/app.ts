@@ -4,7 +4,7 @@ export const APP: Entry = {
   fr: {
     'crumb.home': 'Accueil', 'crumb.backup': 'Sauvegarde', 'crumb.notebook': 'Mon carnet', 'crumb.courses': 'Cours',
     'crumb.login': 'Connexion', 'crumb.register': 'Inscription', 'crumb.aria': "Fil d'Ariane",
-    'cat.Informatique fondamentale': 'Informatique fondamentale', 'cat.Données': 'Données', 'cat.Réseaux et sécurité': 'Réseaux et sécurité',
+    'cat.Informatique fondamentale': 'Informatique fondamentale', 'cat.Données': 'Données', 'cat.Réseaux et sécurité': 'Réseaux et sécurité', 'cat.Systèmes': 'Systèmes',
     'cat.other': 'Autres cours',
     'list.title': 'Les cours',
     'list.results': '{n} résultat(s) pour « {q} ».',
@@ -75,7 +75,7 @@ export const APP: Entry = {
   en: {
     'crumb.home': 'Home', 'crumb.backup': 'Backup', 'crumb.notebook': 'My notebook', 'crumb.courses': 'Courses',
     'crumb.login': 'Sign in', 'crumb.register': 'Sign up', 'crumb.aria': 'Breadcrumb',
-    'cat.Informatique fondamentale': 'Computer science fundamentals', 'cat.Données': 'Data', 'cat.Réseaux et sécurité': 'Networks and security',
+    'cat.Informatique fondamentale': 'Computer science fundamentals', 'cat.Données': 'Data', 'cat.Réseaux et sécurité': 'Networks and security', 'cat.Systèmes': 'Systems',
     'cat.other': 'Other courses',
     'list.title': 'Courses',
     'list.results': '{n} result(s) for "{q}".',

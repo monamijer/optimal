@@ -164,6 +164,12 @@ export function buildCatalog(coursesDir, warnings = [], now = new Date()) {
   return { courses };
 }
 
+/** Categories that have no `cat.<name>` label in the UI dictionary (one entry per language). */
+export function missingCategoryLabels(courses, dictSource) {
+  const categories = [...new Set(courses.map(c => c.category).filter(Boolean))];
+  return categories.filter(name => dictSource.split(`'cat.${name}':`).length - 1 < 2);
+}
+
 function main() {
   const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
   const coursesDir = join(root, 'public', 'courses');
@@ -177,6 +183,12 @@ function main() {
     process.exit(1);
   }
   for (const warning of warnings) console.warn(`Attention : ${warning}`);
+  const dict = readFileSync(join(root, 'src', 'app', 'core', 'i18n', 'dict', 'app.ts'), 'utf8');
+  const missing = missingCategoryLabels(JSON.parse(output).courses, dict);
+  if (missing.length) {
+    console.error(`Missing 'cat.<name>' label in both languages of src/app/core/i18n/dict/app.ts: ${missing.join(', ')}`);
+    process.exit(1);
+  }
   if (process.argv.includes('--check')) {
     const current = existsSync(target) ? readFileSync(target, 'utf8') : '';
     if (current !== output) {
