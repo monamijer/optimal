@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { buildCatalog } from './generate-catalog.mjs';
+import { buildCatalog, missingCategoryLabels } from './generate-catalog.mjs';
 
 const valid = { title: 'T', description: 'D', icon: 'bi-x', accessLevel: 'free', chapters: ['a.md'] };
 
@@ -74,4 +74,10 @@ test('a resources block is checked in chapters and translations; a stale day onl
   writeFileSync(chapter, '# x\n```quiz\n```\n');
   writeFileSync(join(dir, 'a', 'a.fr.md'), '# x\n```resources\n- title: T\n  url: http://x.org\n  source: blog\n  kind: video\n  why: W\n  checked: 2026-01-01\n```\n```quiz\n```\n');
   assert.throws(() => buildCatalog(dir), /a\/a\.fr\.md: resources entry 1: "url" must be a valid https link/);
+});
+
+test('reports categories without a label in both languages', () => {
+  const dict = "'cat.Données': 'Données', 'cat.Données': 'Data', 'cat.Systèmes': 'Systèmes'";
+  const courses = [{ category: 'Données' }, { category: 'Systèmes' }, { category: 'Systèmes' }, {}];
+  assert.deepEqual(missingCategoryLabels(courses, dict), ['Systèmes']);
 });
