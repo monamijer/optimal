@@ -219,7 +219,7 @@ The shell splits unquoted values into words and expands wildcards in them, so an
 
 ```resources
 - title: Bash Reference Manual
-  url: https://www.gnu.org/s/bash/manual/bash.html
+  url: https://www.gnu.org/software/bash/manual/bash.html
   source: other
   kind: reference
   why: The authoritative text on exit status, conditional and looping constructs, quoting, parameter expansion and the set builtin. Use the table of contents; the sections named in this chapter are short.

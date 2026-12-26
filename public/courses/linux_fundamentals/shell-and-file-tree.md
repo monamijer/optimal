@@ -157,7 +157,7 @@ Everything lives in one tree that starts at the root `/`. A second disk is not g
   why: The specification behind the layout, published by the Linux Foundation in March 2015; skim its introduction and the sections on /usr, /var and /run.
   checked: 2026-12-14
 - title: Bash Reference Manual
-  url: https://www.gnu.org/s/bash/manual/bash.html
+  url: https://www.gnu.org/software/bash/manual/bash.html
   source: other
   kind: reference
   why: The official description of the shell; when you wonder how Bash starts, read its sections on startup files and interactive shells.
