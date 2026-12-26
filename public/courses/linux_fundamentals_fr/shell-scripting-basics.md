@@ -219,7 +219,7 @@ Le shell découpe les valeurs sans guillemets en mots et y développe les jokers
 
 ```resources
 - title: Bash Reference Manual
-  url: https://www.gnu.org/s/bash/manual/bash.html
+  url: https://www.gnu.org/software/bash/manual/bash.html
   source: other
   kind: reference
   why: Le texte de référence sur le code de sortie, les constructions conditionnelles et de boucle, les guillemets, l'expansion des paramètres et la commande interne set. Servez-vous de la table des matières ; les sections citées dans ce chapitre sont courtes. (En anglais.)

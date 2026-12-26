@@ -157,7 +157,7 @@ Tout vit dans un seul arbre qui part de la racine `/`. Un second disque ne reço
   why: La spécification qui fonde l'organisation, publiée par la Linux Foundation en mars 2015 ; parcourez son introduction et les sections sur /usr, /var et /run. (En anglais.)
   checked: 2026-12-14
 - title: Bash Reference Manual
-  url: https://www.gnu.org/s/bash/manual/bash.html
+  url: https://www.gnu.org/software/bash/manual/bash.html
   source: other
   kind: reference
   why: La description officielle du shell ; quand vous vous demandez comment Bash démarre, lisez ses sections sur les fichiers de démarrage et les shells interactifs. (En anglais.)
