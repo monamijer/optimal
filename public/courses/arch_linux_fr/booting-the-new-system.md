@@ -176,7 +176,7 @@ Installer place le programme là où le firmware peut le démarrer et enregistre
   why: Les plateformes cibles, --efi-directory, --bootloader-id, --removable, --no-nvram et --boot-directory, chacune avec son sens en une ligne. (En anglais.)
   checked: 2026-11-21
 - title: GRUB history, GNU GRUB manual
-  url: https://www.gnu.org/software/grub/manual/html_node/History.html
+  url: https://www.gnu.org/savannah-checkouts/gnu/grub/manual/grub/html_node/History.html
   source: other
   kind: detour
   why: Pourquoi GRUB existe : il est né en 1995 pour démarrer GNU Hurd, a été conçu autour de la Multiboot Specification, et a été réécrit au début des années 2000 sous le nom de GRUB 2 quand la conception d'origine n'a plus suivi. (En anglais.)

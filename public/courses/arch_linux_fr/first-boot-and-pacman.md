@@ -170,7 +170,7 @@ Arch est une rolling release, donc les paquets sont construits avec les versions
   why: La section d'usage (installer, supprimer, mettre à jour, interroger), le cache, le fichier de verrou, la configuration et la liste de dépannage que ce chapitre résume. Elle change souvent ; elle l'emporte sur ce chapitre. (En anglais.)
   checked: 2026-12-17
 - title: pacman(8), package manager
-  url: https://man.archlinux.org/man/pacman
+  url: https://man.archlinux.org/man/pacman.8
   source: manpage
   kind: reference
   why: La liste de référence des opérations et des options, y compris ce que font -y et -u et ce que signifie les doubler. (En anglais.)

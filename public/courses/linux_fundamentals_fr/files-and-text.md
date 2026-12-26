@@ -153,7 +153,7 @@ Le tube relie la sortie standard d'un programme à l'entrée standard du suivant
 
 ```resources
 - title: GNU Coreutils manual
-  url: https://www.gnu.org/s/coreutils/manual/coreutils.html
+  url: https://www.gnu.org/software/coreutils/manual/coreutils.html
   source: other
   kind: reference
   why: Le manuel officiel de cp, mv, sort, uniq, wc, head et des autres outils de base ; son chapitre sur les options communes explique --help, --version et le -- isolé qui termine les options. (En anglais.)
