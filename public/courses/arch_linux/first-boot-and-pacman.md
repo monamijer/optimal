@@ -170,7 +170,7 @@ Arch is a rolling release, so packages are built against the current versions of
   why: The usage section (install, remove, upgrade, query), the cache, the lock file, the configuration and the troubleshooting list this chapter summarises. It changes often; it wins over this chapter.
   checked: 2026-12-17
 - title: pacman(8), package manager
-  url: https://man.archlinux.org/man/pacman
+  url: https://man.archlinux.org/man/pacman.8
   source: manpage
   kind: reference
   why: The authoritative list of operations and options, including what -y and -u do and what doubling them means.
