@@ -37,13 +37,17 @@ Optimal is small on purpose. It does not compete with their breadth; it explores
 
 ## What is inside
 
-Five courses, each with objectives, worked examples, quizzes and exercises:
+Seven courses, each with objectives, worked examples, quizzes and exercises:
 
 - **C by practice** — the structure of *The C Programming Language*, built around a small key-value database, with every example compiled and run
 - **Algorithms and data structures**
 - **Databases and SQL**
 - **Computer networking**
 - **Computer security**
+- **Linux fundamentals** — the shell, files, permissions, processes, packages, disks, booting and networking, with every command run on a real machine
+- **Arch Linux from scratch** — a by-hand install in a virtual machine, then maintenance, graphical environments, dotfiles, encryption and a first hardening pass
+
+Linux fundamentals and Arch Linux are also available in French as separate courses (*Les bases de Linux*, *Arch Linux de zéro*).
 
 ### Learning tools
 

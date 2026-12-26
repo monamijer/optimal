@@ -2,6 +2,21 @@
 
 Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow [Semantic Versioning](https://semver.org/); 0.x means the platform is not feature-complete yet.
 
+## [0.7.0] - 2026-12-26
+
+### Courses
+- Arch Linux de zéro, the French version of Arch Linux from scratch, as a separate course with its own progress: 19 chapters, translated in the same order. Commands, paths, URLs and quiz answers match the English course; each outside link carries a reason in French and says when the page is in English.
+
+### Fixed
+- The sidebar and catalog showed the raw key "cat.Systèmes" instead of "Systèmes" (or "Systems" in English) for the Linux and Arch courses.
+
+### Quality
+- The catalog build now fails when a course category has no label in both languages, so a missing label can no longer reach the site.
+- The French Arch course was crawled end to end on the production build, chapter by chapter, at 320 px in light and dark themes with accessibility scans: no overflow, no console error and no violation. That crawl was temporary and is not part of the test suite.
+
+### Documentation
+- The README lists the current courses (it still said five) and mentions the French versions.
+
 ## [0.6.0] - 2026-12-22
 
 ### Courses
