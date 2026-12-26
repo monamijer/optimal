@@ -176,7 +176,7 @@ Installing puts the program where the firmware can start it and registers an ent
   why: The platform targets, --efi-directory, --bootloader-id, --removable, --no-nvram and --boot-directory, each with its one-line meaning.
   checked: 2026-11-21
 - title: GRUB history, GNU GRUB manual
-  url: https://www.gnu.org/software/grub/manual/html_node/History.html
+  url: https://www.gnu.org/savannah-checkouts/gnu/grub/manual/grub/html_node/History.html
   source: other
   kind: detour
   why: Why GRUB exists: it began in 1995 as a way to boot the GNU Hurd, was designed around the Multiboot Specification, and was rewritten in the early 2000s as GRUB 2 when the original design could not keep up.

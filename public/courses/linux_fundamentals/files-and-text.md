@@ -153,7 +153,7 @@ The pipe connects the standard output of one program to the standard input of th
 
 ```resources
 - title: GNU Coreutils manual
-  url: https://www.gnu.org/s/coreutils/manual/coreutils.html
+  url: https://www.gnu.org/software/coreutils/manual/coreutils.html
   source: other
   kind: reference
   why: The official manual for cp, mv, sort, uniq, wc, head and the other basic tools; its chapter on common options explains --help, --version and the lone -- that ends options.
