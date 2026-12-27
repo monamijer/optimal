@@ -12,6 +12,8 @@
   ],
   "chapters": [
     "what-is-forensics.md",
-    "the-examiners-lab.md"
+    "the-examiners-lab.md",
+    "evidence-and-integrity.md",
+    "acquiring-an-image.md"
   ]
 }
