@@ -206,6 +206,24 @@
       }
     },
     {
+      "id": "digital_forensics",
+      "title": "Digital forensics: from disk image to timeline",
+      "description": "Work out what happened on a computer and how sure you are: acquire a disk image, keep the evidence intact, read file systems and deleted files, build a timeline and write down only what the evidence supports. Every lab runs on an image you generate yourself.",
+      "icon": "bi-search",
+      "accessLevel": "free",
+      "category": "Réseaux et sécurité",
+      "tags": [
+        "Forensics",
+        "Security",
+        "Linux",
+        "Intermediate"
+      ],
+      "chapters": [
+        "what-is-forensics.md",
+        "the-examiners-lab.md"
+      ]
+    },
+    {
       "id": "linux_fundamentals",
       "title": "Linux fundamentals",
       "description": "Linux as the foundation for system administration, security engineering, forensics and penetration testing: learn the shell, the file tree, text tools and the documentation, with an In the field exercise in every chapter.",

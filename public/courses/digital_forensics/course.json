@@ -1,0 +1,17 @@
+{
+  "title": "Digital forensics: from disk image to timeline",
+  "category": "Réseaux et sécurité",
+  "icon": "bi-search",
+  "accessLevel": "free",
+  "description": "Work out what happened on a computer and how sure you are: acquire a disk image, keep the evidence intact, read file systems and deleted files, build a timeline and write down only what the evidence supports. Every lab runs on an image you generate yourself.",
+  "tags": [
+    "Forensics",
+    "Security",
+    "Linux",
+    "Intermediate"
+  ],
+  "chapters": [
+    "what-is-forensics.md",
+    "the-examiners-lab.md"
+  ]
+}

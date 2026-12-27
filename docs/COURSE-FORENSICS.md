@@ -1,6 +1,6 @@
 # Digital forensics course: plan
 
-Status: **plan, not started (2026-12-26).** Nothing below is written yet. Decisions taken with the maintainer: 14 chapters on disk, file system and timeline work; labs run on images the learner generates; prerequisite is `linux_fundamentals`.
+Status: **in progress (2026-12-27).** Chapters 1 and 2 are written and in review; chapters 3 to 14 are not started. Decisions taken with the maintainer: 14 chapters on disk, file system and timeline work; labs run on images the learner generates; prerequisite is `linux_fundamentals`.
 
 ## Goal
 
