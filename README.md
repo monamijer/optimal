@@ -1,130 +1,134 @@
 # Optimal
 
-<div align="center">
-  <p><strong>Learn by doing. No account, no server: your progress stays in your browser.</strong></p>
-  <p>Optimal is a free, open-source learning platform. Courses are plain Markdown files in this repository, with quizzes, short-answer exercises and spaced review built in. Everything runs in the browser (Angular 19), in English and French.</p>
-  <p><a href="https://monamijer.github.io/optimal/"><strong>→ Try it: monamijer.github.io/optimal</strong></a></p>
-  <p>
-    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green" alt="License: MIT"></a>
-    <a href="https://angular.dev"><img src="https://img.shields.io/badge/Angular-19-red" alt="Angular 19"></a>
-    <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen" alt="PRs welcome"></a>
-  </p>
-  <img src="docs/img/home.png" alt="Home page with the binary search demo" width="900">
-</div>
+<p align="center">
+  <strong>Learn by doing. No account, no server: your progress stays in your browser.</strong>
+</p>
+
+<p align="center">
+  Optimal is a free, open-source learning platform built around practical courses, active recall and spaced review. Courses are maintained as Markdown files; the learning tools run entirely in the browser.
+</p>
+
+<p align="center">
+  <a href="https://monamijer.github.io/optimal/"><strong>Try Optimal →</strong></a>
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License"></a>
+  <a href="https://angular.dev"><img src="https://img.shields.io/badge/Angular-19-red" alt="Angular 19"></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/Contributions-welcome-brightgreen" alt="Contributions welcome"></a>
+</p>
+
+<p align="center">
+  <img src="docs/img/home.png" alt="Optimal home page" width="900">
+</p>
 
 ---
 
-## Why it exists
+## Why Optimal?
 
-Most course material lives in scattered PDFs, or on platforms that need an account and a server.
+A lot of technical learning material is scattered across PDFs, articles and platforms that require accounts. Optimal takes a different approach: courses are open files in the repository, and the tools for learning are available directly in the browser.
 
-Optimal asks a different question: what if a course were a folder of Markdown files that anyone can read, fix and translate with a pull request, and the learning tools ran entirely on the learner's device?
+Its principles are:
 
-**What it shares with MDN and freeCodeCamp:**
+- **Local-first:** no account or application server is needed to study.
+- **Content as code:** courses are Markdown files that can be reviewed, corrected and translated through pull requests.
+- **Learn by retrieval:** quizzes, exercises, flashcards and written explanations help learners practise rather than only read.
+- **Learner-owned data:** progress and personal notes stay in browser storage and can be exported.
 
-It is free, and anyone can fix or extend the content in the open.
+Optimal favours a smaller collection of practical courses over a huge catalogue.
 
-**What is different:**
+## Courses
 
-- 🖥️ Frontend only: no backend, no account needed to learn
-- 💾 Progress and notes live in your browser (IndexedDB) and can be exported to one file
-- 🔓 The next chapter opens after you pass the chapter quiz (70%)
-- 🎯 A few deep courses instead of a very large catalogue
+The catalogue currently contains **10 course entries**, including French editions of two courses:
 
-Optimal is small on purpose. It does not compete with their breadth; it explores a different design: local-first, content as code, learning by retrieval.
-
----
-
-## What is inside
-
-Seven courses, each with objectives, worked examples, quizzes and exercises:
-
-- **C by practice** — the structure of *The C Programming Language*, built around a small key-value database, with every example compiled and run
+- **C by practice** — C fundamentals and data structures, with examples designed to be compiled and run.
 - **Algorithms and data structures**
 - **Databases and SQL**
 - **Computer networking**
 - **Computer security**
-- **Linux fundamentals** — the shell, files, permissions, processes, packages, disks, booting and networking, with every command run on a real machine
-- **Arch Linux from scratch** — a by-hand install in a virtual machine, then maintenance, graphical environments, dotfiles, encryption and a first hardening pass
+- **Linux fundamentals**
+- **Arch Linux from scratch**
+- **Digital forensics: from disk image to timeline**
+- **Les bases de Linux** — French edition.
+- **Arch Linux de zéro** — French edition.
 
-Linux fundamentals and Arch Linux are also available in French as separate courses (*Les bases de Linux*, *Arch Linux de zéro*).
+Course availability and chapter content are defined by the catalogue and course files in the repository.
 
-### Learning tools
+## Learning tools
 
-- **Quizzes with a gate** — pass 70% to open the next chapter; a failed quiz can be retaken after 24 hours (a nudge to review, not an anti-cheat system, since everything runs on the client)
-- **Short-answer exercises** with hints and explanations
-- **Spaced review** of questions you missed, and a **weak spots** page
-- **Flashcards** built from the quizzes you have taken and from cards written in the chapters, with a review schedule (a card comes back after 1 to 30 days, depending on how well you knew it)
-- **Explain in your own words** prompts: write first, compare with a model answer, judge yourself; explanations you found incomplete come back on the weak spots page
-- **Goals** — a daily number of questions, or a date by which to finish a course (no streaks, no penalty for a missed day)
-- **Statistics** overall and by course
-- **Personal notebook** (highlights, notes and your explanations), kept separate from the course content
-- **Backup** — export and import your data as one file
-- **Works offline** after the first visit (a service worker caches the app and the courses)
-- Search, light and dark themes, English and French
+Optimal includes:
 
----
+- **Chapter quizzes** with feedback and progression gates. A passing score is 70%; the gate is a learning prompt, not a security boundary.
+- **Short-answer exercises** with hints and explanations.
+- **Spaced review** for questions answered incorrectly.
+- **Flashcards** with scheduled review.
+- **Explain in your own words** prompts, with personal answers that can be revisited.
+- **Daily goals and course deadlines.**
+- **Learning statistics**, including course-level views.
+- **A personal notebook** for highlights, notes and explanations.
+- **Backup and restore** through a portable data file.
+- **Search**, light and dark themes, and English/French interface support.
+- **Offline use** after the application and relevant content have been cached by the service worker.
 
-## Run it locally
+## Privacy and data
+
+Optimal has no application backend and does not require an account to learn. Learning records are stored locally in the browser using IndexedDB. They are not automatically synchronised between browsers or devices.
+
+Browser storage can be cleared or evicted. Export a backup regularly, especially before clearing site data or changing devices. Importing a backup is the way to move local learning data to another browser.
+
+Because the application is frontend-only, client-side progression gates are not a security mechanism and can be bypassed by a determined user.
+
+## Run locally
+
+Requirements: a supported Node.js version and npm.
 
 ```bash
 git clone https://github.com/monamijer/optimal.git
 cd optimal
 npm install
-npm start          # http://localhost:4200
+npm start
 ```
 
-### Checks used before every pull request
+The development server is available at http://localhost:4200.
+
+## Checks before a pull request
+
+Run the relevant checks for your changes. The core project checks include:
 
 ```bash
-npm run catalog:check   # validates every course and the generated catalog
-npm run test:scripts    # tests for the build scripts
+npm run catalog:check
+npm run test:scripts
 npx ng test --watch=false
 npm run build
 ```
 
----
+For changes to course metadata or content, also run the catalogue and content validation scripts documented in [docs/ADDING-COURSES.md](docs/ADDING-COURSES.md).
 
-## Contribute in 15 minutes
+## Contribute
 
-You do not need to know Angular. Most contributions are Markdown:
+You do not need to know Angular to contribute. Useful contributions include:
 
-- **Fix a typo or an unclear sentence** in any chapter under `public/courses/`
-- **Add a quiz question** to a chapter (a fenced block, see [docs/ADDING-COURSES.md](docs/ADDING-COURSES.md))
-- **Review a French translation** (the French is written by an AI assistant and needs native eyes)
-- **Write a new chapter or course**: `npm run course:new -- my_course "My course"`
+- Fixing a typo or clarifying an explanation in a course.
+- Improving an exercise, quiz or worked example.
+- Reviewing a French translation.
+- Improving the application, tests or documentation.
+- Proposing a new course or chapter.
 
-**Ready to contribute?**
+Start with [CONTRIBUTING.md](CONTRIBUTING.md), then look for issues labelled [good first issue](https://github.com/monamijer/optimal/labels/good%20first%20issue). Open an issue first if the change is substantial so its scope can be discussed.
 
-Look for issues labelled [`good first issue`](https://github.com/monamijer/optimal/labels/good%20first%20issue). Read [CONTRIBUTING.md](CONTRIBUTING.md), open a pull request, and once it is merged your photo appears in the list below.
+## Technology
 
----
+Optimal is built with Angular 19, TypeScript, Bootstrap 5, Marked and DOMPurify. Learning data is accessed through a `LearningStore` abstraction backed by IndexedDB. A build script generates the course catalogue from course metadata.
 
-## Contributors
+See the [product and architecture roadmap](docs/ROADMAP.md) for the current direction.
 
+## Known limitations
 
-<a href="https://github.com/monamijer/optimal/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=monamijer/optimal" alt="Photos of the people who contributed to Optimal" />
-</a>
-
----
-
-## Stack and principles
-
-Angular 19 (standalone components, signals), TypeScript, Bootstrap 5, Marked with DOMPurify (all Markdown is treated as untrusted), IndexedDB behind a `LearningStore` interface, and a build script that generates the course catalog from the content.
-
-The direction is in [docs/ROADMAP.md](docs/ROADMAP.md).
-
----
-
-## Known limits
-
-- **Frontend only:** there is no server, so no sync between devices (use the backup file) and quiz gates can be bypassed by a determined user
-- **Browser storage:** can be cleared by the browser: export a backup now and then
-- **Browser compatibility:** tested mainly in Chromium; Firefox and Safari reports are welcome
-
----
+- No account system, server-side synchronisation or cross-device sync.
+- Local data depends on browser storage; keep a backup.
+- Client-side quiz gates are not tamper-proof.
+- Browser and assistive-technology compatibility should be validated across real devices; Chromium coverage alone is not sufficient.
 
 ## License
 
-[MIT](LICENSE)
+Optimal is released under the [MIT License](LICENSE).
