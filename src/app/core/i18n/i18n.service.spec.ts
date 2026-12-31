@@ -13,7 +13,7 @@ describe('I18nService', () => {
   });
 
   it('every French key exists in English and vice versa', () => {
-    const base = (d: Record<string, string>) => Object.keys(d).filter(k => !k.endsWith('.one')).sort();
+    const base = (dictionary: Record<string, string>) => Object.keys(dictionary).filter((key) => !key.endsWith('.one')).sort();
     expect(base(EN)).toEqual(base(FR));
   });
 
