@@ -2,7 +2,7 @@
 
 Use this checklist after a deployment to catch problems that automated tests cannot: browser differences, real devices, assistive technology and the live site.
 
-Allow about 45 minutes. Use a fresh browser profile and the **Algorithms** course, chapter **Introduction**, unless a step says otherwise.
+Allow about 45 minutes. Open the [deployed site](https://monamijer.github.io/optimal/) in a fresh browser profile and use the **Algorithms** course, chapter **Introduction**, unless a step says otherwise.
 
 ## Browsers and devices
 
