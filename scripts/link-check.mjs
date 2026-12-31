@@ -1,10 +1,10 @@
 /**
- * Weekly link check for the "resources" blocks of the courses (see docs/COURSE-LINUX-ARCH.md, decision 3).
+ * Weekly link check for the "resources" blocks of the courses (see docs/COURSE-LINUX-ARCH.md, decision 3)
  *
- * It only reads: it requests each external link once, never changes a file, and never deploys.
+ * It only reads: it requests each external link once, never changes a file, and never deploys
  * A site that refuses automated requests (ArchWiki sits behind bot protection) is reported as
  * "not verifiable", never as "broken": only a clear "gone" answer (404, 410, a name that no longer
- * resolves) counts as broken. A redirect is reported as "moved" so the link can be updated.
+ * resolves) counts as broken. A redirect is reported as "moved" so the link can be updated
  *
  * Usage: node scripts/link-check.mjs [--out report.md] [--json report.json] [--dir public/courses]
  */
@@ -38,7 +38,7 @@ export function extractLinks(source, file = '') {
 
 export function collectLinks(dir) {
   const out = [];
-  const walk = (d) => {
+  const walk = d => {
     for (const name of readdirSync(d).sort()) {
       const p = join(d, name);
       if (statSync(p).isDirectory()) walk(p);
@@ -52,7 +52,7 @@ export function collectLinks(dir) {
 const sameLocation = (a, b) => {
   try {
     const x = new URL(a), y = new URL(b);
-    const path = (u) => decodeURIComponent(u.pathname).replace(/\/+$/, '');
+    const path = u => decodeURIComponent(u.pathname).replace(/\/+$/, '');
     return x.host.replace(/^www\./, '') === y.host.replace(/^www\./, '') && path(x) === path(y) && x.search === y.search;
   } catch { return a === b; }
 };
@@ -94,7 +94,7 @@ async function readSnippet(res) {
   } catch { return ''; }
 }
 
-const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 export async function checkUrl(url, { fetchImpl = fetch, timeoutMs = 15000, retryDelayMs = 2000 } = {}) {
   let last = { error: 'UNKNOWN' };
@@ -144,7 +144,7 @@ export async function runChecks(links, { concurrency = 6, perHostDelayMs = 1000,
 
 /**
  * A name that does not resolve is only evidence of a dead link when everything else resolves. If most
- * hosts fail at once, the checker has no working DNS (a sandbox, an outage): report "not verifiable".
+ * hosts fail at once, the checker has no working DNS (a sandbox, an outage): report "not verifiable"
  */
 export function applyNetworkSanity(results) {
   const hosts = new Map();
@@ -162,16 +162,16 @@ export function applyNetworkSanity(results) {
 }
 
 export function summarise(results) {
-  const count = (s) => results.filter(r => r.state === s).length;
+  const count = s => results.filter(r => r.state === s).length;
   return { total: results.length, ok: count('ok'), moved: count('moved'), broken: count('broken'), unverifiable: count('unverifiable') };
 }
 
 export function renderReport(results, date = new Date(), { networkDown = false } = {}) {
   const s = summarise(results);
   const day = date.toISOString().slice(0, 10);
-  const row = (r) => `| \`${r.file.replace(/^public\/courses\//, '')}\` | ${r.title.replace(/\|/g, '/')} | <${r.url}> | ${r.detail.replace(/\|/g, '/')} |`;
-  const table = (list) => ['| Chapter | Title | Link | Detail |', '| --- | --- | --- | --- |', ...list.map(row)].join('\n');
-  const of = (state) => results.filter(r => r.state === state);
+  const row = r => `| \`${r.file.replace(/^public\/courses\//, '')}\` | ${r.title.replace(/\|/g, '/')} | <${r.url}> | ${r.detail.replace(/\|/g, '/')} |`;
+  const table = list => ['| Chapter | Title | Link | Detail |', '| --- | --- | --- | --- |', ...list.map(row)].join('\n');
+  const of = state => results.filter(r => r.state === state);
   const parts = [
     `Link check of ${day}: ${s.total} links, ${s.ok} ok, ${s.moved} moved, ${s.broken} broken, ${s.unverifiable} not verifiable.`,
     '',
