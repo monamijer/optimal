@@ -41,7 +41,7 @@ The `course.json` file defines:
 - `tags`
 - `chapters`, in reading order
 
-Run `npm run catalog` to regenerate the catalogue and report content issues.
+Run `npm run catalog` to regenerate the catalogue and report content issues, then use `npm start` to preview the course locally.
 
 ## 3. Write useful chapters
 
@@ -61,8 +61,8 @@ The chapter's main heading should not simply repeat its filename. For example, `
 
 ### Quiz
 
-```markdown
-\`\`\`quiz
+````markdown
+```quiz
 What is the time complexity of binary search?
 
 - [ ] O(n)
@@ -70,8 +70,8 @@ What is the time complexity of binary search?
 - [ ] O(n²)
 
 > Each comparison eliminates half of the remaining elements.
-\`\`\`
 ```
+````
 
 Use one `[x]` for a single-answer question or multiple `[x]` markers for a multi-answer question. The explanation is optional. A valid quiz needs at least two options and a correct answer.
 
@@ -79,25 +79,25 @@ Quiz attempts stay in the learner's browser. They are used for chapter progress,
 
 ### Flashcard
 
-```markdown
-\`\`\`flashcard
+````markdown
+```flashcard
 What does Big O notation describe?
 ---
 How an algorithm's cost grows as its input gets larger.
-\`\`\`
 ```
+````
 
 The separator divides the prompt from the answer. Both sides must contain text. A card becomes available after the learner takes the chapter quiz or marks the chapter done.
 
 ### Explain in your own words
 
-```markdown
-\`\`\`explain
+````markdown
+```explain
 Why is binary search faster than linear search?
 ---
 Each step halves the remaining range.
-\`\`\`
 ```
+````
 
 The learner writes an explanation before revealing the suggested answer. This is self-assessment; it does not change quiz scores or chapter access.
 
@@ -105,16 +105,16 @@ The learner writes an explanation before revealing the suggested answer. This is
 
 Use a `resources` block to link to reliable material instead of copying it:
 
-```yaml
-\`\`\`resources
+````yaml
+```resources
 - title: Installation guide
   url: https://wiki.archlinux.org/title/Installation_guide
   source: archwiki
   kind: reference
   why: The official steps to follow after the lab.
   checked: 2026-12-13
-\`\`\`
 ```
+````
 
 Each entry needs all six fields. Use an HTTPS URL, a supported `source` and `kind`, a short reason, and the date you last checked the page. The catalogue check validates the block and warns about links not reviewed recently. The weekly link checker can report broken or redirected links, but some sites cannot be checked automatically; open those pages yourself.
 
