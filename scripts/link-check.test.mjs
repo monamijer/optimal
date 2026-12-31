@@ -8,7 +8,7 @@ import { extractLinks, collectLinks, classify, checkUrl, runChecks, summarise, r
 const block = '# T\n```resources\n- title: One | pipe\n  url: https://example.org/a\n  source: other\n  kind: reference\n  why: x\n  checked: 2026-12-20\n- title: Two\n  url: https://wiki.archlinux.org/title/Foo\n  source: archwiki\n  kind: detour\n  why: y\n  checked: 2026-12-20\n```\n';
 
 const res = (status, { url, text = '' } = {}) => ({ status, url, text: async () => text });
-const fake = (...answers) => { const calls = []; const f = async (u) => { calls.push(u); const a = answers.shift(); if (a instanceof Error) throw a; return a; }; f.calls = calls; return f; };
+const fake = (...answers) => { const calls = []; const f = async u => { calls.push(u); const a = answers.shift(); if (a instanceof Error) throw a; return a; }; f.calls = calls; return f; };
 const fast = { retryDelayMs: 0, timeoutMs: 1000 };
 
 test('extractLinks reads every entry of every resources block and ignores other fences', () => {
@@ -81,7 +81,7 @@ test('runChecks: asks once per URL, keeps every use, and spaces requests to one 
     { file: 'a.md', title: 'D', url: 'https://two.org/z' },
   ];
   const times = {};
-  const fetchImpl = async (u) => { (times[new URL(u).hostname] ??= []).push(Date.now()); return res(200, { url: u }); };
+  const fetchImpl = async u => { (times[new URL(u).hostname] ??= []).push(Date.now()); return res(200, { url: u }); };
   const out = await runChecks(links, { fetchImpl, perHostDelayMs: 60, ...fast });
   assert.equal(out.length, 4);
   assert.equal(Object.values(times).flat().length, 3);
