@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Builds public/courses/catalog.json from public/courses/<id>/course.json.
- * Fails (exit 1) on invalid metadata or missing chapter files.
+ * Builds public/courses/catalog.json from public/courses/<id>/course.json
+ * Fails (exit 1) on invalid metadata or missing chapter files
  *   node scripts/generate-catalog.mjs          write the catalogue
  *   node scripts/generate-catalog.mjs --check  fail if the committed file is out of date
  */
@@ -64,7 +64,7 @@ export function buildCatalog(coursesDir, warnings = [], now = new Date()) {
             if (seen.has(key)) warnings.push(`${id}/${file}: le titre « ${heading[1]} » existe déjà dans ${seen.get(key)} (liens et recherche ambigus)`);
             else seen.set(key, file);
           }
-          // A fence must be closed by a bare ``` line before another one opens (an unclosed exercise swallows the rest of the page).
+          // A fence must be closed by a bare ``` line before another one opens (an unclosed exercise swallows the rest of the page)
           let open = 0;
           source.split('\n').forEach((line, i) => {
             if (!line.startsWith('```')) return;
@@ -76,7 +76,7 @@ export function buildCatalog(coursesDir, warnings = [], now = new Date()) {
           const res = checkResourceBlocks(source, now);
           errors.push(...res.errors.map(e => `${id}/${file}: ${e}`));
           warnings.push(...res.warnings.map(w => `${id}/${file}: ${w}`));
-          // Every chapter ends with a quiz: it is what lets the learner move on to the next chapter.
+          // Every chapter ends with a quiz: it is what lets the learner move on to the next chapter
           if (!/```quiz\n/.test(source)) errors.push(`${id}/${file}: chapter has no quiz block (each chapter needs at least one)`);
           // Code exercises: well-formed, and their `@include` files exist
           for (const block of source.matchAll(/```exercise\n([\s\S]*?)```/g)) {
@@ -124,7 +124,7 @@ export function buildCatalog(coursesDir, warnings = [], now = new Date()) {
         warnings.push(...resT.warnings.map(w => `${id}/${file}: ${w}`));
         const a = headingsOf(original).join(''), b = headingsOf(source).join('');
         if (a !== b) warnings.push(`${id}/${file}: heading structure differs from ${base}.md (sections should match one to one)`);
-        // Quiz answers are stored by position, so a translation must have exactly as many quizzes as the original.
+        // Quiz answers are stored by position, so a translation must have exactly as many quizzes as the original
         const quizzes = t => (t.match(/```quiz\n/g) ?? []).length;
         if (quizzes(original) !== quizzes(source)) errors.push(`${id}/${file}: ${quizzes(source)} quiz block(s) but ${base}.md has ${quizzes(original)}`);
         const count = t => (t.match(/```exercise\n/g) ?? []).length;
