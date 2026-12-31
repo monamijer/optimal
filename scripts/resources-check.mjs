@@ -1,6 +1,6 @@
 /**
  * Build-time checks for the "resources" blocks of a chapter (the app side is
- * src/app/core/services/resources-markdown.ts; scripts/resources-check.test.mjs keeps both lists identical).
+ * src/app/core/services/resources-markdown.ts; scripts/resources-check.test.mjs keeps both lists identical)
  */
 export const RESOURCE_SOURCES = ['archwiki', 'wikipedia', 'manpage', 'github', 'stackoverflow', 'askubuntu', 'reddit', 'youtube', 'sourceforge', 'book', 'blog', 'other'];
 export const RESOURCE_KINDS = ['reference', 'tutorial', 'discussion', 'video', 'detour'];

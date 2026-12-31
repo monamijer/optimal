@@ -1,3 +1,4 @@
+// These tests use temporary directories so generated course files never touch the real catalogue
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, writeFileSync, existsSync } from 'node:fs';

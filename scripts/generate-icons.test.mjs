@@ -1,3 +1,4 @@
+// A small synthetic icon map keeps the name-filtering test independent of the full icon set
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { usedIcons, build } from './generate-icons.mjs';

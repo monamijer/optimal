@@ -1,5 +1,5 @@
 // Tiny static server for the end-to-end tests: serves the production build under /optimal/
-// with a single-page-app fallback (like GitHub Pages with the 404.html copy). No dependency.
+// with a single-page-app fallback (like GitHub Pages with the 404.html copy). No dependency
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, resolve } from 'node:path';
@@ -25,7 +25,7 @@ createServer(async (req, res) => {
   const { pathname } = new URL(req.url ?? '/', 'http://localhost');
   if (!pathname.startsWith(BASE)) { res.writeHead(302, { location: BASE }); res.end(); return; }
   let file = await fileFor(pathname);
-  // Missing files with an extension are real 404s; anything else is an app route.
+  // Missing files with an extension are real 404s; anything else is an app route
   if (!file && extname(pathname)) { res.writeHead(404); res.end('Not found'); return; }
   file ??= join(root, 'index.html');
   res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream', 'cache-control': 'no-store' });

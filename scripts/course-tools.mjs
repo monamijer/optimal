@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Course authoring helpers.
+ * Course authoring helpers
  *   npm run course:new -- <id> "Titre" [--category "Catégorie"] [--premium] [--icon bi-xxx] [--lang en|fr]
  *   npm run course:chapter -- <id> <fichier.md> "Titre du chapitre"
  */
