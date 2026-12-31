@@ -48,6 +48,7 @@ It did **not** cover Firefox, Safari, screen readers, real phones or a fresh aud
 |---|---|---|
 | Local storage | 🟡 | IndexedDB with an in-memory fallback and a warning when data will not persist. More quota and browser testing is needed. |
 | Backup and restore | ✅ | Versioned JSON, checksum validation, merge and replace modes. |
+| Performance | 🟡 | The production build is within its initial JavaScript budget. Lighthouse and throttled mobile-network measurements remain. |
 | Offline use and install | 🟡 | Service worker and install metadata are in place; Firefox, Safari and real-device checks remain. |
 | GitHub Pages | 🟡 | CI checks builds and tests. Deployment is manual, so the live site may lag behind the repository. |
 | Documentation | 🟡 | Core documentation has been refreshed; remaining guides are being simplified. |
