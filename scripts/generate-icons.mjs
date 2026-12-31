@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * Ships only the Bootstrap Icons the site uses (about 30 of 2,000): a smaller stylesheet and a font of a few kB.
+ * Ships only the Bootstrap Icons the site uses (about 30 of 2,000): a smaller stylesheet and a font of a few kB
  * Reads every `bi-<name>` found in src/ and in the course.json files, and writes
  *   src/icons.css  and  src/fonts/optimal-icons.woff2
  *   node scripts/generate-icons.mjs          write the files
  *   node scripts/generate-icons.mjs --check  fail if they are out of date (an icon was added or removed)
- * To use a new icon in a template or in course.json, add it there and run `npm run icons`.
+ * To use a new icon in a template or in course.json, add it there and run `npm run icons`
  */
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
