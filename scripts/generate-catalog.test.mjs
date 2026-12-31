@@ -1,4 +1,4 @@
-// Each fixture is isolated to keep validation failures independent between tests.
+// Each fixture is isolated to keep validation failures independent between tests
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
