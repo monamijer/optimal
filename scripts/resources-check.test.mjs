@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { checkResourceBlocks, RESOURCE_KINDS, RESOURCE_SOURCES } from './resources-check.mjs';
 
-const block = (body) => '# x\n```resources\n' + body + '\n```\n';
+const block = body => '# x\n```resources\n' + body + '\n```\n';
 const entry = (over = {}) => {
   const e = { title: 'Installation guide', url: 'https://wiki.archlinux.org/title/Installation_guide', source: 'archwiki', kind: 'reference', why: 'The official step list.', checked: '2026-12-13', ...over };
   return Object.entries(e).filter(([, v]) => v !== null).map(([k, v], i) => `${i ? '  ' : '- '}${k}: ${v}`).join('\n');
@@ -19,7 +19,7 @@ test('chapters without a resources block are untouched', () => {
 });
 
 test('rejects http, credentials, unknown source and kind, missing fields and bad days', () => {
-  const bad = (over) => checkResourceBlocks(block(entry(over)), now).errors.join('|');
+  const bad = over => checkResourceBlocks(block(entry(over)), now).errors.join('|');
   assert.match(bad({ url: 'http://wiki.archlinux.org/x' }), /valid https link/);
   assert.match(bad({ url: 'https://u:p@wiki.archlinux.org/x' }), /valid https link/);
   assert.match(bad({ url: 'javascript:alert(1)' }), /valid https link/);
