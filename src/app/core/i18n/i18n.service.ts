@@ -5,7 +5,7 @@ import { EN } from './en';
 export type Lang = 'fr' | 'en';
 export type Dict = Record<string, string>;
 
-/** Add a language: create `<code>.ts`, register it here. Missing keys fall back to French. */
+/** Add a language by creating `<code>.ts` and registering it here. Missing keys fall back to French */
 export const LANGUAGES: { code: Lang; label: string; locale: string }[] = [
   { code: 'fr', label: 'Français', locale: 'fr-FR' },
   { code: 'en', label: 'English', locale: 'en-US' },
@@ -15,22 +15,22 @@ const DICTS: Record<Lang, Dict> = { fr: FR, en: EN };
 const STORAGE_KEY = 'optimal_lang';
 
 function isLang(v: unknown): v is Lang {
-  return LANGUAGES.some(l => l.code === v);
+  return LANGUAGES.some((language) => language.code === v);
 }
 
 @Injectable({ providedIn: 'root' })
 export class I18nService {
   readonly lang = signal<Lang>(this.initial());
-  readonly locale = computed(() => LANGUAGES.find(l => l.code === this.lang())!.locale);
+  readonly locale = computed(() => LANGUAGES.find((language) => language.code === this.lang())!.locale);
   readonly languages = LANGUAGES;
 
   constructor() {
     this.applyToDocument(this.lang());
   }
 
-  /** The language the toggle button switches to (cycles through all languages). */
+  /** Return the language the toggle button switches to */
   nextLang(): Lang {
-    const i = LANGUAGES.findIndex(l => l.code === this.lang());
+    const i = LANGUAGES.findIndex((language) => language.code === this.lang());
     return LANGUAGES[(i + 1) % LANGUAGES.length].code;
   }
 
@@ -40,7 +40,7 @@ export class I18nService {
     this.applyToDocument(lang);
   }
 
-  /** Translate a key; `{name}` placeholders are replaced from `params`. Reads a signal, so templates stay reactive. */
+  /** Translate a key and replace `{name}` placeholders from `params` */
   t(key: string, params?: Record<string, string | number>): string {
     const d = DICTS[this.lang()];
     // Plurals: pass `count`; `<key>.one` is used when count is 1 and exists.
@@ -49,7 +49,7 @@ export class I18nService {
     return params ? raw.replace(/\{(\w+)\}/g, (_, k) => String(params[k] ?? `{${k}}`)) : raw;
   }
 
-  /** Number formatted for the active locale, with non-breaking spaces. */
+  /** Format a number for the active locale with non-breaking spaces */
   num(n: number): string {
     return new Intl.NumberFormat(this.locale()).format(n).replace(/[  ]/g, ' ');
   }
